@@ -1,0 +1,178 @@
+{
+  "meta": {
+    "name": "Brain Spark Design System",
+    "description": "Japanese stationery-inspired design tokens for Brain Spark Knowledge Management Platform",
+    "version": "1.0.0"
+  },
+  "colors": {
+    "base": {
+      "background": "#FBF9F5",
+      "foreground": "#1A1412",
+      "card": "#FFFDF7",
+      "cardForeground": "#1A1412",
+      "popover": "#FFFDF7",
+      "popoverForeground": "#1A1412"
+    },
+    "primary": {
+      "50": "#f5f3ff",
+      "100": "#ede9fe",
+      "200": "#ddd6fe",
+      "300": "#c4b5fd",
+      "400": "#a78bfa",
+      "500": "#8b5cf6",
+      "600": "#7c3aed",
+      "700": "#6d28d9",
+      "800": "#5b21b6",
+      "900": "#4c1d95",
+      "default": "#2D3748",
+      "foreground": "#FBF9F5"
+    },
+    "secondary": {
+      "50": "#fdfcf1",
+      "100": "#faf8e1",
+      "200": "#f4efbd",
+      "300": "#ece18e",
+      "400": "#e0cf5c",
+      "500": "#d4af37",
+      "default": "#F2F0EA",
+      "foreground": "#493E36"
+    },
+    "japanese": {
+      "sakura": "#E2A3A3",
+      "sakuraDark": "#D4969C",
+      "bamboo": "#568F56",
+      "bambooDark": "#4A7A4A", 
+      "gold": "#F0D175",
+      "goldDark": "#D4AF37",
+      "washi": "#F7F3E9",
+      "washiDark": "#F2F0EA",
+      "ink": "#1A202C",
+      "inkLight": "#2D3748",
+      "sealRed": "#B85450",
+      "sealRedDark": "#A04440"
+    },
+    "muted": {
+      "default": "#F2F0EA",
+      "foreground": "#6B645C"
+    },
+    "accent": {
+      "default": "#DB7079",
+      "foreground": "#F9F8F5"
+    },
+    "destructive": {
+      "default": "#DC2626",
+      "foreground": "#FBF9F5"
+    },
+    "border": "#E8E4DB",
+    "input": "#E8E4DB",
+    "ring": "#2D3748"
+  },
+  "gradients": {
+    "brainSparkGradient": "linear-gradient(135deg, #d946ef 0%, #8b5cf6 50%, #7c3aed 100%)",
+    "brainSparkPinkGradient": "linear-gradient(135deg, #E2A3A3 0%, #F2F0EA 100%)",
+    "paperTexture": "linear-gradient(135deg, #FBF9F5 0%, #F7F3E9 100%)",
+    "washiGradient": "linear-gradient(135deg, #F7F3E9 0%, #F2F0EA 100%)",
+    "inkGradient": "linear-gradient(135deg, #2D3748 0%, #1A202C 100%)",
+    "sakuraGradient": "radial-gradient(circle, #E2A3A3 0%, #D4969C 100%)",
+    "goldGradient": "linear-gradient(135deg, #F0D175 0%, #D4AF37 100%)",
+    "backgroundGradient": "linear-gradient(to bottom, #FBF9F5 0%, #F7F3E9 100%)",
+    "cardGradient": "linear-gradient(135deg, #FFFDF7 0%, #FBF9F5 100%)"
+  },
+  "typography": {
+    "fontFamily": {
+      "sans": ["Inter", "system-ui", "sans-serif"],
+      "serif": ["Crimson Text", "Georgia", "serif"],
+      "mono": ["JetBrains Mono", "monospace"],
+      "japanese": ["Noto Sans JP", "sans-serif"]
+    },
+    "fontSize": {
+      "xs": "10px",
+      "sm": "12px", 
+      "base": "14px",
+      "lg": "16px",
+      "xl": "18px",
+      "2xl": "20px",
+      "3xl": "24px",
+      "4xl": "28px",
+      "5xl": "30px",
+      "6xl": "36px",
+      "7xl": "48px"
+    },
+    "fontWeight": {
+      "light": 300,
+      "normal": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700
+    },
+    "lineHeight": {
+      "tight": "1.25",
+      "normal": "1.5",
+      "relaxed": "1.625",
+      "loose": "2"
+    },
+    "letterSpacing": {
+      "tighter": "-0.05em",
+      "tight": "-0.025em", 
+      "normal": "0em",
+      "wide": "0.025em",
+      "wider": "0.05em",
+      "widest": "0.1em"
+    }
+  },
+  "spacing": {
+    "0": "0px",
+    "1": "4px",
+    "2": "8px", 
+    "3": "12px",
+    "4": "16px",
+    "5": "20px",
+    "6": "24px",
+    "8": "32px",
+    "10": "40px",
+    "12": "48px",
+    "16": "64px",
+    "20": "80px",
+    "24": "96px",
+    "32": "128px"
+  },
+  "borderRadius": {
+    "none": "0px",
+    "sm": "6px",
+    "base": "12px", 
+    "md": "16px",
+    "lg": "20px",
+    "xl": "28px",
+    "full": "9999px",
+    "stamp": "50px"
+  },
+  "boxShadow": {
+    "none": "none",
+    "soft": "0 1px 2px 0 rgba(0, 0, 0, 0.05)",
+    "paper": "0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)",
+    "floating": "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)",
+    "modal": "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)",
+    "ink": "0 4px 6px -1px rgba(45, 55, 72, 0.1), 0 2px 4px -1px rgba(45, 55, 72, 0.06)"
+  },
+  "animation": {
+    "duration": {
+      "fast": "150ms",
+      "normal": "250ms", 
+      "slow": "500ms",
+      "slower": "1000ms"
+    },
+    "easing": {
+      "linear": "linear",
+      "in": "cubic-bezier(0.4, 0, 1, 1)",
+      "out": "cubic-bezier(0, 0, 0.2, 1)",
+      "inOut": "cubic-bezier(0.4, 0, 0.2, 1)"
+    }
+  },
+  "breakpoints": {
+    "sm": "640px",
+    "md": "768px",
+    "lg": "1024px", 
+    "xl": "1280px",
+    "2xl": "1536px"
+  }
+}

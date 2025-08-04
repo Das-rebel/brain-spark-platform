@@ -1,0 +1,148 @@
+@import 'tailwindcss';
+
+/* Google Fonts Import - Japanese Stationery Aesthetic */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --color-cream-50: #fdfcf8;
+  --color-cream-100: #f9f6ed;
+  --color-sage-500: #739471;
+  --color-blush-500: #db6565;
+  --color-ink-900: #3d3d3d;
+  --color-terracotta-500: #d97447;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--color-cream-50);
+  color: var(--color-ink-900);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Japanese Stationery Typography */
+.heading-serif {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  color: var(--color-ink-900);
+}
+
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom Scrollbar - Japanese Aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream-100);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-sage-500);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5a7759;
+}
+
+/* Selection Colors */
+::selection {
+  background: var(--color-blush-500);
+  color: white;
+}
+
+::-moz-selection {
+  background: var(--color-blush-500);
+  color: white;
+}
+
+/* Focus Styles */
+:focus-visible {
+  outline: 2px solid var(--color-sage-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Paper-like texture effect */
+.paper-texture {
+  background-image:
+    radial-gradient(circle at 20px 50px, #00000002 1px, transparent 1px),
+    radial-gradient(circle at 40px 80px, #00000001 1px, transparent 1px);
+  background-size: 100px 100px;
+}
+
+/* Utility classes for Japanese stationery aesthetic */
+.stationery-shadow {
+  box-shadow:
+    0 8px 16px rgba(0, 0, 0, 0.08),
+    0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.soft-shadow {
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+/* Animation utilities */
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

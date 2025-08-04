@@ -1,0 +1,65 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.local
+.env.production
+.env.development
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+logs
+*.log
+
+# Platform-specific
+## Android
+platforms/android/build/
+platforms/android/app/build/
+platforms/android/.gradle/
+platforms/android/local.properties
+platforms/android/keystore.properties
+platforms/android/app/google-services.json
+
+## Web
+platforms/web/node_modules/
+platforms/web/dist/
+platforms/web/.env
+
+## iOS (future)
+platforms/ios/Build/
+platforms/ios/DerivedData/
+platforms/ios/*.xcworkspace/xcuserdata/
+platforms/ios/*.xcodeproj/xcuserdata/
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# Package managers
+pnpm-lock.yaml
+yarn.lock
+package-lock.json

@@ -1,0 +1,156 @@
+/* Brain Spark Design System - Generated from shared design tokens */
+/* Japanese stationery-inspired design tokens */
+
+:root {
+  /* Colors */
+  --color-base-background: #FBF9F5;
+  --color-base-foreground: #1A1412;
+  --color-base-card: #FFFDF7;
+  --color-base-cardForeground: #1A1412;
+  --color-base-popover: #FFFDF7;
+  --color-base-popoverForeground: #1A1412;
+  --color-primary-50: #f5f3ff;
+  --color-primary-100: #ede9fe;
+  --color-primary-200: #ddd6fe;
+  --color-primary-300: #c4b5fd;
+  --color-primary-400: #a78bfa;
+  --color-primary-500: #8b5cf6;
+  --color-primary-600: #7c3aed;
+  --color-primary-700: #6d28d9;
+  --color-primary-800: #5b21b6;
+  --color-primary-900: #4c1d95;
+  --color-primary-default: #2D3748;
+  --color-primary-foreground: #FBF9F5;
+  --color-secondary-50: #fdfcf1;
+  --color-secondary-100: #faf8e1;
+  --color-secondary-200: #f4efbd;
+  --color-secondary-300: #ece18e;
+  --color-secondary-400: #e0cf5c;
+  --color-secondary-500: #d4af37;
+  --color-secondary-default: #F2F0EA;
+  --color-secondary-foreground: #493E36;
+  --color-japanese-sakura: #E2A3A3;
+  --color-japanese-sakuraDark: #D4969C;
+  --color-japanese-bamboo: #568F56;
+  --color-japanese-bambooDark: #4A7A4A;
+  --color-japanese-gold: #F0D175;
+  --color-japanese-goldDark: #D4AF37;
+  --color-japanese-washi: #F7F3E9;
+  --color-japanese-washiDark: #F2F0EA;
+  --color-japanese-ink: #1A202C;
+  --color-japanese-inkLight: #2D3748;
+  --color-japanese-sealRed: #B85450;
+  --color-japanese-sealRedDark: #A04440;
+  --color-muted-default: #F2F0EA;
+  --color-muted-foreground: #6B645C;
+  --color-accent-default: #DB7079;
+  --color-accent-foreground: #F9F8F5;
+  --color-destructive-default: #DC2626;
+  --color-destructive-foreground: #FBF9F5;
+  --color-border: #E8E4DB;
+  --color-input: #E8E4DB;
+  --color-ring: #2D3748;
+
+  /* Gradients */
+  --gradient-brain-spark-gradient: linear-gradient(135deg, #d946ef 0%, #8b5cf6 50%, #7c3aed 100%);
+  --gradient-brain-spark-pink-gradient: linear-gradient(135deg, #E2A3A3 0%, #F2F0EA 100%);
+  --gradient-paper-texture: linear-gradient(135deg, #FBF9F5 0%, #F7F3E9 100%);
+  --gradient-washi-gradient: linear-gradient(135deg, #F7F3E9 0%, #F2F0EA 100%);
+  --gradient-ink-gradient: linear-gradient(135deg, #2D3748 0%, #1A202C 100%);
+  --gradient-sakura-gradient: radial-gradient(circle, #E2A3A3 0%, #D4969C 100%);
+  --gradient-gold-gradient: linear-gradient(135deg, #F0D175 0%, #D4AF37 100%);
+  --gradient-background-gradient: linear-gradient(to bottom, #FBF9F5 0%, #F7F3E9 100%);
+  --gradient-card-gradient: linear-gradient(135deg, #FFFDF7 0%, #FBF9F5 100%);
+
+  /* Typography */
+  --font-size-xs: 10px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 28px;
+  --font-size-5xl: 30px;
+  --font-size-6xl: 36px;
+  --font-size-7xl: 48px;
+
+  /* Spacing */
+  --spacing-0: 0px;
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+  --spacing-20: 80px;
+  --spacing-24: 96px;
+  --spacing-32: 128px;
+
+  /* Border Radius */
+  --border-radius-none: 0px;
+  --border-radius-sm: 6px;
+  --border-radius-base: 12px;
+  --border-radius-md: 16px;
+  --border-radius-lg: 20px;
+  --border-radius-xl: 28px;
+  --border-radius-full: 9999px;
+  --border-radius-stamp: 50px;
+
+  /* Box Shadows */
+  --shadow-none: none;
+  --shadow-soft: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-paper: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --shadow-floating: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-modal: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-ink: 0 4px 6px -1px rgba(45, 55, 72, 0.1), 0 2px 4px -1px rgba(45, 55, 72, 0.06);
+}
+
+/* Utility Classes */
+.brain-spark-gradient {
+  background: var(--gradient-brain-spark-gradient);
+}
+
+.brain-spark-pink-gradient {
+  background: var(--gradient-brain-spark-pink-gradient);
+}
+
+.brain-spark-card-hover {
+  transition: all 250ms ease-out;
+}
+
+.brain-spark-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-floating);
+}
+
+.brain-spark-hover {
+  transition: all 150ms ease-out;
+}
+
+.brain-spark-hover:hover {
+  transform: scale(1.02);
+  opacity: 0.95;
+}
+
+/* Japanese Stationery Aesthetics */
+.washi-paper {
+  background: var(--gradient-washi-gradient);
+  box-shadow: var(--shadow-paper);
+}
+
+.ink-text {
+  color: var(--color-japanese-ink);
+}
+
+.sakura-accent {
+  color: var(--color-japanese-sakura);
+}
+
+.gold-accent {
+  color: var(--color-japanese-gold);
+}

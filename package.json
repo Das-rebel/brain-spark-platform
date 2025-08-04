@@ -1,0 +1,49 @@
+{
+  "name": "brain-spark-platform",
+  "version": "1.0.0",
+  "description": "Brain Spark Knowledge Management Platform - Multi-platform monorepo",
+  "private": true,
+  "workspaces": [
+    "shared/*",
+    "platforms/*",
+    "tools/*"
+  ],
+  "scripts": {
+    "dev:web": "cd platforms/web && npm run dev",
+    "build:web": "cd platforms/web && npm run build",
+    "build:android": "cd platforms/android && ./gradlew assembleRelease",
+    "test:web": "cd platforms/web && npm run test",
+    "test:android": "cd platforms/android && ./gradlew test",
+    "test:all": "npm run test:web && npm run test:android",
+    "design-tokens:generate": "node tools/design-token-generator/generate.js",
+    "components:generate": "node tools/component-generator/generate.js",
+    "assets:optimize": "node tools/asset-pipeline/optimize.js",
+    "lint:web": "cd platforms/web && npm run lint",
+    "format": "prettier --write \"**/*.{js,ts,tsx,json,md}\"",
+    "postinstall": "npm run design-tokens:generate"
+  },
+  "keywords": [
+    "knowledge-management",
+    "android",
+    "web",
+    "react",
+    "jetpack-compose",
+    "japanese-design",
+    "ai-powered",
+    "treequest",
+    "cross-platform"
+  ],
+  "author": "Das-rebel",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "lerna": "^7.0.0",
+    "nx": "^16.0.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
