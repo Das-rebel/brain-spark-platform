@@ -20,7 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.secondbrain.app.design.SparkThreadDesign
+import com.secondbrain.app.design.BrainSparkDesign
 import com.secondbrain.app.ui.theme.spark.SparkTheme
 import com.secondbrain.app.ui.utils.responsiveHeroHeight
 import com.secondbrain.app.ui.utils.responsiveContentPadding
@@ -76,7 +76,7 @@ fun HeroSection(
             modifier = Modifier
                 .fillMaxSize()
                 .background(
-                    color = SparkThreadDesign.PaperEffects.WashiTexture
+                    color = BrainSparkDesign.PaperEffects.WashiTexture
                 )
         )
         
@@ -95,21 +95,21 @@ fun HeroSection(
             // App title with traditional Japanese styling
             Text(
                 text = "Second Brain",
-                style = SparkThreadDesign.Typography.DisplayMedium.copy(
+                style = BrainSparkDesign.Typography.DisplayMedium.copy(
                     fontWeight = FontWeight.Light,
                     letterSpacing = 1.5.sp
                 ),
-                color = SparkThreadDesign.Colors.Primary,
+                color = BrainSparkDesign.Colors.Primary,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.graphicsLayer { alpha = fadeInAnimation }
             )
             
-            Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.Small))
+            Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.Small))
             
             // Traditional Japanese subtitle with ink brush effect
             Text(
                 text = "知識の庭",
-                style = SparkThreadDesign.Typography.HeadlineSmall.copy(
+                style = BrainSparkDesign.Typography.HeadlineSmall.copy(
                     fontWeight = FontWeight.Normal,
                     letterSpacing = 2.sp
                 ),
@@ -118,20 +118,20 @@ fun HeroSection(
                 modifier = Modifier.graphicsLayer { alpha = fadeInAnimation }
             )
             
-            Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.Medium))
+            Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.Medium))
             
             // Descriptive subtitle
             Text(
                 text = "Your personal knowledge garden,\ncurated with Japanese elegance",
-                style = SparkThreadDesign.Typography.BodyLarge.copy(
+                style = BrainSparkDesign.Typography.BodyLarge.copy(
                     lineHeight = 24.sp
                 ),
-                color = SparkThreadDesign.Colors.MutedForeground,
+                color = BrainSparkDesign.Colors.MutedForeground,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.graphicsLayer { alpha = fadeInAnimation }
             )
             
-            Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.Large))
+            Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.Large))
             
             // Enhanced get started button with traditional seal design
             GetStartedButton(
@@ -174,7 +174,7 @@ private fun GetStartedButton(
                 .fillMaxSize()
                 .background(
                     brush = SparkTheme.colorScheme.washiGradient,
-                    shape = SparkThreadDesign.Shapes.Medium
+                    shape = BrainSparkDesign.Shapes.Medium
                 )
         )
         
@@ -184,7 +184,7 @@ private fun GetStartedButton(
                 .fillMaxSize()
                 .background(
                     brush = SparkTheme.colorScheme.inkGradient,
-                    shape = SparkThreadDesign.Shapes.Medium
+                    shape = BrainSparkDesign.Shapes.Medium
                 )
         )
         
@@ -193,8 +193,8 @@ private fun GetStartedButton(
             modifier = Modifier
                 .fillMaxSize()
                 .background(
-                    color = SparkThreadDesign.PaperEffects.SealImprint.copy(alpha = 0.1f),
-                    shape = SparkThreadDesign.Shapes.Medium
+                    color = BrainSparkDesign.PaperEffects.SealImprint.copy(alpha = 0.1f),
+                    shape = BrainSparkDesign.Shapes.Medium
                 )
         )
         
@@ -207,15 +207,15 @@ private fun GetStartedButton(
                 containerColor = Color.Transparent,
                 contentColor = SparkTheme.colorScheme.onPrimary
             ),
-            shape = SparkThreadDesign.Shapes.Medium,
+            shape = BrainSparkDesign.Shapes.Medium,
             elevation = ButtonDefaults.buttonElevation(
-                defaultElevation = SparkThreadDesign.Elevation.Card,
-                pressedElevation = SparkThreadDesign.Elevation.Paper
+                defaultElevation = BrainSparkDesign.Elevation.Card,
+                pressedElevation = BrainSparkDesign.Elevation.Paper
             )
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(SparkThreadDesign.Spacing.Small)
+                horizontalArrangement = Arrangement.spacedBy(BrainSparkDesign.Spacing.Small)
             ) {
                 Icon(
                     imageVector = Icons.Default.Star,
@@ -224,7 +224,7 @@ private fun GetStartedButton(
                 )
                 Text(
                     text = "Begin Journey",
-                    style = SparkThreadDesign.Typography.TitleMedium.copy(
+                    style = BrainSparkDesign.Typography.TitleMedium.copy(
                         fontWeight = FontWeight.Medium,
                         letterSpacing = 0.5.sp
                     )

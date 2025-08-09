@@ -1,52 +1,53 @@
-import React, { forwardRef } from 'react';
-import { cn } from '../../lib/utils';
+"use client";
 
-export interface AvatarProps
-  extends React.HTMLAttributes<HTMLDivElement> {
-  src?: string;
-  alt?: string;
-  fallback?: string;
-  size?: 'sm' | 'md' | 'lg' | 'xl';
+import * as React from "react";
+import * as AvatarPrimitive from "@radix-ui/react-avatar@1.1.3";
+
+import { cn } from "./utils";
+
+function Avatar({
+  className,
+  ...props
+}: React.ComponentProps<typeof AvatarPrimitive.Root>) {
+  return (
+    <AvatarPrimitive.Root
+      data-slot="avatar"
+      className={cn(
+        "relative flex size-10 shrink-0 overflow-hidden rounded-full",
+        className,
+      )}
+      {...props}
+    />
+  );
 }
 
-const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
-  ({ className, src, alt, fallback, size = 'md', ...props }, ref) => {
-    const sizes = {
-      sm: 'h-8 w-8 text-xs',
-      md: 'h-10 w-10 text-sm',
-      lg: 'h-12 w-12 text-base',
-      xl: 'h-16 w-16 text-lg',
-    };
+function AvatarImage({
+  className,
+  ...props
+}: React.ComponentProps<typeof AvatarPrimitive.Image>) {
+  return (
+    <AvatarPrimitive.Image
+      data-slot="avatar-image"
+      className={cn("aspect-square size-full", className)}
+      {...props}
+    />
+  );
+}
 
-    return (
-      <div
-        ref={ref}
-        className={cn(
-          'relative flex shrink-0 overflow-hidden rounded-full bg-sage-100',
-          sizes[size],
-          className
-        )}
-        {...props}
-      >
-        {src ? (
-          <img
-            src={src}
-            alt={alt}
-            className="aspect-square h-full w-full object-cover"
-            onError={(e) => {
-              e.currentTarget.style.display = 'none';
-            }}
-          />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center bg-sage-200 text-sage-700 font-medium">
-            {fallback?.charAt(0)?.toUpperCase() || '?'}
-          </div>
-        )}
-      </div>
-    );
-  }
-);
+function AvatarFallback({
+  className,
+  ...props
+}: React.ComponentProps<typeof AvatarPrimitive.Fallback>) {
+  return (
+    <AvatarPrimitive.Fallback
+      data-slot="avatar-fallback"
+      className={cn(
+        "bg-muted flex size-full items-center justify-center rounded-full",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
 
-Avatar.displayName = 'Avatar';
-
-export { Avatar };
+export { Avatar, AvatarImage, AvatarFallback };

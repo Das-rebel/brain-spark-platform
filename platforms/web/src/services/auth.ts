@@ -102,6 +102,20 @@ export class AuthService {
     return { user: this.demoUser, error: null };
   }
 
+  // Generic sign in with provider
+  static async signInWithProvider(provider: 'github' | 'google' | 'demo'): Promise<{ user: AuthUser | null; error: AuthError | null }> {
+    switch (provider) {
+      case 'github':
+        return this.signInWithGitHub();
+      case 'google':
+        return this.signInWithGoogle();
+      case 'demo':
+        return this.signInDemo();
+      default:
+        return { user: null, error: { message: `Unsupported provider: ${provider}` } as AuthError };
+    }
+  }
+
   // Sign out
   static async signOut(): Promise<{ error: AuthError | null }> {
     if (isDemoMode) {

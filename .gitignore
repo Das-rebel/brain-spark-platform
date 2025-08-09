@@ -63,3 +63,19 @@ platforms/ios/*.xcodeproj/xcuserdata/
 pnpm-lock.yaml
 yarn.lock
 package-lock.json
+
+dev-debug.log
+# Dependency directories
+# Editor directories and files
+.idea
+.vscode
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+# OS specific
+
+# Task files
+# tasks.json
+# tasks/ 

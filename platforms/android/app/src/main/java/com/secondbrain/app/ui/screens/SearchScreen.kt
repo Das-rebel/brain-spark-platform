@@ -16,7 +16,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.secondbrain.app.data.model.Bookmark
-import com.secondbrain.app.design.SparkThreadDesign
+import com.secondbrain.app.design.BrainSparkDesign
 import com.secondbrain.app.ui.theme.spark.SparkTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -62,7 +62,7 @@ fun SearchScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .background(
-                    color = SparkThreadDesign.PaperEffects.WashiTexture
+                    color = BrainSparkDesign.PaperEffects.WashiTexture
                 )
         )
         
@@ -73,7 +73,7 @@ fun SearchScreen(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(SparkThreadDesign.Spacing.Medium)
+                    .padding(BrainSparkDesign.Spacing.Medium)
             ) {
                 // Search bar background gradient
                 Box(
@@ -81,7 +81,7 @@ fun SearchScreen(
                         .fillMaxWidth()
                         .background(
                             brush = SparkTheme.colorScheme.cardGradient,
-                            shape = SparkThreadDesign.Shapes.Medium
+                            shape = BrainSparkDesign.Shapes.Medium
                         )
                 )
                 
@@ -90,8 +90,8 @@ fun SearchScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(
-                            color = SparkThreadDesign.PaperEffects.PaperGrain,
-                            shape = SparkThreadDesign.Shapes.Medium
+                            color = BrainSparkDesign.PaperEffects.PaperGrain,
+                            shape = BrainSparkDesign.Shapes.Medium
                         )
                 )
                 
@@ -101,9 +101,9 @@ fun SearchScreen(
                         containerColor = Color.Transparent
                     ),
                     elevation = CardDefaults.cardElevation(
-                        defaultElevation = SparkThreadDesign.Elevation.Card
+                        defaultElevation = BrainSparkDesign.Elevation.Card
                     ),
-                    shape = SparkThreadDesign.Shapes.Medium
+                    shape = BrainSparkDesign.Shapes.Medium
                 ) {
             TextField(
                 value = searchQuery,
@@ -151,8 +151,8 @@ fun SearchScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(
-                                horizontal = SparkThreadDesign.Spacing.Medium,
-                                vertical = SparkThreadDesign.Spacing.Small
+                                horizontal = BrainSparkDesign.Spacing.Medium,
+                                vertical = BrainSparkDesign.Spacing.Small
                             )
                             .background(
                                 brush = Brush.horizontalGradient(
@@ -162,7 +162,7 @@ fun SearchScreen(
                                         SparkTheme.colorScheme.gold.copy(alpha = 0.1f)
                                     )
                                 ),
-                                shape = SparkThreadDesign.Shapes.Small
+                                shape = BrainSparkDesign.Shapes.Small
                             )
                     ) {
                         Text(
@@ -170,16 +170,16 @@ fun SearchScreen(
                             style = SparkTheme.typography.labelMedium,
                             color = SparkTheme.colorScheme.onSurfaceVariant,
                             fontWeight = FontWeight.Medium,
-                            modifier = Modifier.padding(SparkThreadDesign.Spacing.Small)
+                            modifier = Modifier.padding(BrainSparkDesign.Spacing.Small)
                         )
                     }
                 
                     LazyColumn(
                         contentPadding = PaddingValues(
-                            horizontal = SparkThreadDesign.Spacing.Medium,
-                            vertical = SparkThreadDesign.Spacing.Small
+                            horizontal = BrainSparkDesign.Spacing.Medium,
+                            vertical = BrainSparkDesign.Spacing.Small
                         ),
-                        verticalArrangement = Arrangement.spacedBy(SparkThreadDesign.Spacing.Small)
+                        verticalArrangement = Arrangement.spacedBy(BrainSparkDesign.Spacing.Small)
                     ) {
                         items(filteredBookmarks) { bookmark ->
                             BookmarkCard(
@@ -204,7 +204,7 @@ fun SearchScreen(
                                 tint = SparkTheme.colorScheme.outline,
                                 modifier = Modifier.size(64.dp)
                             )
-                            Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.Medium))
+                            Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.Medium))
                             Text(
                                 text = "No bookmarks found",
                                 style = SparkTheme.typography.titleMedium,
@@ -233,7 +233,7 @@ fun SearchScreen(
                             tint = SparkTheme.colorScheme.outline,
                             modifier = Modifier.size(64.dp)
                         )
-                        Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.Medium))
+                        Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.Medium))
                         Text(
                             text = "Search your bookmarks",
                             style = SparkTheme.typography.titleMedium,
@@ -266,12 +266,12 @@ private fun BookmarkCard(
             containerColor = SparkTheme.colorScheme.surface
         ),
         elevation = CardDefaults.cardElevation(
-            defaultElevation = SparkThreadDesign.Elevation.Card
+            defaultElevation = BrainSparkDesign.Elevation.Card
         ),
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(
-            modifier = Modifier.padding(SparkThreadDesign.Spacing.Medium)
+            modifier = Modifier.padding(BrainSparkDesign.Spacing.Medium)
         ) {
             Text(
                 text = bookmark.title,
@@ -280,7 +280,7 @@ private fun BookmarkCard(
                 fontWeight = FontWeight.SemiBold
             )
             
-            Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.ExtraSmall))
+            Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.ExtraSmall))
             
             Text(
                 text = bookmark.computedDomain,
@@ -290,7 +290,7 @@ private fun BookmarkCard(
             )
             
             bookmark.description?.let { description ->
-                Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.ExtraSmall))
+                Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.ExtraSmall))
                 Text(
                     text = description,
                     style = SparkTheme.typography.bodyMedium,
@@ -299,7 +299,7 @@ private fun BookmarkCard(
             }
             
             if (bookmark.tags.isNotEmpty()) {
-                Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.Small))
+                Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.Small))
                 Text(
                     text = bookmark.tags.joinToString(" • "),
                     style = SparkTheme.typography.labelSmall,

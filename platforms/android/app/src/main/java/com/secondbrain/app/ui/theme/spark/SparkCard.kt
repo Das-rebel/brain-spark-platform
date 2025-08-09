@@ -14,7 +14,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.secondbrain.app.design.SparkThreadDesign
+import com.secondbrain.app.design.BrainSparkDesign
 
 /**
  * Modern glass-morphism card component inspired by Spark Thread Stationery UI
@@ -28,7 +28,7 @@ fun SparkCard(
     containerColor: Color = SparkTheme.colorScheme.surface,
     contentColor: Color = contentColorFor(containerColor),
     tonalElevation: Dp = 0.dp,
-    shadowElevation: Dp = SparkThreadDesign.Elevation.Card,
+    shadowElevation: Dp = BrainSparkDesign.Elevation.Card,
     border: BorderStroke? = null,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     content: @Composable ColumnScope.() -> Unit
@@ -46,8 +46,8 @@ fun SparkCard(
                 .shadow(
                     elevation = animatedElevation,
                     shape = shape,
-                    ambientColor = SparkThreadDesign.PaperEffects.PaperShadow,
-                    spotColor = SparkThreadDesign.PaperEffects.SoftShadow
+                    ambientColor = BrainSparkDesign.PaperEffects.PaperShadow,
+                    spotColor = BrainSparkDesign.PaperEffects.SoftShadow
                 ),
             enabled = enabled,
             shape = shape,
@@ -65,8 +65,8 @@ fun SparkCard(
                 .shadow(
                     elevation = animatedElevation,
                     shape = shape,
-                    ambientColor = SparkThreadDesign.PaperEffects.PaperShadow,
-                    spotColor = SparkThreadDesign.PaperEffects.SoftShadow
+                    ambientColor = BrainSparkDesign.PaperEffects.PaperShadow,
+                    spotColor = BrainSparkDesign.PaperEffects.SoftShadow
                 ),
             shape = shape,
             color = containerColor,
@@ -111,7 +111,7 @@ private fun CardContent(
             modifier = Modifier
                 .matchParentSize()
                 .background(
-                    color = SparkThreadDesign.PaperEffects.PaperGrain,
+                    color = BrainSparkDesign.PaperEffects.PaperGrain,
                     shape = shape
                 )
         )
@@ -121,14 +121,14 @@ private fun CardContent(
             modifier = Modifier
                 .matchParentSize()
                 .background(
-                    color = SparkThreadDesign.PaperEffects.WashiTexture,
+                    color = BrainSparkDesign.PaperEffects.WashiTexture,
                     shape = shape
                 )
         )
         
         // Main content with enhanced padding
         Column(
-            modifier = Modifier.padding(SparkThreadDesign.Spacing.Large),
+            modifier = Modifier.padding(BrainSparkDesign.Spacing.Large),
             content = content
         )
     }

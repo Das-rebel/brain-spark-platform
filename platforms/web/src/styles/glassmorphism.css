@@ -1,0 +1,201 @@
+/* Brain Spark Knowledge Management Platform - Glassmorphism Effects */
+/* Implementation based on TreeQuest Agent 1 recommendations */
+
+/* ==========================================
+   GLASSMORPHISM BASE STYLES - Task 21.3
+   ========================================== */
+
+.glassmorphism {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.glassmorphism-strong {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.glassmorphism-light {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Dark mode glassmorphism */
+.dark .glassmorphism {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark .glassmorphism-strong {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.dark .glassmorphism-light {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Brain Spark specific glassmorphism variants */
+.glassmorphism-pink {
+  background: linear-gradient(
+    135deg,
+    rgba(233, 30, 99, 0.1) 0%,
+    rgba(248, 200, 212, 0.15) 100%
+  );
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(233, 30, 99, 0.2);
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px rgba(233, 30, 99, 0.1);
+}
+
+.glassmorphism-navy {
+  background: linear-gradient(
+    135deg,
+    rgba(44, 62, 80, 0.1) 0%,
+    rgba(52, 73, 94, 0.15) 100%
+  );
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(44, 62, 80, 0.2);
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px rgba(44, 62, 80, 0.1);
+}
+
+.glassmorphism-actionable {
+  background: linear-gradient(
+    135deg,
+    rgba(5, 150, 105, 0.1) 0%,
+    rgba(16, 185, 129, 0.15) 100%
+  );
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(5, 150, 105, 0.2);
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px rgba(5, 150, 105, 0.1);
+}
+
+/* Interactive glassmorphism effects */
+.glassmorphism-interactive {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.glassmorphism-interactive:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.dark .glassmorphism-interactive:hover {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* Glassmorphism card components */
+.glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card-compact {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  padding: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card-hero {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glassmorphism content containers */
+.glass-content {
+  position: relative;
+  z-index: 1;
+}
+
+.glass-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(233, 30, 99, 0.02) 0%,
+    rgba(248, 200, 212, 0.05) 50%,
+    rgba(44, 62, 80, 0.03) 100%
+  );
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Responsive glassmorphism adjustments */
+@media (max-width: 768px) {
+  .glassmorphism,
+  .glassmorphism-strong,
+  .glassmorphism-light {
+    backdrop-filter: blur(8px);
+    border-radius: 0.75rem;
+  }
+  
+  .glass-card {
+    padding: 1rem;
+  }
+  
+  .glass-card-hero {
+    padding: 1.5rem;
+  }
+}
+
+/* High contrast mode adjustments */
+@media (prefers-contrast: high) {
+  .glassmorphism,
+  .glassmorphism-strong,
+  .glassmorphism-light {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: none;
+    border: 2px solid #e9ecef;
+  }
+  
+  .dark .glassmorphism,
+  .dark .glassmorphism-strong,
+  .dark .glassmorphism-light {
+    background: rgba(44, 62, 80, 0.95);
+    border: 2px solid #495057;
+  }
+}
+
+/* Reduced motion adjustments */
+@media (prefers-reduced-motion: reduce) {
+  .glassmorphism-interactive,
+  .glassmorphism-interactive:hover {
+    transition: none;
+    transform: none;
+  }
+}

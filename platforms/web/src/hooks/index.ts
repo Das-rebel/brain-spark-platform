@@ -1,5 +1,8 @@
 // Export all custom hooks from this index file
 
+// Pagination hooks
+export { usePagination, useClientPagination } from './usePagination';
+
 // Auth hooks
 // export { default as useAuth } from './auth/useAuth';
 // export { default as useLogin } from './auth/useLogin';
@@ -17,6 +20,9 @@
 // export { default as useThrottle } from './utils/useThrottle';
 // export { default as useClickOutside } from './utils/useClickOutside';
 // export { default as useKeyboardShortcut } from './utils/useKeyboardShortcut';
+
+// Search hooks
+export { useSearchKeyboardShortcuts } from './useSearchKeyboardShortcuts';
 
 // Note: Hook files will be created by subsequent agents
 // This index serves as a central export point for all custom hooks

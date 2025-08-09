@@ -23,7 +23,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.secondbrain.app.design.SparkThreadDesign
+import com.secondbrain.app.design.BrainSparkDesign
 import com.secondbrain.app.ui.theme.spark.SparkTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -104,7 +104,7 @@ fun OnboardingFlow(
                     }
                 },
                 onSkipClick = onComplete,
-                modifier = Modifier.padding(SparkThreadDesign.Spacing.Large)
+                modifier = Modifier.padding(BrainSparkDesign.Spacing.Large)
             )
         }
         
@@ -154,7 +154,7 @@ private fun OnboardingPageContent(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(horizontal = SparkThreadDesign.Spacing.Large)
+            .padding(horizontal = BrainSparkDesign.Spacing.Large)
             .scale(contentScale),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
@@ -186,7 +186,7 @@ private fun OnboardingPageContent(
                 modifier = Modifier
                     .size(120.dp)
                     .background(
-                        color = SparkThreadDesign.PaperEffects.InkShadow.copy(alpha = 0.1f),
+                        color = BrainSparkDesign.PaperEffects.InkShadow.copy(alpha = 0.1f),
                         shape = CircleShape
                     )
             )
@@ -201,26 +201,26 @@ private fun OnboardingPageContent(
             )
         }
         
-        Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.Huge))
+        Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.Huge))
         
         // Title
         Text(
             text = page.title,
-            style = SparkThreadDesign.Typography.HeadlineLarge.copy(
+            style = BrainSparkDesign.Typography.HeadlineLarge.copy(
                 fontWeight = FontWeight.Light,
                 letterSpacing = 1.sp
             ),
-            color = SparkThreadDesign.Colors.Primary,
+            color = BrainSparkDesign.Colors.Primary,
             textAlign = TextAlign.Center,
             modifier = Modifier.graphicsLayer { alpha = contentAlpha }
         )
         
-        Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.Small))
+        Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.Small))
         
         // Japanese subtitle
         Text(
             text = page.subtitle,
-            style = SparkThreadDesign.Typography.TitleLarge.copy(
+            style = BrainSparkDesign.Typography.TitleLarge.copy(
                 fontWeight = FontWeight.Normal,
                 letterSpacing = 2.sp
             ),
@@ -229,19 +229,19 @@ private fun OnboardingPageContent(
             modifier = Modifier.graphicsLayer { alpha = contentAlpha }
         )
         
-        Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.Large))
+        Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.Large))
         
         // Description
         Text(
             text = page.description,
-            style = SparkThreadDesign.Typography.BodyLarge.copy(
+            style = BrainSparkDesign.Typography.BodyLarge.copy(
                 lineHeight = 28.sp
             ),
-            color = SparkThreadDesign.Colors.MutedForeground,
+            color = BrainSparkDesign.Colors.MutedForeground,
             textAlign = TextAlign.Center,
             modifier = Modifier
                 .graphicsLayer { alpha = contentAlpha }
-                .padding(horizontal = SparkThreadDesign.Spacing.Medium)
+                .padding(horizontal = BrainSparkDesign.Spacing.Medium)
         )
     }
 }
@@ -263,7 +263,7 @@ private fun OnboardingBottomNavigation(
     ) {
         // Page indicators
         Row(
-            horizontalArrangement = Arrangement.spacedBy(SparkThreadDesign.Spacing.Small)
+            horizontalArrangement = Arrangement.spacedBy(BrainSparkDesign.Spacing.Small)
         ) {
             repeat(totalPages) { index ->
                 val isActive = index == currentPage
@@ -282,9 +282,9 @@ private fun OnboardingBottomNavigation(
                         .scale(indicatorScale)
                         .background(
                             color = if (isActive) {
-                                SparkThreadDesign.Colors.Primary
+                                BrainSparkDesign.Colors.Primary
                             } else {
-                                SparkThreadDesign.Colors.MutedForeground.copy(alpha = 0.3f)
+                                BrainSparkDesign.Colors.MutedForeground.copy(alpha = 0.3f)
                             },
                             shape = CircleShape
                         )
@@ -292,7 +292,7 @@ private fun OnboardingBottomNavigation(
             }
         }
         
-        Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.Large))
+        Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.Large))
         
         // Navigation buttons
         Row(
@@ -304,12 +304,12 @@ private fun OnboardingBottomNavigation(
             TextButton(
                 onClick = onSkipClick,
                 colors = ButtonDefaults.textButtonColors(
-                    contentColor = SparkThreadDesign.Colors.MutedForeground
+                    contentColor = BrainSparkDesign.Colors.MutedForeground
                 )
             ) {
                 Text(
                     text = "Skip",
-                    style = SparkThreadDesign.Typography.TitleMedium
+                    style = BrainSparkDesign.Typography.TitleMedium
                 )
             }
             
@@ -345,24 +345,24 @@ private fun OnboardingNextButton(
     Box(
         modifier = modifier
             .scale(buttonScale)
-            .clip(SparkThreadDesign.Shapes.Medium)
+            .clip(BrainSparkDesign.Shapes.Medium)
             .background(brush = SparkTheme.colorScheme.inkGradient)
             .clickable {
                 isPressed = true
                 onClick()
             }
             .padding(
-                horizontal = SparkThreadDesign.Spacing.Large,
-                vertical = SparkThreadDesign.Spacing.Medium
+                horizontal = BrainSparkDesign.Spacing.Large,
+                vertical = BrainSparkDesign.Spacing.Medium
             )
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(SparkThreadDesign.Spacing.Small)
+            horizontalArrangement = Arrangement.spacedBy(BrainSparkDesign.Spacing.Small)
         ) {
             Text(
                 text = text,
-                style = SparkThreadDesign.Typography.TitleMedium.copy(
+                style = BrainSparkDesign.Typography.TitleMedium.copy(
                     fontWeight = FontWeight.Medium
                 ),
                 color = SparkTheme.colorScheme.onPrimary
@@ -412,7 +412,7 @@ private fun OnboardingBackground() {
                     brush = Brush.verticalGradient(
                         colors = listOf(
                             Color.Transparent,
-                            SparkThreadDesign.PaperEffects.WashiTexture.copy(alpha = 0.2f),
+                            BrainSparkDesign.PaperEffects.WashiTexture.copy(alpha = 0.2f),
                             Color.Transparent
                         )
                     )

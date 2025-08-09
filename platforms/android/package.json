@@ -1,0 +1,16 @@
+{
+  "name": "android",
+  "version": "1.0.0",
+  "description": "A modern Android application for managing and organizing your digital life, built with Kotlin, Jetpack Compose, and modern Android development practices.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "pngjs": "^7.0.0"
+  }
+}

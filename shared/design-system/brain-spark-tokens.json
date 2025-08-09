@@ -14,28 +14,74 @@
       "popoverForeground": "#1A1412"
     },
     "primary": {
-      "50": "#f5f3ff",
-      "100": "#ede9fe",
-      "200": "#ddd6fe",
-      "300": "#c4b5fd",
-      "400": "#a78bfa",
-      "500": "#8b5cf6",
-      "600": "#7c3aed",
-      "700": "#6d28d9",
-      "800": "#5b21b6",
-      "900": "#4c1d95",
-      "default": "#2D3748",
+      "50": "#fdf2f8",
+      "100": "#fce7f3",
+      "200": "#fbcfe8",
+      "300": "#f9a8d4",
+      "400": "#f472b6",
+      "500": "#e91e63",
+      "600": "#db2777",
+      "700": "#be185d",
+      "800": "#9d174d",
+      "900": "#831843",
+      "default": "#e91e63",
       "foreground": "#FBF9F5"
     },
     "secondary": {
-      "50": "#fdfcf1",
-      "100": "#faf8e1",
-      "200": "#f4efbd",
-      "300": "#ece18e",
-      "400": "#e0cf5c",
-      "500": "#d4af37",
-      "default": "#F2F0EA",
-      "foreground": "#493E36"
+      "50": "#fef7f9",
+      "100": "#fdf2f5",
+      "200": "#fce7f0",
+      "300": "#fbd1e6",
+      "400": "#f8c8d4",
+      "500": "#f4a5c7",
+      "600": "#f087b8",
+      "700": "#e85a9a",
+      "800": "#d61f69",
+      "900": "#b91c47",
+      "default": "#f8c8d4",
+      "foreground": "#1A1412"
+    },
+    "navy": {
+      "50": "#f8fafc",
+      "100": "#f1f5f9",
+      "200": "#e2e8f0",
+      "300": "#cbd5e1",
+      "400": "#94a3b8",
+      "500": "#64748b",
+      "600": "#475569",
+      "700": "#334155",
+      "800": "#2c3e50",
+      "900": "#1e293b",
+      "default": "#2c3e50",
+      "foreground": "#FBF9F5"
+    },
+    "sage": {
+      "50": "#f6f7f6",
+      "100": "#e3e7e3",
+      "200": "#c7d0c7",
+      "300": "#a3b1a3",
+      "400": "#7c9885",
+      "500": "#5a7a5a",
+      "600": "#4a6b4a",
+      "700": "#3d5a3d",
+      "800": "#334a33",
+      "900": "#2b3d2b",
+      "default": "#7c9885",
+      "foreground": "#FBF9F5"
+    },
+    "actionable": {
+      "50": "#ecfdf5",
+      "100": "#d1fae5",
+      "200": "#a7f3d0",
+      "300": "#6ee7b7",
+      "400": "#34d399",
+      "500": "#059669",
+      "600": "#047857",
+      "700": "#065f46",
+      "800": "#064e3b",
+      "900": "#064e3b",
+      "default": "#059669",
+      "foreground": "#FBF9F5"
     },
     "japanese": {
       "sakura": "#E2A3A3",
@@ -56,8 +102,8 @@
       "foreground": "#6B645C"
     },
     "accent": {
-      "default": "#DB7079",
-      "foreground": "#F9F8F5"
+      "default": "#e91e63",
+      "foreground": "#FBF9F5"
     },
     "destructive": {
       "default": "#DC2626",
@@ -65,15 +111,17 @@
     },
     "border": "#E8E4DB",
     "input": "#E8E4DB",
-    "ring": "#2D3748"
+    "ring": "#e91e63"
   },
   "gradients": {
-    "brainSparkGradient": "linear-gradient(135deg, #d946ef 0%, #8b5cf6 50%, #7c3aed 100%)",
-    "brainSparkPinkGradient": "linear-gradient(135deg, #E2A3A3 0%, #F2F0EA 100%)",
+    "brainSparkGradient": "linear-gradient(135deg, #e91e63 0%, #f8c8d4 50%, #2c3e50 100%)",
+    "brainSparkPinkGradient": "linear-gradient(135deg, #e91e63 0%, #f8c8d4 100%)",
+    "brainSparkNavyGradient": "linear-gradient(135deg, #2c3e50 0%, #7c9885 100%)",
+    "brainSparkSageGradient": "linear-gradient(135deg, #7c9885 0%, #059669 100%)",
     "paperTexture": "linear-gradient(135deg, #FBF9F5 0%, #F7F3E9 100%)",
     "washiGradient": "linear-gradient(135deg, #F7F3E9 0%, #F2F0EA 100%)",
-    "inkGradient": "linear-gradient(135deg, #2D3748 0%, #1A202C 100%)",
-    "sakuraGradient": "radial-gradient(circle, #E2A3A3 0%, #D4969C 100%)",
+    "inkGradient": "linear-gradient(135deg, #2c3e50 0%, #1A202C 100%)",
+    "sakuraGradient": "radial-gradient(circle, #e91e63 0%, #f8c8d4 100%)",
     "goldGradient": "linear-gradient(135deg, #F0D175 0%, #D4AF37 100%)",
     "backgroundGradient": "linear-gradient(to bottom, #FBF9F5 0%, #F7F3E9 100%)",
     "cardGradient": "linear-gradient(135deg, #FFFDF7 0%, #FBF9F5 100%)"

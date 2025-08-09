@@ -1,95 +1,31 @@
-import React, { forwardRef } from 'react';
-import { cn } from '../../lib/utils';
+"use client";
 
-export interface SwitchProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'> {
-  label?: string;
-  description?: string;
-  size?: 'sm' | 'md' | 'lg';
-}
+import * as React from "react";
+import * as SwitchPrimitive from "@radix-ui/react-switch@1.1.3";
 
-const Switch = forwardRef<HTMLInputElement, SwitchProps>(
-  ({ className, label, description, size = 'md', id, ...props }, ref) => {
-    const switchId = id || `switch-${Math.random().toString(36).substr(2, 9)}`;
+import { cn } from "./utils";
 
-    const sizes = {
-      sm: {
-        track: 'h-4 w-7',
-        thumb: 'h-3 w-3',
-        translate: 'translate-x-3',
-      },
-      md: {
-        track: 'h-5 w-9',
-        thumb: 'h-4 w-4',
-        translate: 'translate-x-4',
-      },
-      lg: {
-        track: 'h-6 w-11',
-        thumb: 'h-5 w-5',
-        translate: 'translate-x-5',
-      },
-    };
-
-    return (
-      <div className="flex items-start space-x-3">
-        <div className="flex items-center">
-          <label
-            htmlFor={switchId}
-            className={cn(
-              'relative inline-flex cursor-pointer items-center',
-              props.disabled && 'cursor-not-allowed opacity-50'
-            )}
-          >
-            <input
-              type="checkbox"
-              id={switchId}
-              ref={ref}
-              className="sr-only"
-              {...props}
-            />
-            <div
-              className={cn(
-                'relative rounded-full transition-colors duration-200 ease-in-out',
-                'bg-sage-200 peer-checked:bg-sage-600',
-                'peer-focus:ring-2 peer-focus:ring-sage-500 peer-focus:ring-offset-2',
-                'peer-disabled:cursor-not-allowed peer-disabled:opacity-50',
-                sizes[size].track,
-                className
-              )}
-            >
-              <div
-                className={cn(
-                  'absolute left-0.5 top-0.5 rounded-full bg-white transition-transform duration-200 ease-in-out',
-                  'peer-checked:translate-x-full',
-                  sizes[size].thumb,
-                  `peer-checked:${sizes[size].translate}`
-                )}
-              />
-            </div>
-          </label>
-        </div>
-        {(label || description) && (
-          <div className="flex-1">
-            {label && (
-              <label
-                htmlFor={switchId}
-                className="text-sm font-medium text-ink-900 cursor-pointer"
-              >
-                {label}
-              </label>
-            )}
-            {description && (
-              <p className="text-xs text-ink-600 mt-1">
-                {description}
-              </p>
-            )}
-          </div>
+function Switch({
+  className,
+  ...props
+}: React.ComponentProps<typeof SwitchPrimitive.Root>) {
+  return (
+    <SwitchPrimitive.Root
+      data-slot="switch"
+      className={cn(
+        "peer data-[state=checked]:bg-primary data-[state=unchecked]:bg-switch-background focus-visible:border-ring focus-visible:ring-ring/50 dark:data-[state=unchecked]:bg-input/80 inline-flex h-[1.15rem] w-8 shrink-0 items-center rounded-full border border-transparent transition-all outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50",
+        className,
+      )}
+      {...props}
+    >
+      <SwitchPrimitive.Thumb
+        data-slot="switch-thumb"
+        className={cn(
+          "bg-card dark:data-[state=unchecked]:bg-card-foreground dark:data-[state=checked]:bg-primary-foreground pointer-events-none block size-4 rounded-full ring-0 transition-transform data-[state=checked]:translate-x-[calc(100%-2px)] data-[state=unchecked]:translate-x-0",
         )}
-      </div>
-    );
-  }
-);
-
-Switch.displayName = 'Switch';
+      />
+    </SwitchPrimitive.Root>
+  );
+}
 
 export { Switch };

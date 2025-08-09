@@ -38,7 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.secondbrain.app.data.model.Bookmark
 import com.secondbrain.app.data.model.Collection
-import com.secondbrain.app.design.SparkThreadDesign
+import com.secondbrain.app.design.BrainSparkDesign
 import com.secondbrain.app.ui.theme.spark.SparkCard
 import com.secondbrain.app.ui.theme.spark.SparkTheme
 import com.secondbrain.app.ui.components.SparkBottomNavigationWithEffects
@@ -52,6 +52,7 @@ import com.secondbrain.app.ui.components.ResponsiveScaffold
 import com.secondbrain.app.ui.components.ViewMode
 import com.secondbrain.app.ui.screens.LandingPageScreen
 import com.secondbrain.app.ui.screens.SearchScreen
+import com.secondbrain.app.ui.screens.SimpleBrainSparkDashboard
 import com.secondbrain.app.ui.utils.*
 import kotlinx.coroutines.launch
 
@@ -60,7 +61,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         
         setContent {
-            SparkTheme {
+            com.brainspark.app.design.BrainSparkTheme {
                 val app = application as SecondBrainApplication
                 SecondBrainApp(app)
             }
@@ -75,7 +76,7 @@ fun SecondBrainApp(app: SecondBrainApplication) {
     val coroutineScope = rememberCoroutineScope()
     
     // Navigation state
-    var selectedTab by remember { mutableIntStateOf(0) } // 0: Landing, 1: Bookmarks, 2: Collections, 3: Search
+    var selectedTab by remember { mutableIntStateOf(0) } // 0: Dashboard, 1: Landing, 2: Bookmarks, 3: Collections, 4: Search
     var showOnboarding by remember { mutableStateOf(false) } // Set to true for new users
     var isFirstLaunch by remember { mutableStateOf(true) }
     
@@ -169,7 +170,7 @@ fun SecondBrainApp(app: SecondBrainApplication) {
             // Enhanced TopAppBar with gradient background
             Surface(
                 color = Color.Transparent,
-                shadowElevation = SparkThreadDesign.Elevation.Card
+                shadowElevation = BrainSparkDesign.Elevation.Card
             ) {
                 Box(
                     modifier = Modifier
@@ -183,7 +184,7 @@ fun SecondBrainApp(app: SecondBrainApplication) {
                         modifier = Modifier
                             .fillMaxWidth()
                             .background(
-                                color = SparkThreadDesign.PaperEffects.InkShadow
+                                color = BrainSparkDesign.PaperEffects.InkShadow
                             )
                     )
                     
@@ -215,19 +216,20 @@ fun SecondBrainApp(app: SecondBrainApplication) {
         bottomBar = {
             SparkBottomNavigationWithEffects(
                 selectedTab = when (selectedTab) {
-                    0 -> 0 // Landing -> Home
-                    1 -> 0 // Bookmarks -> Home (they're the same for now)
-                    2 -> 2 // Collections -> Collections  
-                    3 -> 1 // Search -> Search
+                    0 -> 0 // Dashboard -> Home
+                    1 -> 1 // Landing -> Landing
+                    2 -> 2 // Bookmarks -> Bookmarks
+                    3 -> 3 // Collections -> Collections  
+                    4 -> 4 // Search -> Search
                     else -> 0
                 },
                 onTabSelected = { tabIndex ->
                     selectedTab = when (tabIndex) {
-                        0 -> 0 // Home -> Landing
-                        1 -> 3 // Search -> Search
-                        2 -> 2 // Collections -> Collections
-                        3 -> 1 // Favorites -> Bookmarks
-                        4 -> 0 // Settings -> Landing (for now)
+                        0 -> 0 // Home -> Dashboard
+                        1 -> 1 // Landing -> Landing
+                        2 -> 2 // Bookmarks -> Bookmarks
+                        3 -> 3 // Collections -> Collections
+                        4 -> 4 // Search -> Search
                         else -> 0
                     }
                 }
@@ -246,14 +248,14 @@ fun SecondBrainApp(app: SecondBrainApplication) {
                         modifier = Modifier
                             .background(
                                 brush = SparkTheme.colorScheme.sakuraGradient,
-                                shape = SparkThreadDesign.Shapes.Stamp
+                                shape = BrainSparkDesign.Shapes.Stamp
                             )
                     ) {
                         Box(
                             modifier = Modifier
                                 .background(
-                                    color = SparkThreadDesign.PaperEffects.SealImprint,
-                                    shape = SparkThreadDesign.Shapes.Stamp
+                                    color = BrainSparkDesign.PaperEffects.SealImprint,
+                                    shape = BrainSparkDesign.Shapes.Stamp
                                 )
                                 .size(56.dp),
                             contentAlignment = Alignment.Center
@@ -283,7 +285,7 @@ fun SecondBrainApp(app: SecondBrainApplication) {
                         brush = Brush.verticalGradient(
                             colors = listOf(
                                 Color.Transparent,
-                                SparkThreadDesign.PaperEffects.WashiTexture.copy(alpha = 0.3f),
+                                BrainSparkDesign.PaperEffects.WashiTexture.copy(alpha = 0.3f),
                                 Color.Transparent
                             )
                         )
@@ -291,7 +293,16 @@ fun SecondBrainApp(app: SecondBrainApplication) {
             )
             
             when (selectedTab) {
-                0 -> LandingPageScreen(
+                0 -> {
+                    // Import and use the new modernized dashboard
+                    com.brainspark.app.ui.screens.ModernBrainSparkDashboard(
+                        onNavigateToBookmarks = { selectedTab = 2 },
+                        onNavigateToLearningPaths = { onQuickActionClick("learning_paths") },
+                        onNavigateToAnalytics = { onQuickActionClick("analytics") },
+                        onQuickCapture = { onQuickActionClick("quick_capture") }
+                    )
+                }
+                1 -> LandingPageScreen(
                     onGetStartedClick = ::onGetStartedClick,
                     onFeatureClick = ::onFeatureClick,
                     onAddBookmarkClick = { onQuickActionClick("add_bookmark") },
@@ -299,7 +310,7 @@ fun SecondBrainApp(app: SecondBrainApplication) {
                     onCollectionsClick = { onQuickActionClick("collections") },
                     onFavoritesClick = { onQuickActionClick("favorites") }
                 )
-                1 -> ResponsiveContentWrapper {
+                2 -> ResponsiveContentWrapper {
                     ResponsiveBookmarksScreen(
                         bookmarks = bookmarks,
                         isLoading = isLoading,
@@ -307,7 +318,7 @@ fun SecondBrainApp(app: SecondBrainApplication) {
                         onFavoriteClick = ::onBookmarkFavorite
                     )
                 }
-                2 -> ResponsiveContentWrapper {
+                3 -> ResponsiveContentWrapper {
                     ResponsiveCollectionsScreen(
                         collections = collections,
                         bookmarks = bookmarks,
@@ -315,7 +326,7 @@ fun SecondBrainApp(app: SecondBrainApplication) {
                         onCollectionClick = ::onCollectionClick
                     )
                 }
-                3 -> SearchScreen(
+                4 -> SearchScreen(
                     bookmarks = bookmarks,
                     onBookmarkClick = ::onBookmarkClick,
                     onFavoriteClick = ::onBookmarkFavorite,
@@ -352,10 +363,10 @@ fun BookmarksScreen(
         LazyColumn(
             modifier = modifier.fillMaxSize(),
             contentPadding = PaddingValues(
-                vertical = SparkThreadDesign.Spacing.Medium,
-                horizontal = SparkThreadDesign.Spacing.Small
+                vertical = BrainSparkDesign.Spacing.Medium,
+                horizontal = BrainSparkDesign.Spacing.Small
             ),
-            verticalArrangement = Arrangement.spacedBy(SparkThreadDesign.Spacing.Medium)
+            verticalArrangement = Arrangement.spacedBy(BrainSparkDesign.Spacing.Medium)
         ) {
             items(
                 items = bookmarks,
@@ -428,9 +439,9 @@ fun BookmarkCard(
                 onClick = { onBookmarkClick(bookmark) },
                 onLongClick = { /* TODO: Show context menu */ }
             ),
-        shadowElevation = if (isPressed) SparkThreadDesign.Elevation.Paper else SparkThreadDesign.Elevation.Card,
-        containerColor = SparkThreadDesign.Colors.Card,
-        shape = SparkThreadDesign.Shapes.Medium
+        shadowElevation = if (isPressed) BrainSparkDesign.Elevation.Paper else BrainSparkDesign.Elevation.Card,
+        containerColor = BrainSparkDesign.Colors.Card,
+        shape = BrainSparkDesign.Shapes.Medium
     ) {
         Box {
             // Enhanced paper texture background for bookmark cards
@@ -438,8 +449,8 @@ fun BookmarkCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(
-                        brush = SparkTheme.colorScheme.washiGradient,
-                        shape = SparkThreadDesign.Shapes.Medium
+                                                        brush = BrainSparkDesign.Gradients.WashiGradient,
+                        shape = BrainSparkDesign.Shapes.Medium
                     )
             )
             
@@ -448,19 +459,19 @@ fun BookmarkCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(
-                        color = SparkThreadDesign.PaperEffects.WashiTexture,
-                        shape = SparkThreadDesign.Shapes.Medium
+                        color = BrainSparkDesign.PaperEffects.WashiTexture,
+                        shape = BrainSparkDesign.Shapes.Medium
                     )
             )
             
             Column(
                 modifier = Modifier
-                    .padding(SparkThreadDesign.Spacing.Large)
+                    .padding(BrainSparkDesign.Spacing.Large)
                     .background(
-                        brush = SparkThreadDesign.Colors.CardGradient,
-                        shape = SparkThreadDesign.Shapes.Medium
+                        brush = BrainSparkDesign.Colors.CardGradient,
+                        shape = BrainSparkDesign.Shapes.Medium
                     )
-                    .padding(SparkThreadDesign.Spacing.Medium)
+                    .padding(BrainSparkDesign.Spacing.Medium)
             ) {
             // Header row with favicon and metadata - Tweet-style layout
             Row(
@@ -472,12 +483,12 @@ fun BookmarkCard(
                     modifier = Modifier
                         .size(48.dp) // Twitter-like avatar size
                         .background(
-                            brush = SparkThreadDesign.Colors.WashiGradient,
+                            brush = BrainSparkDesign.Gradients.WashiGradient,
                             shape = CircleShape
                         )
                         .padding(2.dp)
                         .background(
-                            color = SparkThreadDesign.Colors.Background,
+                            color = BrainSparkDesign.Colors.Background,
                             shape = CircleShape
                         )
                         .clip(CircleShape),
@@ -496,7 +507,7 @@ fun BookmarkCard(
                             text = bookmark.computedDomain.take(2).uppercase().ifEmpty { 
                                 bookmark.title.take(2).uppercase() 
                             },
-                            style = SparkThreadDesign.Typography.TitleMedium.copy(
+                            style = BrainSparkDesign.Typography.TitleMedium.copy(
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 14.sp
                             ),
@@ -505,7 +516,7 @@ fun BookmarkCard(
                     }
                 }
                 
-                Spacer(modifier = Modifier.width(SparkThreadDesign.Spacing.Medium))
+                Spacer(modifier = Modifier.width(BrainSparkDesign.Spacing.Medium))
                 
                 // Title and metadata column - Tweet content area
                 Column(
@@ -518,35 +529,35 @@ fun BookmarkCard(
                     ) {
                         Text(
                             text = bookmark.computedDomain.ifEmpty { "bookmark" },
-                            style = SparkThreadDesign.Typography.TitleMedium.copy(
+                            style = BrainSparkDesign.Typography.TitleMedium.copy(
                                 fontWeight = FontWeight.SemiBold
                             ),
-                            color = SparkThreadDesign.Colors.Foreground,
+                            color = BrainSparkDesign.Colors.Foreground,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f, fill = false)
                         )
                         
-                        Spacer(modifier = Modifier.width(SparkThreadDesign.Spacing.Small))
+                        Spacer(modifier = Modifier.width(BrainSparkDesign.Spacing.Small))
                         
                         // Domain handle-style text
                         Text(
                             text = "• ${bookmark.openCount} views",
-                            style = SparkThreadDesign.Typography.BodySmall,
-                            color = SparkThreadDesign.Colors.MutedForeground,
+                            style = BrainSparkDesign.Typography.BodySmall,
+                            color = BrainSparkDesign.Colors.MutedForeground,
                             maxLines = 1
                         )
                     }
                     
-                    Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.Small))
+                    Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.Small))
                     
                     // Main bookmark title - like tweet content
                     Text(
                         text = bookmark.title,
-                        style = SparkThreadDesign.Typography.BodyLarge.copy(
+                        style = BrainSparkDesign.Typography.BodyLarge.copy(
                             lineHeight = 22.sp
                         ),
-                        color = SparkThreadDesign.Colors.Foreground,
+                        color = BrainSparkDesign.Colors.Foreground,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -554,11 +565,11 @@ fun BookmarkCard(
                     // Description if available
                     bookmark.description?.let { description ->
                         if (description.isNotBlank()) {
-                            Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.Small))
+                            Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.Small))
                             Text(
                                 text = description,
-                                style = SparkThreadDesign.Typography.BodyMedium,
-                                color = SparkThreadDesign.Colors.MutedForeground,
+                                style = BrainSparkDesign.Typography.BodyMedium,
+                                color = BrainSparkDesign.Colors.MutedForeground,
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -566,21 +577,21 @@ fun BookmarkCard(
                     }
                     
                     // URL preview - styled like tweet link preview
-                    Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.Small))
+                    Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.Small))
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
-                        color = SparkThreadDesign.Colors.Muted.copy(alpha = 0.3f),
-                        shape = SparkThreadDesign.Shapes.Small
+                        color = BrainSparkDesign.Colors.Muted.copy(alpha = 0.3f),
+                        shape = BrainSparkDesign.Shapes.Small
                     ) {
                         Text(
                             text = bookmark.url,
-                            style = SparkThreadDesign.Typography.BodySmall,
-                            color = SparkThreadDesign.Colors.Primary,
+                            style = BrainSparkDesign.Typography.BodySmall,
+                            color = BrainSparkDesign.Colors.Primary,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.padding(
-                                horizontal = SparkThreadDesign.Spacing.Medium,
-                                vertical = SparkThreadDesign.Spacing.Small
+                                horizontal = BrainSparkDesign.Spacing.Medium,
+                                vertical = BrainSparkDesign.Spacing.Small
                             )
                         )
                     }
@@ -589,9 +600,9 @@ fun BookmarkCard(
             
             // Tags row - like tweet hashtags
             if (bookmark.tags.isNotEmpty()) {
-                Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.Medium))
+                Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.Medium))
                 Row(
-                    horizontalArrangement = Arrangement.spacedBy(SparkThreadDesign.Spacing.Small),
+                    horizontalArrangement = Arrangement.spacedBy(BrainSparkDesign.Spacing.Small),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     bookmark.tags.take(3).forEach { tag ->
@@ -599,28 +610,28 @@ fun BookmarkCard(
                             modifier = Modifier
                                 .background(
                                     brush = SparkTheme.colorScheme.sakuraGradient,
-                                    shape = SparkThreadDesign.Shapes.Small
+                                    shape = BrainSparkDesign.Shapes.Small
                                 )
-                                .clip(SparkThreadDesign.Shapes.Small)
+                                .clip(BrainSparkDesign.Shapes.Small)
                                 .clickable { /* TODO: Filter by tag */ }
                         ) {
                             // Ink shadow overlay for text depth
                             Box(
                                 modifier = Modifier
                                     .background(
-                                        color = SparkThreadDesign.PaperEffects.InkShadow.copy(alpha = 0.05f),
-                                        shape = SparkThreadDesign.Shapes.Small
+                                        color = BrainSparkDesign.PaperEffects.InkShadow.copy(alpha = 0.05f),
+                                        shape = BrainSparkDesign.Shapes.Small
                                     )
                             ) {
                                 Text(
                                     text = "#$tag",
-                                    style = SparkThreadDesign.Typography.LabelMedium.copy(
+                                    style = BrainSparkDesign.Typography.LabelMedium.copy(
                                         fontWeight = FontWeight.Medium
                                     ),
-                                    color = SparkThreadDesign.Colors.Primary,
+                                    color = BrainSparkDesign.Colors.Primary,
                                     modifier = Modifier.padding(
-                                        horizontal = SparkThreadDesign.Spacing.Medium,
-                                        vertical = SparkThreadDesign.Spacing.Small
+                                        horizontal = BrainSparkDesign.Spacing.Medium,
+                                        vertical = BrainSparkDesign.Spacing.Small
                                     )
                                 )
                             }
@@ -629,11 +640,11 @@ fun BookmarkCard(
                     if (bookmark.tags.size > 3) {
                         Text(
                             text = "+${bookmark.tags.size - 3}",
-                            style = SparkThreadDesign.Typography.LabelSmall,
-                            color = SparkThreadDesign.Colors.MutedForeground,
+                            style = BrainSparkDesign.Typography.LabelSmall,
+                            color = BrainSparkDesign.Colors.MutedForeground,
                             modifier = Modifier.padding(
-                                horizontal = SparkThreadDesign.Spacing.Small,
-                                vertical = SparkThreadDesign.Spacing.Small
+                                horizontal = BrainSparkDesign.Spacing.Small,
+                                vertical = BrainSparkDesign.Spacing.Small
                             )
                         )
                     }
@@ -641,7 +652,7 @@ fun BookmarkCard(
             }
             
             // Action buttons row - Twitter-style bottom actions
-            Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.Medium))
+            Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.Medium))
             Row(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
@@ -651,13 +662,13 @@ fun BookmarkCard(
                 Text(
                     text = java.text.SimpleDateFormat("MMM dd", java.util.Locale.getDefault())
                         .format(bookmark.createdAt),
-                    style = SparkThreadDesign.Typography.LabelSmall,
-                    color = SparkThreadDesign.Colors.MutedForeground
+                    style = BrainSparkDesign.Typography.LabelSmall,
+                    color = BrainSparkDesign.Colors.MutedForeground
                 )
                 
                 // Right side - action buttons
                 Row(
-                    horizontalArrangement = Arrangement.spacedBy(SparkThreadDesign.Spacing.Medium),
+                    horizontalArrangement = Arrangement.spacedBy(BrainSparkDesign.Spacing.Medium),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     // Enhanced favorite button with gradient background
@@ -668,7 +679,7 @@ fun BookmarkCard(
                                 brush = if (bookmark.isFavorite) {
                                     Brush.radialGradient(
                                         colors = listOf(
-                                            SparkThreadDesign.Colors.SealRed.copy(alpha = 0.2f),
+                                            BrainSparkDesign.Colors.SealRed.copy(alpha = 0.2f),
                                             Color.Transparent
                                         )
                                     )
@@ -688,7 +699,7 @@ fun BookmarkCard(
                         Icon(
                             imageVector = if (bookmark.isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                             contentDescription = if (bookmark.isFavorite) "Remove from favorites" else "Add to favorites",
-                            tint = if (bookmark.isFavorite) SparkThreadDesign.Colors.SealRed else SparkThreadDesign.Colors.MutedForeground,
+                            tint = if (bookmark.isFavorite) BrainSparkDesign.Colors.SealRed else BrainSparkDesign.Colors.MutedForeground,
                             modifier = Modifier.size(18.dp)
                         )
                     }
@@ -712,7 +723,7 @@ fun BookmarkCard(
                         Icon(
                             imageVector = Icons.Default.Share,
                             contentDescription = "Share bookmark",
-                            tint = SparkThreadDesign.Colors.MutedForeground,
+                            tint = BrainSparkDesign.Colors.MutedForeground,
                             modifier = Modifier.size(18.dp)
                         )
                     }
@@ -736,7 +747,7 @@ fun BookmarkCard(
                         Icon(
                             imageVector = Icons.Default.MoreVert,
                             contentDescription = "More options",
-                            tint = SparkThreadDesign.Colors.MutedForeground,
+                            tint = BrainSparkDesign.Colors.MutedForeground,
                             modifier = Modifier.size(18.dp)
                         )
                     }
@@ -776,7 +787,7 @@ fun CollectionCard(
                     modifier = Modifier
                         .size(40.dp)
                         .background(
-                            color = SparkThreadDesign.PaperEffects.InkShadow.copy(alpha = 0.1f),
+                            color = BrainSparkDesign.PaperEffects.InkShadow.copy(alpha = 0.1f),
                             shape = CircleShape
                         )
                 )
@@ -786,7 +797,7 @@ fun CollectionCard(
                     modifier = Modifier
                         .size(40.dp)
                         .background(
-                            color = SparkThreadDesign.PaperEffects.SealImprint.copy(alpha = 0.05f),
+                            color = BrainSparkDesign.PaperEffects.SealImprint.copy(alpha = 0.05f),
                             shape = CircleShape
                         )
                 )
@@ -865,17 +876,17 @@ fun ResponsiveBookmarksScreen(
                     Icons.Default.Star,
                     contentDescription = null,
                     modifier = Modifier.size(64.dp),
-                    tint = SparkThreadDesign.Colors.MutedForeground
+                    tint = BrainSparkDesign.Colors.MutedForeground
                 )
                 Text(
                     "No bookmarks yet",
                     style = SparkTheme.typography.titleMedium,
-                    color = SparkThreadDesign.Colors.Foreground
+                    color = BrainSparkDesign.Colors.Foreground
                 )
                 Text(
                     "Tap + to add your first bookmark!",
                     style = SparkTheme.typography.bodyMedium,
-                    color = SparkThreadDesign.Colors.MutedForeground
+                    color = BrainSparkDesign.Colors.MutedForeground
                 )
             }
         }
@@ -919,17 +930,17 @@ fun ResponsiveCollectionsScreen(
                     Icons.Default.Star,
                     contentDescription = null,
                     modifier = Modifier.size(64.dp),
-                    tint = SparkThreadDesign.Colors.MutedForeground
+                    tint = BrainSparkDesign.Colors.MutedForeground
                 )
                 Text(
                     "No collections yet",
                     style = SparkTheme.typography.titleMedium,
-                    color = SparkThreadDesign.Colors.Foreground
+                    color = BrainSparkDesign.Colors.Foreground
                 )
                 Text(
                     "Create collections to organize your bookmarks",
                     style = SparkTheme.typography.bodyMedium,
-                    color = SparkThreadDesign.Colors.MutedForeground
+                    color = BrainSparkDesign.Colors.MutedForeground
                 )
             }
         }

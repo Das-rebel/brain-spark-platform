@@ -1,7 +1,6 @@
 import React from 'react';
 import { Navigate, Route, BrowserRouter as Router, Routes } from 'react-router-dom';
-import { useAuth } from '../../contexts/AuthContext';
-import LoadingSpinner from '../common/LoadingSpinner';
+import { ProtectedRoute } from '../auth';
 
 // Layout components
 import DashboardLayout from '../layout/DashboardLayout';
@@ -15,36 +14,8 @@ import CollectionsPage from '../pages/CollectionsPage';
 import SearchPage from '../pages/SearchPage';
 import SettingsPage from '../pages/SettingsPage';
 import AuthCallbackPage from '../pages/AuthCallbackPage';
-
-// Protected Route Component
-const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { isAuthenticated, isLoading } = useAuth();
-
-  if (isLoading) {
-    return <LoadingSpinner />;
-  }
-
-  if (!isAuthenticated) {
-    return <Navigate to="/login" replace />;
-  }
-
-  return <>{children}</>;
-};
-
-// Public Route Component (redirect to dashboard if authenticated)
-const PublicRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { isAuthenticated, isLoading } = useAuth();
-
-  if (isLoading) {
-    return <LoadingSpinner />;
-  }
-
-  if (isAuthenticated) {
-    return <Navigate to="/dashboard" replace />;
-  }
-
-  return <>{children}</>;
-};
+import AIChatPage from '../pages/AIChatPage';
+import LearningPathsPage from '../pages/LearningPathsPage';
 
 const AppRouter: React.FC = () => {
   return (
@@ -54,11 +25,11 @@ const AppRouter: React.FC = () => {
         <Route
           path="/login"
           element={
-            <PublicRoute>
+            <ProtectedRoute requireAuth={false}>
               <AuthLayout>
                 <LoginPage />
               </AuthLayout>
-            </PublicRoute>
+            </ProtectedRoute>
           }
         />
         
@@ -111,6 +82,28 @@ const AppRouter: React.FC = () => {
             <ProtectedRoute>
               <DashboardLayout>
                 <SearchPage />
+              </DashboardLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/learning"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout>
+                <LearningPathsPage />
+              </DashboardLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/chat"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout>
+                <AIChatPage />
               </DashboardLayout>
             </ProtectedRoute>
           }

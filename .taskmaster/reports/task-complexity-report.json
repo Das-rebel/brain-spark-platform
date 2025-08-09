@@ -1,0 +1,93 @@
+{
+	"meta": {
+		"generatedAt": "2025-08-08T17:41:04.455Z",
+		"tasksAnalyzed": 10,
+		"totalTasks": 40,
+		"analysisCount": 10,
+		"thresholdScore": 5,
+		"projectName": "Taskmaster",
+		"usedResearch": true
+	},
+	"complexityAnalysis": [
+		{
+			"taskId": 31,
+			"taskTitle": "Implement Brain Spark Design System Foundation",
+			"complexityScore": 8,
+			"recommendedSubtasks": 6,
+			"expansionPrompt": "Break down the design system foundation into: 1) Color palette and theme configuration, 2) Glassmorphism utility classes and effects, 3) Typography system with font stacks and sizing, 4) Grid spacing and layout system, 5) Base component architecture and theming infrastructure, 6) CSS custom properties and design tokens setup",
+			"reasoning": "High complexity due to foundational nature affecting entire application. Requires establishing design tokens, CSS architecture, and theming system that all other components will depend on. Multiple technical domains (CSS, design tokens, component architecture) need coordination."
+		},
+		{
+			"taskId": 32,
+			"taskTitle": "Build Core UI Component Library",
+			"complexityScore": 9,
+			"recommendedSubtasks": 8,
+			"expansionPrompt": "Create component library with: 1) Card components (glass-effect, hover animations), 2) Button system with micro-animations, 3) Header component with Brain Spark branding, 4) Navigation components and quick access grid, 5) Progress indicators and milestone tracking, 6) Modal components with keyboard shortcuts, 7) Interactive elements and floating action buttons, 8) Component documentation and Storybook setup",
+			"reasoning": "Very high complexity as this creates the foundation for all UI interactions. Involves multiple component types, animations, accessibility considerations, and establishing patterns for the entire application. Requires careful API design and extensive testing."
+		},
+		{
+			"taskId": 33,
+			"taskTitle": "Implement Responsive Navigation System",
+			"complexityScore": 7,
+			"recommendedSubtasks": 5,
+			"expansionPrompt": "Build navigation system with: 1) Desktop header with branding and navigation links, 2) Mobile bottom tab navigation with touch interactions, 3) Quick capture modal with keyboard shortcuts, 4) Responsive breakpoint implementation and layout adaptation, 5) Search integration and user profile access components",
+			"reasoning": "Moderate-high complexity requiring responsive design expertise and cross-device testing. Involves state management for navigation, keyboard shortcuts, and multiple interaction paradigms (desktop vs mobile)."
+		},
+		{
+			"taskId": 34,
+			"taskTitle": "Develop Dashboard Interface with Figma Design",
+			"complexityScore": 8,
+			"recommendedSubtasks": 7,
+			"expansionPrompt": "Implement dashboard with: 1) Brain Spark gradient header with floating particles, 2) Quick action bar with capture and learning buttons, 3) Stats grid with learning metrics display, 4) Learning paths section with progress indicators, 5) Recent bookmarks with AI summaries and platform icons, 6) Smart actionables with AI-generated suggestions, 7) Dashboard layout and responsive design implementation",
+			"reasoning": "High complexity due to multiple integrated components, data visualization, and exact Figma specification matching. Requires coordination between various data sources, animations, and responsive design considerations."
+		},
+		{
+			"taskId": 35,
+			"taskTitle": "Build Learning Path Management System",
+			"complexityScore": 9,
+			"recommendedSubtasks": 7,
+			"expansionPrompt": "Create learning path system with: 1) Drag-and-drop interface implementation using React DnD, 2) Progress tracking with visual indicators and completion status, 3) Difficulty levels and time estimation system, 4) Learning item details with rich content support, 5) AI-powered path suggestion engine, 6) Path sharing and collaboration features, 7) Data persistence and state management for learning paths",
+			"reasoning": "Very high complexity involving drag-and-drop functionality, AI integration, complex state management, and data relationships. Requires sophisticated UI patterns and backend integration for collaborative features."
+		},
+		{
+			"taskId": 36,
+			"taskTitle": "Implement Advanced Bookmark Management",
+			"complexityScore": 10,
+			"recommendedSubtasks": 9,
+			"expansionPrompt": "Build advanced bookmark system with: 1) Multi-platform integration (Twitter/X, GitHub, Reddit, Medium, LinkedIn, Notion), 2) AI-powered content summarization using OpenAI/TreeQuest APIs, 3) Smart tagging and auto-categorization system, 4) Advanced filtering with semantic search capabilities, 5) Bulk operations (delete, move, export) with progress tracking, 6) Bookmark collections and organization features, 7) Sharing functionality and collaboration, 8) Platform-specific metadata extraction, 9) Search and filtering UI with real-time updates",
+			"reasoning": "Maximum complexity due to multiple external API integrations, AI processing, complex data operations, and sophisticated search functionality. Requires extensive error handling, rate limiting, and performance optimization."
+		},
+		{
+			"taskId": 37,
+			"taskTitle": "Develop AI Chat Assistant Interface",
+			"complexityScore": 8,
+			"recommendedSubtasks": 6,
+			"expansionPrompt": "Create AI chat interface with: 1) Chat UI with message history and typing indicators, 2) OpenAI/TreeQuest API integration for natural language processing, 3) Context-aware system using user data (bookmarks, learning paths, behavior), 4) Voice integration with speech-to-text and text-to-speech, 5) Conversation memory and follow-up question suggestions, 6) Chat export and conversation search functionality",
+			"reasoning": "High complexity involving AI integration, real-time communication, voice processing, and context management. Requires sophisticated state management and multiple external service integrations."
+		},
+		{
+			"taskId": 38,
+			"taskTitle": "Create Analytics Dashboard with Interactive Charts",
+			"complexityScore": 7,
+			"recommendedSubtasks": 6,
+			"expansionPrompt": "Build analytics system with: 1) Interactive chart implementation using Chart.js or D3.js, 2) Learning progress and engagement metrics tracking, 3) AI-generated insights from user behavior patterns, 4) Data visualization components for various metrics, 5) Export capabilities (PDF, CSV, JSON) with custom date ranges, 6) Comparative analytics and achievement tracking system",
+			"reasoning": "Moderate-high complexity focused on data visualization and analytics. Requires charting library expertise, data processing, and export functionality, but more contained scope than other tasks."
+		},
+		{
+			"taskId": 39,
+			"taskTitle": "Implement Cross-Platform Mobile Optimization",
+			"complexityScore": 9,
+			"recommendedSubtasks": 7,
+			"expansionPrompt": "Optimize for mobile with: 1) Progressive Web App (PWA) setup with service workers, 2) Touch-friendly navigation with swipe gestures and haptic feedback, 3) Performance optimization (lazy loading, image optimization, code splitting), 4) Offline-first architecture with local storage sync, 5) Mobile-specific features (quick capture widget, background sync), 6) Responsive design optimization for various mobile devices, 7) Mobile testing and performance monitoring implementation",
+			"reasoning": "Very high complexity requiring PWA expertise, mobile-specific optimizations, offline functionality, and cross-platform testing. Involves service workers, performance optimization, and mobile UX patterns."
+		},
+		{
+			"taskId": 40,
+			"taskTitle": "Integrate Backend APIs and Real-time Features",
+			"complexityScore": 8,
+			"recommendedSubtasks": 7,
+			"expansionPrompt": "Integrate backend services with: 1) User authentication and session management API integration, 2) Bookmark management API connections with CRUD operations, 3) Learning paths and AI services API integration, 4) Real-time synchronization using WebSockets or Server-Sent Events, 5) Comprehensive error handling with retry mechanisms and user-friendly messages, 6) Data caching strategies and background sync implementation, 7) API rate limiting, request queuing, and performance optimization",
+			"reasoning": "High complexity as final integration task requiring coordination of all previous components. Involves real-time features, comprehensive error handling, caching strategies, and performance optimization across multiple API endpoints."
+		}
+	]
+}

@@ -11,7 +11,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
-import com.secondbrain.app.design.SparkThreadDesign
+import com.secondbrain.app.design.BrainSparkDesign
 
 /**
  * Spark Thread Japanese Stationery inspired theme system
@@ -42,38 +42,38 @@ object SparkTheme {
  */
 @Immutable
 data class SparkColorScheme(
-    val primary: Color = SparkThreadDesign.Colors.Primary,
-    val onPrimary: Color = SparkThreadDesign.Colors.PrimaryForeground,
-    val secondary: Color = SparkThreadDesign.Colors.Secondary,
-    val onSecondary: Color = SparkThreadDesign.Colors.SecondaryForeground,
-    val tertiary: Color = SparkThreadDesign.Colors.Accent,
-    val onTertiary: Color = SparkThreadDesign.Colors.AccentForeground,
-    val background: Color = SparkThreadDesign.Colors.Background,
-    val onBackground: Color = SparkThreadDesign.Colors.Foreground,
-    val surface: Color = SparkThreadDesign.Colors.Card,
-    val onSurface: Color = SparkThreadDesign.Colors.CardForeground,
-    val surfaceVariant: Color = SparkThreadDesign.Colors.Muted,
-    val onSurfaceVariant: Color = SparkThreadDesign.Colors.MutedForeground,
-    val outline: Color = SparkThreadDesign.Colors.Border,
-    val outlineVariant: Color = SparkThreadDesign.Colors.Input,
-    val error: Color = SparkThreadDesign.Colors.Destructive,
-    val onError: Color = SparkThreadDesign.Colors.DestructiveForeground,
+    val primary: Color = BrainSparkDesign.Colors.Primary,
+    val onPrimary: Color = BrainSparkDesign.Colors.PrimaryForeground,
+    val secondary: Color = BrainSparkDesign.Colors.Secondary,
+    val onSecondary: Color = BrainSparkDesign.Colors.SecondaryForeground,
+    val tertiary: Color = BrainSparkDesign.Colors.Accent,
+    val onTertiary: Color = BrainSparkDesign.Colors.AccentForeground,
+    val background: Color = BrainSparkDesign.Colors.Background,
+    val onBackground: Color = BrainSparkDesign.Colors.Foreground,
+    val surface: Color = BrainSparkDesign.Colors.Card,
+    val onSurface: Color = BrainSparkDesign.Colors.CardForeground,
+    val surfaceVariant: Color = BrainSparkDesign.Colors.Muted,
+    val onSurfaceVariant: Color = BrainSparkDesign.Colors.MutedForeground,
+    val outline: Color = BrainSparkDesign.Colors.Border,
+    val outlineVariant: Color = BrainSparkDesign.Colors.Input,
+    val error: Color = BrainSparkDesign.Colors.Destructive,
+    val onError: Color = BrainSparkDesign.Colors.DestructiveForeground,
     
     // Japanese-specific colors
-    val sakura: Color = SparkThreadDesign.Colors.Sakura,
-    val bamboo: Color = SparkThreadDesign.Colors.Bamboo,
-    val gold: Color = SparkThreadDesign.Colors.Gold,
-    val washi: Color = SparkThreadDesign.Colors.Washi,
-    val ink: Color = SparkThreadDesign.Colors.Ink,
-    val sealRed: Color = SparkThreadDesign.Colors.SealRed,
+    val sakura: Color = BrainSparkDesign.Colors.Sakura,
+    val bamboo: Color = BrainSparkDesign.Colors.Bamboo,
+    val gold: Color = BrainSparkDesign.Colors.Gold,
+    val washi: Color = BrainSparkDesign.Colors.Washi,
+    val ink: Color = BrainSparkDesign.Colors.Ink,
+    val sealRed: Color = BrainSparkDesign.Colors.SealRed,
     
     // Paper textures and gradients
-    val paperTexture: Brush = SparkThreadDesign.Colors.BackgroundGradient,
-    val cardGradient: Brush = SparkThreadDesign.Colors.CardGradient,
-    val inkGradient: Brush = SparkThreadDesign.Colors.InkGradient,
-    val sakuraGradient: Brush = SparkThreadDesign.Colors.SakuraGradient,
-    val goldGradient: Brush = SparkThreadDesign.Colors.GoldGradient,
-    val washiGradient: Brush = SparkThreadDesign.Colors.WashiGradient
+    val paperTexture: Brush = BrainSparkDesign.Gradients.BackgroundGradient,
+    val cardGradient: Brush = BrainSparkDesign.Colors.CardGradient,
+    val inkGradient: Brush = BrainSparkDesign.Gradients.InkGradient,
+    val sakuraGradient: Brush = BrainSparkDesign.Gradients.SakuraGradient,
+    val goldGradient: Brush = BrainSparkDesign.Gradients.GoldGradient,
+    val washiGradient: Brush = BrainSparkDesign.Gradients.WashiGradient
 )
 
 /**
@@ -82,21 +82,21 @@ data class SparkColorScheme(
  */
 @Immutable
 data class SparkTypographyScheme(
-    val displayLarge: TextStyle = SparkThreadDesign.Typography.DisplayLarge,
-    val displayMedium: TextStyle = SparkThreadDesign.Typography.DisplayMedium,
-    val displaySmall: TextStyle = SparkThreadDesign.Typography.DisplaySmall,
-    val headlineLarge: TextStyle = SparkThreadDesign.Typography.HeadlineLarge,
-    val headlineMedium: TextStyle = SparkThreadDesign.Typography.HeadlineMedium,
-    val headlineSmall: TextStyle = SparkThreadDesign.Typography.HeadlineSmall,
-    val titleLarge: TextStyle = SparkThreadDesign.Typography.TitleLarge,
-    val titleMedium: TextStyle = SparkThreadDesign.Typography.TitleMedium,
-    val titleSmall: TextStyle = SparkThreadDesign.Typography.TitleSmall,
-    val bodyLarge: TextStyle = SparkThreadDesign.Typography.BodyLarge,
-    val bodyMedium: TextStyle = SparkThreadDesign.Typography.BodyMedium,
-    val bodySmall: TextStyle = SparkThreadDesign.Typography.BodySmall,
-    val labelLarge: TextStyle = SparkThreadDesign.Typography.LabelLarge,
-    val labelMedium: TextStyle = SparkThreadDesign.Typography.LabelMedium,
-    val labelSmall: TextStyle = SparkThreadDesign.Typography.LabelSmall
+    val displayLarge: TextStyle = BrainSparkDesign.Typography.DisplayLarge,
+    val displayMedium: TextStyle = BrainSparkDesign.Typography.DisplayMedium,
+    val displaySmall: TextStyle = BrainSparkDesign.Typography.DisplaySmall,
+    val headlineLarge: TextStyle = BrainSparkDesign.Typography.HeadlineLarge,
+    val headlineMedium: TextStyle = BrainSparkDesign.Typography.HeadlineMedium,
+    val headlineSmall: TextStyle = BrainSparkDesign.Typography.HeadlineSmall,
+    val titleLarge: TextStyle = BrainSparkDesign.Typography.TitleLarge,
+    val titleMedium: TextStyle = BrainSparkDesign.Typography.TitleMedium,
+    val titleSmall: TextStyle = BrainSparkDesign.Typography.TitleSmall,
+    val bodyLarge: TextStyle = BrainSparkDesign.Typography.BodyLarge,
+    val bodyMedium: TextStyle = BrainSparkDesign.Typography.BodyMedium,
+    val bodySmall: TextStyle = BrainSparkDesign.Typography.BodySmall,
+    val labelLarge: TextStyle = BrainSparkDesign.Typography.LabelLarge,
+    val labelMedium: TextStyle = BrainSparkDesign.Typography.LabelMedium,
+    val labelSmall: TextStyle = BrainSparkDesign.Typography.LabelSmall
 )
 
 /**
@@ -105,12 +105,12 @@ data class SparkTypographyScheme(
  */
 @Immutable
 data class SparkShapes(
-    val extraSmall: RoundedCornerShape = SparkThreadDesign.Shapes.ExtraSmall,
-    val small: RoundedCornerShape = SparkThreadDesign.Shapes.Small,
-    val medium: RoundedCornerShape = SparkThreadDesign.Shapes.Medium,
-    val large: RoundedCornerShape = SparkThreadDesign.Shapes.Large,
-    val extraLarge: RoundedCornerShape = SparkThreadDesign.Shapes.ExtraLarge,
-    val stamp: RoundedCornerShape = SparkThreadDesign.Shapes.Stamp
+    val extraSmall: RoundedCornerShape = BrainSparkDesign.Shapes.ExtraSmall,
+    val small: RoundedCornerShape = BrainSparkDesign.Shapes.Small,
+    val medium: RoundedCornerShape = BrainSparkDesign.Shapes.Medium,
+    val large: RoundedCornerShape = BrainSparkDesign.Shapes.Large,
+    val extraLarge: RoundedCornerShape = BrainSparkDesign.Shapes.ExtraLarge,
+    val stamp: RoundedCornerShape = BrainSparkDesign.Shapes.Stamp
 )
 
 /**
@@ -119,13 +119,13 @@ data class SparkShapes(
  */
 @Immutable
 data class SparkSpacing(
-    val extraSmall: androidx.compose.ui.unit.Dp = SparkThreadDesign.Spacing.ExtraSmall,
-    val small: androidx.compose.ui.unit.Dp = SparkThreadDesign.Spacing.Small,
-    val medium: androidx.compose.ui.unit.Dp = SparkThreadDesign.Spacing.Medium,
-    val large: androidx.compose.ui.unit.Dp = SparkThreadDesign.Spacing.Large,
-    val extraLarge: androidx.compose.ui.unit.Dp = SparkThreadDesign.Spacing.ExtraLarge,
-    val huge: androidx.compose.ui.unit.Dp = SparkThreadDesign.Spacing.Huge,
-    val massive: androidx.compose.ui.unit.Dp = SparkThreadDesign.Spacing.Massive
+    val extraSmall: androidx.compose.ui.unit.Dp = BrainSparkDesign.Spacing.ExtraSmall,
+    val small: androidx.compose.ui.unit.Dp = BrainSparkDesign.Spacing.Small,
+    val medium: androidx.compose.ui.unit.Dp = BrainSparkDesign.Spacing.Medium,
+    val large: androidx.compose.ui.unit.Dp = BrainSparkDesign.Spacing.Large,
+    val extraLarge: androidx.compose.ui.unit.Dp = BrainSparkDesign.Spacing.ExtraLarge,
+    val huge: androidx.compose.ui.unit.Dp = BrainSparkDesign.Spacing.Huge,
+    val massive: androidx.compose.ui.unit.Dp = BrainSparkDesign.Spacing.Massive
 )
 
 // Composition locals
@@ -215,9 +215,9 @@ fun SparkTheme(
                         .fillMaxSize()
                         .background(
                             color = if (darkTheme) {
-                                SparkThreadDesign.PaperEffects.InkShadow
+                                BrainSparkDesign.PaperEffects.InkShadow
                             } else {
-                                SparkThreadDesign.PaperEffects.WashiTexture
+                                BrainSparkDesign.PaperEffects.WashiTexture
                             }
                         )
                 )
@@ -227,7 +227,7 @@ fun SparkTheme(
                     modifier = Modifier
                         .fillMaxSize()
                         .background(
-                            color = SparkThreadDesign.PaperEffects.PaperGrain
+                            color = BrainSparkDesign.PaperEffects.PaperGrain
                         )
                 ) {
                     content()

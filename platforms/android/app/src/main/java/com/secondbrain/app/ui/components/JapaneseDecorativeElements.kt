@@ -20,7 +20,7 @@ import androidx.compose.ui.graphics.drawscope.DrawStyle
 import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.unit.dp
-import com.secondbrain.app.design.SparkThreadDesign
+import com.secondbrain.app.design.BrainSparkDesign
 import com.secondbrain.app.ui.theme.spark.SparkTheme
 import kotlin.math.cos
 import kotlin.math.sin
@@ -179,7 +179,7 @@ fun WashiPaperTexture(
             val endY = startY + (random.nextFloat() - 0.5f) * 100f
             
             drawLine(
-                color = SparkThreadDesign.Colors.Gold.copy(alpha = textureAlpha),
+                color = BrainSparkDesign.Colors.Gold.copy(alpha = textureAlpha),
                 start = Offset(startX, startY),
                 end = Offset(endX, endY),
                 strokeWidth = 1f + random.nextFloat() * 2f,
@@ -194,7 +194,7 @@ fun WashiPaperTexture(
             val radius = 1f + random.nextFloat() * 3f
             
             drawCircle(
-                color = SparkThreadDesign.Colors.Bamboo.copy(alpha = textureAlpha * 0.5f),
+                color = BrainSparkDesign.Colors.Bamboo.copy(alpha = textureAlpha * 0.5f),
                 radius = radius,
                 center = Offset(x, y)
             )
@@ -332,9 +332,9 @@ fun TraditionalBorder(
     val gradient = Brush.horizontalGradient(
         colors = listOf(
             Color.Transparent,
-            SparkThreadDesign.Colors.Primary,
-            SparkThreadDesign.Colors.Gold,
-            SparkThreadDesign.Colors.Primary,
+            BrainSparkDesign.Colors.Primary,
+            BrainSparkDesign.Colors.Gold,
+            BrainSparkDesign.Colors.Primary,
             Color.Transparent
         )
     )
@@ -352,7 +352,7 @@ fun TraditionalBorder(
         repeat(dotCount) { i ->
             val x = i * dotSpacing + dotSpacing / 2
             drawCircle(
-                color = SparkThreadDesign.Colors.Sakura.copy(alpha = 0.6f),
+                color = BrainSparkDesign.Colors.Sakura.copy(alpha = 0.6f),
                 radius = 2f,
                 center = Offset(x, thickness / 2)
             )
@@ -401,8 +401,8 @@ fun TraditionalStamp(
             .background(
                 brush = Brush.radialGradient(
                     colors = listOf(
-                        SparkThreadDesign.Colors.SealRed,
-                        SparkThreadDesign.Colors.SealRed.copy(alpha = 0.8f)
+                        BrainSparkDesign.Colors.SealRed,
+                        BrainSparkDesign.Colors.SealRed.copy(alpha = 0.8f)
                     )
                 )
             )
@@ -414,14 +414,14 @@ fun TraditionalStamp(
             modifier = Modifier
                 .fillMaxSize()
                 .background(
-                    color = SparkThreadDesign.PaperEffects.SealImprint.copy(alpha = 0.3f),
+                    color = BrainSparkDesign.PaperEffects.SealImprint.copy(alpha = 0.3f),
                     shape = CircleShape
                 )
         )
         
         Text(
             text = text,
-            style = SparkThreadDesign.Typography.HeadlineSmall.copy(
+            style = BrainSparkDesign.Typography.HeadlineSmall.copy(
                 fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
             ),
             color = Color.White

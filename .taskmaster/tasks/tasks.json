@@ -1,0 +1,73 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Capture baseline Android screenshots",
+        "description": "Capture Home, Stats grid, Quick actions, Learning paths, Bookmarks, Smart actionables on device/emulator",
+        "details": "Use installed debug build; capture with adb exec-out screencap -p or emulator UI; store under platforms/android/screenshots/baseline",
+        "status": "pending",
+        "priority": "high"
+      },
+      {
+        "id": 2,
+        "title": "Map screenshots to Figma frames",
+        "description": "Map each captured screen to out/images/ Figma frame and prepare side-by-side references",
+        "details": "Create mapping JSON platforms/android/screenshots/mapping.json with {screen:file, figma:file}",
+        "status": "pending",
+        "priority": "high",
+        "dependencies": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Audit spacing/typography/radii/icons deltas",
+        "description": "Quantify pixel differences vs Figma: spacing, font sizes, weights, corner radii, icon sizes",
+        "details": "Produce parity-report.md listing per-screen deltas with exact px values and target values",
+        "status": "pending",
+        "priority": "high",
+        "dependencies": [
+          2
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Apply UI fixes for 1:1 Figma parity",
+        "description": "Patch Compose screens/components to match Figma exactly; adjust BrainSparkTokens if needed",
+        "details": "Focus: header height, grid gaps, card radii, shadows, icon sizes, text sizes/weights, paddings",
+        "status": "pending",
+        "priority": "high",
+        "dependencies": [
+          3
+        ]
+      },
+      {
+        "id": 5,
+        "title": "Validate parity (re-capture & compare)",
+        "description": "Re-capture screenshots and confirm zero-diff visually; update report",
+        "details": "Store under platforms/android/screenshots/after; ensure all diffs resolved",
+        "status": "pending",
+        "priority": "medium",
+        "dependencies": [
+          4
+        ]
+      }
+    ],
+    "metadata": {
+      "projectName": "Android Figma Parity",
+      "tag": "android-figma-parity",
+      "version": "1.0.0",
+      "created": "2025-08-09T05:15:35.831Z",
+      "description": "Tasks for master context"
+    }
+  },
+  "android-figma-parity": {
+    "tasks": [],
+    "metadata": {
+      "created": "2025-08-09T05:15:35.831Z",
+      "updated": "2025-08-09T05:15:35.831Z",
+      "description": "Android phone UI exact Figma parity via screenshots and pixel-diff"
+    }
+  }
+}

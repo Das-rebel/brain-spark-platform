@@ -16,7 +16,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.secondbrain.app.design.SparkThreadDesign
+import com.secondbrain.app.design.BrainSparkDesign
 import com.secondbrain.app.ui.components.*
 import com.secondbrain.app.ui.theme.spark.SparkTheme
 import com.secondbrain.app.ui.utils.responsiveContentPadding
@@ -96,12 +96,12 @@ fun LandingPageScreen(
             
             // Decorative transition element
             item {
-                Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.Large))
+                Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.Large))
                 TraditionalBorder(
                     thickness = 4f,
                     modifier = Modifier.padding(horizontal = responsiveContentPadding())
                 )
-                Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.Large))
+                Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.Large))
             }
             
             // Quick actions section
@@ -111,20 +111,20 @@ fun LandingPageScreen(
                     onSearchClick = onSearchClick,
                     onCollectionsClick = onCollectionsClick,
                     onFavoritesClick = onFavoritesClick,
-                    modifier = Modifier.padding(vertical = SparkThreadDesign.Spacing.Large)
+                    modifier = Modifier.padding(vertical = BrainSparkDesign.Spacing.Large)
                 )
             }
             
             // Decorative spacer
             item {
-                Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.Large))
+                Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.Large))
             }
             
             // Feature highlights section
             item {
                 FeatureHighlightSection(
                     onFeatureClick = onFeatureClick,
-                    modifier = Modifier.padding(vertical = SparkThreadDesign.Spacing.Large)
+                    modifier = Modifier.padding(vertical = BrainSparkDesign.Spacing.Large)
                 )
             }
             
@@ -133,7 +133,7 @@ fun LandingPageScreen(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = SparkThreadDesign.Spacing.Huge),
+                        .padding(vertical = BrainSparkDesign.Spacing.Huge),
                     contentAlignment = Alignment.Center
                 ) {
                     TraditionalStamp(
@@ -199,9 +199,9 @@ private fun LandingPageBackground(
                     brush = Brush.verticalGradient(
                         colors = listOf(
                             Color.Transparent,
-                            SparkThreadDesign.PaperEffects.WashiTexture.copy(alpha = 0.3f),
+                            BrainSparkDesign.PaperEffects.WashiTexture.copy(alpha = 0.3f),
                             Color.Transparent,
-                            SparkThreadDesign.PaperEffects.WashiTexture.copy(alpha = 0.1f),
+                            BrainSparkDesign.PaperEffects.WashiTexture.copy(alpha = 0.1f),
                             Color.Transparent
                         )
                     )
@@ -261,41 +261,41 @@ private fun WelcomeMessageSection() {
                 .height(3.dp)
                 .background(
                     brush = SparkTheme.colorScheme.goldGradient,
-                    shape = SparkThreadDesign.Shapes.Small
+                    shape = BrainSparkDesign.Shapes.Small
                 )
         )
         
-        Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.Large))
+        Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.Large))
         
         // Welcome title
         Text(
             text = "Welcome to Your Knowledge Garden",
-            style = SparkThreadDesign.Typography.HeadlineMedium.copy(
+            style = BrainSparkDesign.Typography.HeadlineMedium.copy(
                 fontWeight = androidx.compose.ui.text.font.FontWeight.Light,
                 letterSpacing = 1.sp
             ),
-            color = SparkThreadDesign.Colors.Primary,
+            color = BrainSparkDesign.Colors.Primary,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center
         )
         
-        Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.Medium))
+        Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.Medium))
         
         // Descriptive text
         Text(
             text = "Cultivate your digital knowledge with the mindfulness and beauty of traditional Japanese stationery. Every bookmark, every collection, every search is designed to bring you closer to understanding and wisdom.",
-            style = SparkThreadDesign.Typography.BodyLarge.copy(
+            style = BrainSparkDesign.Typography.BodyLarge.copy(
                 lineHeight = 26.sp
             ),
-            color = SparkThreadDesign.Colors.MutedForeground,
+            color = BrainSparkDesign.Colors.MutedForeground,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center
         )
         
-        Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.Large))
+        Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.Large))
         
         // Japanese quote
         Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = SparkThreadDesign.Shapes.Medium,
+            shape = BrainSparkDesign.Shapes.Medium,
             colors = CardDefaults.cardColors(
                 containerColor = Color.Transparent
             ),
@@ -308,16 +308,16 @@ private fun WelcomeMessageSection() {
                     .fillMaxWidth()
                     .background(
                         brush = SparkTheme.colorScheme.washiGradient,
-                        shape = SparkThreadDesign.Shapes.Medium
+                        shape = BrainSparkDesign.Shapes.Medium
                     )
-                    .padding(SparkThreadDesign.Spacing.Large)
+                    .padding(BrainSparkDesign.Spacing.Large)
             ) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
                         text = "\"知識は力なり\"",
-                        style = SparkThreadDesign.Typography.TitleLarge.copy(
+                        style = BrainSparkDesign.Typography.TitleLarge.copy(
                             fontWeight = androidx.compose.ui.text.font.FontWeight.Light,
                             letterSpacing = 2.sp
                         ),
@@ -325,12 +325,12 @@ private fun WelcomeMessageSection() {
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center
                     )
                     
-                    Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.Small))
+                    Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.Small))
                     
                     Text(
                         text = "Knowledge is power",
-                        style = SparkThreadDesign.Typography.BodyMedium,
-                        color = SparkThreadDesign.Colors.MutedForeground,
+                        style = BrainSparkDesign.Typography.BodyMedium,
+                        color = BrainSparkDesign.Colors.MutedForeground,
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center
                     )
                 }

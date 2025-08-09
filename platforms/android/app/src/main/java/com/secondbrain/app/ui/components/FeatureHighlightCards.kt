@@ -24,7 +24,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.secondbrain.app.design.SparkThreadDesign
+import com.secondbrain.app.design.BrainSparkDesign
 import com.secondbrain.app.ui.theme.spark.SparkTheme
 import com.secondbrain.app.ui.utils.responsiveCardWidth
 import com.secondbrain.app.ui.utils.responsiveContentPadding
@@ -75,13 +75,13 @@ fun FeatureHighlightSection(
         // Section header
         FeatureSectionHeader()
         
-        Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.Large))
+        Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.Large))
         
         // Feature cards in horizontal scroll
         LazyRow(
             modifier = Modifier.fillMaxWidth(),
             contentPadding = PaddingValues(horizontal = responsiveContentPadding()),
-            horizontalArrangement = Arrangement.spacedBy(SparkThreadDesign.Spacing.Medium)
+            horizontalArrangement = Arrangement.spacedBy(BrainSparkDesign.Spacing.Medium)
         ) {
             itemsIndexed(features) { index, feature ->
                 FeatureHighlightCard(
@@ -161,10 +161,10 @@ fun FeatureHighlightCard(
                 isPressed = true
                 onClick()
             },
-        shape = SparkThreadDesign.Shapes.Large,
+        shape = BrainSparkDesign.Shapes.Large,
         elevation = CardDefaults.cardElevation(
-            defaultElevation = SparkThreadDesign.Elevation.Card,
-            pressedElevation = SparkThreadDesign.Elevation.Paper
+            defaultElevation = BrainSparkDesign.Elevation.Card,
+            pressedElevation = BrainSparkDesign.Elevation.Paper
         )
     ) {
         Box {
@@ -182,7 +182,7 @@ fun FeatureHighlightCard(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(
-                        color = SparkThreadDesign.PaperEffects.WashiTexture
+                        color = BrainSparkDesign.PaperEffects.WashiTexture
                     )
             )
             
@@ -207,7 +207,7 @@ fun FeatureHighlightCard(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(SparkThreadDesign.Spacing.Large),
+                    .padding(BrainSparkDesign.Spacing.Large),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 // Feature icon with floating animation
@@ -226,7 +226,7 @@ fun FeatureHighlightCard(
                         modifier = Modifier
                             .size(60.dp)
                             .background(
-                                color = SparkThreadDesign.PaperEffects.InkShadow.copy(alpha = 0.1f),
+                                color = BrainSparkDesign.PaperEffects.InkShadow.copy(alpha = 0.1f),
                                 shape = CircleShape
                             )
                     )
@@ -239,29 +239,29 @@ fun FeatureHighlightCard(
                     )
                 }
                 
-                Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.Medium))
+                Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.Medium))
                 
                 // Feature title
                 Text(
                     text = feature.title,
-                    style = SparkThreadDesign.Typography.TitleLarge.copy(
+                    style = BrainSparkDesign.Typography.TitleLarge.copy(
                         fontWeight = FontWeight.SemiBold,
                         letterSpacing = 0.5.sp
                     ),
-                    color = SparkThreadDesign.Colors.Primary,
+                    color = BrainSparkDesign.Colors.Primary,
                     textAlign = TextAlign.Center,
                     maxLines = 2
                 )
                 
-                Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.Small))
+                Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.Small))
                 
                 // Feature description
                 Text(
                     text = feature.description,
-                    style = SparkThreadDesign.Typography.BodyMedium.copy(
+                    style = BrainSparkDesign.Typography.BodyMedium.copy(
                         lineHeight = 20.sp
                     ),
-                    color = SparkThreadDesign.Colors.MutedForeground,
+                    color = BrainSparkDesign.Colors.MutedForeground,
                     textAlign = TextAlign.Center,
                     maxLines = 3
                 )
@@ -275,7 +275,7 @@ fun FeatureHighlightCard(
                         .height(2.dp)
                         .background(
                             brush = feature.gradient,
-                            shape = SparkThreadDesign.Shapes.Small
+                            shape = BrainSparkDesign.Shapes.Small
                         )
                 )
             }
@@ -299,7 +299,7 @@ private fun FeatureSectionHeader() {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = SparkThreadDesign.Spacing.Medium),
+            .padding(horizontal = BrainSparkDesign.Spacing.Medium),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         // Traditional separator with ink design
@@ -309,28 +309,28 @@ private fun FeatureSectionHeader() {
                 .height(3.dp)
                 .background(
                     brush = SparkTheme.colorScheme.inkGradient,
-                    shape = SparkThreadDesign.Shapes.Small
+                    shape = BrainSparkDesign.Shapes.Small
                 )
         )
         
-        Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.Medium))
+        Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.Medium))
         
         Text(
             text = "Discover Features",
-            style = SparkThreadDesign.Typography.HeadlineSmall.copy(
+            style = BrainSparkDesign.Typography.HeadlineSmall.copy(
                 fontWeight = FontWeight.Medium,
                 letterSpacing = 1.sp
             ),
-            color = SparkThreadDesign.Colors.Primary,
+            color = BrainSparkDesign.Colors.Primary,
             textAlign = TextAlign.Center
         )
         
-        Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.Small))
+        Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.Small))
         
         Text(
             text = "Thoughtfully crafted tools for your knowledge journey",
-            style = SparkThreadDesign.Typography.BodyLarge,
-            color = SparkThreadDesign.Colors.MutedForeground,
+            style = BrainSparkDesign.Typography.BodyLarge,
+            color = BrainSparkDesign.Colors.MutedForeground,
             textAlign = TextAlign.Center
         )
     }

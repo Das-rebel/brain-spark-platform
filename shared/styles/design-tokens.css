@@ -1,0 +1,358 @@
+/* Brain Spark Knowledge Management Platform - Design System Foundation */
+/* Based on Figma Analysis - Exact Brand Colors & Typography Implementation */
+
+/* ==========================================
+   BRAIN SPARK BRAND GRADIENTS - Task 16.1
+   ========================================== */
+
+:root {
+  /* Exact Brain Spark Pink Gradient from Figma Dashboard Header */
+  --bs-brain-spark-gradient: linear-gradient(135deg, #e91e63 0%, #c2185b 25%, #8e24aa 50%, #5e35b1 75%, #2c3e50 100%);
+  --bs-brain-spark-gradient-simplified: linear-gradient(135deg, #e91e63 0%, #ad1457 50%, #2c3e50 100%);
+  
+  /* Brain Spark Pink Variants */
+  --bs-pink-gradient-light: linear-gradient(135deg, #f8c8d4 0%, #f48fb1 50%, #e91e63 100%);
+  --bs-pink-gradient-subtle: linear-gradient(135deg, rgba(233, 30, 99, 0.1) 0%, rgba(248, 200, 212, 0.2) 100%);
+  --bs-pink-gradient-glow: linear-gradient(135deg, rgba(233, 30, 99, 0.3) 0%, rgba(173, 20, 87, 0.4) 100%);
+  
+  /* Primary Brand Colors - Exact from Figma */
+  --bs-pink-primary: #e91e63;
+  --bs-pink-secondary: #f8c8d4;
+  --bs-pink-dark: #ad1457;
+  --bs-pink-light: #f48fb1;
+  --bs-pink-50: #fce4ec;
+  --bs-pink-100: #f8bbd9;
+  --bs-pink-200: #f48fb1;
+  --bs-pink-300: #f06292;
+  --bs-pink-400: #ec407a;
+  --bs-pink-500: #e91e63;
+  --bs-pink-600: #d81b60;
+  --bs-pink-700: #c2185b;
+  --bs-pink-800: #ad1457;
+  --bs-pink-900: #880e4f;
+
+  /* Navy Colors - From Figma */
+  --bs-navy-primary: #2c3e50;
+  --bs-navy-light: #34495e;
+  --bs-navy-dark: #1a252f;
+  --bs-navy-50: #f8fafc;
+  --bs-navy-100: #f1f5f9;
+  --bs-navy-200: #e2e8f0;
+  --bs-navy-300: #cbd5e1;
+  --bs-navy-400: #94a3b8;
+  --bs-navy-500: #64748b;
+  --bs-navy-600: #475569;
+  --bs-navy-700: #334155;
+  --bs-navy-800: #2c3e50;
+  --bs-navy-900: #1e293b;
+
+  /* Actionable Green System - From Bookmark Manager */
+  --bs-actionable-primary: #059669;
+  --bs-actionable-secondary: #10b981;
+  --bs-actionable-light: #d1fae5;
+  --bs-actionable-dark: #047857;
+  --bs-actionable-50: #ecfdf5;
+  --bs-actionable-100: #d1fae5;
+  --bs-actionable-200: #a7f3d0;
+  --bs-actionable-300: #6ee7b7;
+  --bs-actionable-400: #34d399;
+  --bs-actionable-500: #10b981;
+  --bs-actionable-600: #059669;
+  --bs-actionable-700: #047857;
+  --bs-actionable-800: #065f46;
+  --bs-actionable-900: #064e3b;
+
+  /* Sage Green - Supporting Color */
+  --bs-sage-primary: #7c9885;
+  --bs-sage-light: #95a5a6;
+  --bs-sage-dark: #5a7a5a;
+
+  /* ==========================================
+     TYPOGRAPHY SYSTEM - Based on Figma Analysis
+     ========================================== */
+
+  /* Font Families - Modern, Clean Sans-Serif Stack */
+  --bs-font-family-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'SF Pro Display', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Inter', sans-serif;
+  --bs-font-family-display: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --bs-font-family-mono: 'SF Mono', 'Monaco', 'JetBrains Mono', 'Fira Code', 'Roboto Mono', monospace;
+
+  /* Font Sizes - Figma Typography Scale */
+  --bs-font-size-xs: 0.75rem;    /* 12px */
+  --bs-font-size-sm: 0.875rem;   /* 14px */
+  --bs-font-size-base: 1rem;     /* 16px */
+  --bs-font-size-lg: 1.125rem;   /* 18px */
+  --bs-font-size-xl: 1.25rem;    /* 20px */
+  --bs-font-size-2xl: 1.5rem;    /* 24px */
+  --bs-font-size-3xl: 1.875rem;  /* 30px */
+  --bs-font-size-4xl: 2.25rem;   /* 36px */
+  --bs-font-size-5xl: 3rem;      /* 48px */
+  --bs-font-size-6xl: 3.75rem;   /* 60px */
+
+  /* Font Weights */
+  --bs-font-weight-light: 300;
+  --bs-font-weight-normal: 400;
+  --bs-font-weight-medium: 500;
+  --bs-font-weight-semibold: 600;
+  --bs-font-weight-bold: 700;
+  --bs-font-weight-extrabold: 800;
+
+  /* Line Heights */
+  --bs-line-height-tight: 1.25;
+  --bs-line-height-snug: 1.375;
+  --bs-line-height-normal: 1.5;
+  --bs-line-height-relaxed: 1.625;
+  --bs-line-height-loose: 2;
+
+  /* ==========================================
+     GLASSMORPHISM SYSTEM - Modern UI Effects
+     ========================================== */
+
+  /* Glassmorphism Backgrounds */
+  --bs-glass-background: rgba(255, 255, 255, 0.85);
+  --bs-glass-background-strong: rgba(255, 255, 255, 0.95);
+  --bs-glass-background-light: rgba(255, 255, 255, 0.7);
+  --bs-glass-background-subtle: rgba(255, 255, 255, 0.6);
+
+  /* Glassmorphism Borders */
+  --bs-glass-border: rgba(255, 255, 255, 0.3);
+  --bs-glass-border-strong: rgba(255, 255, 255, 0.5);
+  --bs-glass-border-light: rgba(255, 255, 255, 0.2);
+
+  /* Backdrop Filters */
+  --bs-glass-blur: blur(12px);
+  --bs-glass-blur-strong: blur(20px);
+  --bs-glass-blur-light: blur(8px);
+  --bs-glass-blur-subtle: blur(6px);
+
+  /* Glassmorphism Shadows */
+  --bs-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --bs-glass-shadow-strong: 0 12px 40px rgba(0, 0, 0, 0.15);
+  --bs-glass-shadow-light: 0 4px 16px rgba(0, 0, 0, 0.08);
+
+  /* ==========================================
+     SPACING SYSTEM - Consistent Scale
+     ========================================== */
+
+  --bs-space-px: 1px;
+  --bs-space-0: 0rem;
+  --bs-space-1: 0.25rem;    /* 4px */
+  --bs-space-2: 0.5rem;     /* 8px */
+  --bs-space-3: 0.75rem;    /* 12px */
+  --bs-space-4: 1rem;       /* 16px */
+  --bs-space-5: 1.25rem;    /* 20px */
+  --bs-space-6: 1.5rem;     /* 24px */
+  --bs-space-8: 2rem;       /* 32px */
+  --bs-space-10: 2.5rem;    /* 40px */
+  --bs-space-12: 3rem;      /* 48px */
+  --bs-space-16: 4rem;      /* 64px */
+  --bs-space-20: 5rem;      /* 80px */
+  --bs-space-24: 6rem;      /* 96px */
+  --bs-space-32: 8rem;      /* 128px */
+
+  /* ==========================================
+     BORDER RADIUS - Consistent Rounding
+     ========================================== */
+
+  --bs-radius-none: 0;
+  --bs-radius-sm: 0.125rem;   /* 2px */
+  --bs-radius-md: 0.375rem;   /* 6px */
+  --bs-radius-lg: 0.5rem;     /* 8px */
+  --bs-radius-xl: 0.75rem;    /* 12px */
+  --bs-radius-2xl: 1rem;      /* 16px */
+  --bs-radius-3xl: 1.5rem;    /* 24px */
+  --bs-radius-full: 9999px;
+
+  /* ==========================================
+     BOX SHADOWS - Elevation System
+     ========================================== */
+
+  --bs-shadow-none: none;
+  --bs-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --bs-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --bs-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --bs-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --bs-shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  
+  /* Brand-specific Shadows */
+  --bs-shadow-pink: 0 4px 12px rgba(233, 30, 99, 0.15);
+  --bs-shadow-pink-strong: 0 8px 25px rgba(233, 30, 99, 0.25);
+  --bs-shadow-actionable: 0 4px 12px rgba(5, 150, 105, 0.15);
+  --bs-shadow-actionable-strong: 0 8px 25px rgba(5, 150, 105, 0.25);
+  --bs-shadow-navy: 0 4px 12px rgba(44, 62, 80, 0.15);
+
+  /* ==========================================
+     TRANSITIONS - Smooth Animations
+     ========================================== */
+
+  --bs-transition-fast: 150ms ease-out;
+  --bs-transition-normal: 250ms ease-out;
+  --bs-transition-slow: 350ms ease-out;
+  --bs-transition-bounce: 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --bs-transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ==========================================
+     Z-INDEX SYSTEM - Layer Management
+     ========================================== */
+
+  --bs-z-dropdown: 1000;
+  --bs-z-sticky: 1020;
+  --bs-z-fixed: 1030;
+  --bs-z-modal-backdrop: 1040;
+  --bs-z-modal: 1050;
+  --bs-z-popover: 1060;
+  --bs-z-tooltip: 1070;
+  --bs-z-toast: 1080;
+
+  /* ==========================================
+     RESPONSIVE BREAKPOINTS - Mobile-First
+     ========================================== */
+
+  --bs-breakpoint-sm: 640px;
+  --bs-breakpoint-md: 768px;
+  --bs-breakpoint-lg: 1024px;
+  --bs-breakpoint-xl: 1280px;
+  --bs-breakpoint-2xl: 1536px;
+
+  /* ==========================================
+     CONTENT WIDTHS - Layout Constraints
+     ========================================== */
+
+  --bs-content-width-sm: 640px;
+  --bs-content-width-md: 768px;
+  --bs-content-width-lg: 1024px;
+  --bs-content-width-xl: 1280px;
+  --bs-content-width-2xl: 1536px;
+
+  /* ==========================================
+     COMPONENT HEIGHTS - Consistent Sizing
+     ========================================== */
+
+  --bs-button-height-sm: 2rem;      /* 32px */
+  --bs-button-height-md: 2.5rem;    /* 40px */
+  --bs-button-height-lg: 3rem;      /* 48px */
+  --bs-input-height-sm: 2rem;       /* 32px */
+  --bs-input-height-md: 2.5rem;     /* 40px */
+  --bs-input-height-lg: 3rem;       /* 48px */
+
+  /* ==========================================
+     SEMANTIC COLORS - Status & Feedback
+     ========================================== */
+
+  --bs-color-success: var(--bs-actionable-primary);
+  --bs-color-success-light: var(--bs-actionable-light);
+  --bs-color-warning: #f59e0b;
+  --bs-color-warning-light: #fef3c7;
+  --bs-color-error: #dc2626;
+  --bs-color-error-light: #fee2e2;
+  --bs-color-info: #0891b2;
+  --bs-color-info-light: #cffafe;
+
+  /* ==========================================
+     BACKGROUND COLORS - Surface Variants
+     ========================================== */
+
+  --bs-bg-primary: #ffffff;
+  --bs-bg-secondary: #f8f9fa;
+  --bs-bg-tertiary: #f1f3f4;
+  --bs-bg-muted: #e5e7eb;
+  --bs-bg-overlay: rgba(0, 0, 0, 0.5);
+
+  /* ==========================================
+     TEXT COLORS - Typography Hierarchy
+     ========================================== */
+
+  --bs-text-primary: var(--bs-navy-primary);
+  --bs-text-secondary: #6b7280;
+  --bs-text-muted: #9ca3af;
+  --bs-text-inverse: #ffffff;
+  --bs-text-link: var(--bs-pink-primary);
+  --bs-text-link-hover: var(--bs-pink-dark);
+
+  /* ==========================================
+     BORDER COLORS - Outline Variants
+     ========================================== */
+
+  --bs-border-primary: #e5e7eb;
+  --bs-border-secondary: #d1d5db;
+  --bs-border-focus: var(--bs-pink-primary);
+  --bs-border-hover: var(--bs-pink-light);
+}
+
+/* ==========================================
+   DARK MODE OVERRIDES
+   ========================================== */
+
+.dark {
+  /* Adjust gradients for dark mode */
+  --bs-brain-spark-gradient: linear-gradient(135deg, #f8c8d4 0%, #e91e63 50%, #2c3e50 100%);
+  
+  /* Background adjustments */
+  --bs-bg-primary: var(--bs-navy-primary);
+  --bs-bg-secondary: var(--bs-navy-light);
+  --bs-bg-tertiary: #3d4f65;
+  --bs-bg-muted: #4a5568;
+
+  /* Text adjustments */
+  --bs-text-primary: #f8f9fa;
+  --bs-text-secondary: #cbd5e1;
+  --bs-text-muted: #94a3b8;
+  --bs-text-inverse: var(--bs-navy-primary);
+
+  /* Border adjustments */
+  --bs-border-primary: #4a5568;
+  --bs-border-secondary: #5a6268;
+
+  /* Glassmorphism dark mode */
+  --bs-glass-background: rgba(0, 0, 0, 0.4);
+  --bs-glass-background-strong: rgba(0, 0, 0, 0.6);
+  --bs-glass-background-light: rgba(0, 0, 0, 0.3);
+  --bs-glass-border: rgba(255, 255, 255, 0.1);
+  --bs-glass-border-strong: rgba(255, 255, 255, 0.2);
+
+  /* Brand color adjustments */
+  --bs-pink-primary: #f8c8d4;
+  --bs-pink-secondary: #e91e63;
+}
+
+/* ==========================================
+   HIGH CONTRAST MODE
+   ========================================== */
+
+@media (prefers-contrast: high) {
+  :root {
+    --bs-border-primary: #000000;
+    --bs-text-secondary: var(--bs-text-primary);
+    --bs-glass-background: rgba(255, 255, 255, 0.98);
+    --bs-glass-blur: none;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --bs-transition-fast: 0ms;
+    --bs-transition-normal: 0ms;
+    --bs-transition-slow: 0ms;
+    --bs-transition-bounce: 0ms;
+    --bs-transition-smooth: 0ms;
+  }
+}
+
+/* ==========================================
+   PRINT STYLES
+   ========================================== */
+
+@media print {
+  :root {
+    --bs-bg-primary: #ffffff;
+    --bs-text-primary: #000000;
+    --bs-border-primary: #000000;
+    --bs-shadow-sm: none;
+    --bs-shadow-md: none;
+    --bs-shadow-lg: none;
+    --bs-glass-blur: none;
+  }
+}

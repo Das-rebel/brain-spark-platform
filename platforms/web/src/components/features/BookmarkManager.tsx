@@ -3,8 +3,9 @@ import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd';
 import Fuse from 'fuse.js';
 import { useHotkeys } from 'react-hotkeys-hook';
 import { useBookmarks } from '../../contexts/BookmarkContext';
+import { useCollections } from '../../contexts/CollectionContext';
 import { Card, CardContent, CardHeader, CardTitle, Button, Input, Badge, Dropdown, Modal } from '../ui';
-import type { Bookmark } from '../../types';
+import type { Bookmark, DragDropResult } from '../../types';
 
 interface BookmarkManagerProps {
   collectionId?: string;
@@ -20,12 +21,22 @@ const BookmarkManager: React.FC<BookmarkManagerProps> = ({
   viewMode = 'grid' 
 }) => {
   const { state, updateBookmark, deleteBookmark, setSelectedBookmarks, toggleBookmarkSelection } = useBookmarks();
+  const { 
+    state: collectionState, 
+    addBookmarkToCollection, 
+    removeBookmarkFromCollection,
+    moveBookmarkBetweenCollections,
+    handleDragEnd: handleCollectionDragEnd 
+  } = useCollections();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [sortBy, setSortBy] = useState<'newest' | 'oldest' | 'alphabetical' | 'domain'>('newest');
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [bookmarkToDelete, setBookmarkToDelete] = useState<string | null>(null);
   const [localViewMode, setLocalViewMode] = useState(viewMode);
+  const [showCollectionSelector, setShowCollectionSelector] = useState(false);
+  const [bookmarkToMove, setBookmarkToMove] = useState<string | null>(null);
+  const [selectedTargetCollection, setSelectedTargetCollection] = useState<string>('');
 
   // Enhanced bookmark data with domain extraction
   const bookmarkItems: BookmarkItem[] = useMemo(() => {
@@ -115,16 +126,53 @@ const BookmarkManager: React.FC<BookmarkManagerProps> = ({
     }
   });
 
-  // Drag and drop handler
-  const handleDragEnd = (result: any) => {
+  // Enhanced drag and drop handler for collections integration
+  const handleDragEnd = async (result: any) => {
     if (!result.destination) return;
 
-    const items = Array.from(filteredBookmarks);
-    const [reorderedItem] = items.splice(result.source.index, 1);
-    items.splice(result.destination.index, 0, reorderedItem);
+    const { draggableId, source, destination, type } = result;
 
-    // In a real implementation, you'd update the bookmark order in the database
-    console.log('Reordered bookmarks:', items.map(item => item.title));
+    try {
+      if (type === 'bookmark') {
+        // Handle bookmark drag and drop
+        if (source.droppableId !== destination.droppableId) {
+          // Moving between collections
+          if (source.droppableId === 'bookmarks' && destination.droppableId.startsWith('collection-')) {
+            // Adding to collection
+            const targetCollectionId = destination.droppableId.replace('collection-', '');
+            await addBookmarkToCollection(targetCollectionId, draggableId);
+          } else if (source.droppableId.startsWith('collection-') && destination.droppableId === 'bookmarks') {
+            // Removing from collection
+            const sourceCollectionId = source.droppableId.replace('collection-', '');
+            await removeBookmarkFromCollection(sourceCollectionId, draggableId);
+          } else if (source.droppableId.startsWith('collection-') && destination.droppableId.startsWith('collection-')) {
+            // Moving between collections
+            const sourceCollectionId = source.droppableId.replace('collection-', '');
+            const targetCollectionId = destination.droppableId.replace('collection-', '');
+            await moveBookmarkBetweenCollections(draggableId, sourceCollectionId, targetCollectionId);
+          }
+        } else {
+          // Reordering within same area
+          const items = Array.from(filteredBookmarks);
+          const [reorderedItem] = items.splice(source.index, 1);
+          items.splice(destination.index, 0, reorderedItem);
+          
+          // In a real implementation, you'd update the bookmark order in the database
+          console.log('Reordered bookmarks:', items.map(item => item.title));
+        }
+      } else {
+        // Handle collection drag and drop
+        const dragDropResult: DragDropResult = {
+          draggableId,
+          type: type as 'collection',
+          source,
+          destination,
+        };
+        await handleCollectionDragEnd(dragDropResult);
+      }
+    } catch (error) {
+      console.error('Drag and drop operation failed:', error);
+    }
   };
 
   const handleDeleteSelected = () => {
@@ -155,6 +203,48 @@ const BookmarkManager: React.FC<BookmarkManagerProps> = ({
         // favorite: !bookmark.favorite
       });
     }
+  };
+
+  // Collection management functions
+  const handleAddToCollection = (bookmarkId: string) => {
+    setBookmarkToMove(bookmarkId);
+    setShowCollectionSelector(true);
+  };
+
+  const handleMoveToCollection = async () => {
+    if (!bookmarkToMove || !selectedTargetCollection) return;
+
+    try {
+      if (collectionId) {
+        // Moving from current collection to target collection
+        await moveBookmarkBetweenCollections(bookmarkToMove, collectionId, selectedTargetCollection);
+      } else {
+        // Adding to collection from unorganized bookmarks
+        await addBookmarkToCollection(selectedTargetCollection, bookmarkToMove);
+      }
+      
+      setShowCollectionSelector(false);
+      setBookmarkToMove(null);
+      setSelectedTargetCollection('');
+    } catch (error) {
+      console.error('Failed to move bookmark to collection:', error);
+    }
+  };
+
+  const handleRemoveFromCurrentCollection = async (bookmarkId: string) => {
+    if (!collectionId) return;
+    
+    try {
+      await removeBookmarkFromCollection(collectionId, bookmarkId);
+    } catch (error) {
+      console.error('Failed to remove bookmark from collection:', error);
+    }
+  };
+
+  const getBookmarkCollections = (bookmarkId: string) => {
+    return collectionState.collections.filter(collection => 
+      collection.bookmark_ids.includes(bookmarkId)
+    );
   };
 
   const tagOptions = allTags.map(tag => ({
@@ -300,6 +390,15 @@ const BookmarkManager: React.FC<BookmarkManagerProps> = ({
                         isSelected={state.selectedBookmarks.includes(bookmark.id)}
                         onToggleSelect={() => toggleBookmarkSelection(bookmark.id)}
                         onToggleFavorite={() => handleToggleFavorite(bookmark.id)}
+                        onAddToCollection={handleAddToCollection}
+                        onRemoveFromCollection={collectionId ? handleRemoveFromCurrentCollection : undefined}
+                        bookmarkCollections={getBookmarkCollections(bookmark.id).map(c => ({
+                          id: c.id,
+                          name: c.name,
+                          icon: c.icon,
+                          color: c.color,
+                        }))}
+                        showCollectionInfo={true}
                       />
                     </div>
                   )}
@@ -363,6 +462,67 @@ const BookmarkManager: React.FC<BookmarkManagerProps> = ({
           </Button>
         </div>
       </Modal>
+
+      {/* Collection Selector Modal */}
+      <Modal
+        isOpen={showCollectionSelector}
+        onClose={() => {
+          setShowCollectionSelector(false);
+          setBookmarkToMove(null);
+          setSelectedTargetCollection('');
+        }}
+        title="Add to Collection"
+        description="Choose a collection for this bookmark"
+      >
+        <div className="space-y-4">
+          <div>
+            <label className="block text-sm font-medium text-[var(--color-base-foreground)] mb-2">
+              Select Collection
+            </label>
+            <Dropdown
+              options={collectionState.collections
+                .filter(c => c.id !== collectionId) // Don't show current collection
+                .map(c => ({
+                  label: `${c.icon || '📁'} ${c.name}`,
+                  value: c.id,
+                }))}
+              placeholder="Choose collection..."
+              value={selectedTargetCollection}
+              onSelect={(value) => setSelectedTargetCollection(value)}
+            />
+          </div>
+          
+          {selectedTargetCollection && (
+            <div className="p-3 bg-[var(--color-muted-default)] bg-opacity-30 rounded-lg">
+              <div className="text-sm text-[var(--color-base-foreground)]">
+                {collectionId 
+                  ? 'This bookmark will be moved to the selected collection'
+                  : 'This bookmark will be added to the selected collection'
+                }
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className="flex justify-end space-x-3 mt-6">
+          <Button
+            variant="outline"
+            onClick={() => {
+              setShowCollectionSelector(false);
+              setBookmarkToMove(null);
+              setSelectedTargetCollection('');
+            }}
+          >
+            Cancel
+          </Button>
+          <Button
+            onClick={handleMoveToCollection}
+            disabled={!selectedTargetCollection}
+          >
+            {collectionId ? 'Move' : 'Add'} to Collection
+          </Button>
+        </div>
+      </Modal>
     </div>
   );
 };
@@ -374,6 +534,10 @@ interface BookmarkCardProps {
   isSelected: boolean;
   onToggleSelect: () => void;
   onToggleFavorite: () => void;
+  onAddToCollection: (bookmarkId: string) => void;
+  onRemoveFromCollection?: (bookmarkId: string) => void;
+  bookmarkCollections: { id: string; name: string; icon?: string; color?: string }[];
+  showCollectionInfo?: boolean;
 }
 
 const BookmarkCard: React.FC<BookmarkCardProps> = ({
@@ -382,6 +546,10 @@ const BookmarkCard: React.FC<BookmarkCardProps> = ({
   isSelected,
   onToggleSelect,
   onToggleFavorite,
+  onAddToCollection,
+  onRemoveFromCollection,
+  bookmarkCollections,
+  showCollectionInfo = true,
 }) => {
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString();
@@ -511,8 +679,34 @@ const BookmarkCard: React.FC<BookmarkCardProps> = ({
         {bookmark.is_thread && (
           <Badge variant="secondary" size="sm" className="mb-3">Thread</Badge>
         )}
+        
+        {/* Collection Information */}
+        {showCollectionInfo && bookmarkCollections.length > 0 && (
+          <div className="mb-3">
+            <div className="text-xs text-[var(--color-muted-foreground)] mb-1">In collections:</div>
+            <div className="flex flex-wrap gap-1">
+              {bookmarkCollections.slice(0, 2).map(collection => (
+                <Badge
+                  key={collection.id}
+                  variant="outline"
+                  size="sm"
+                  className="text-xs"
+                  style={{ borderColor: collection.color }}
+                >
+                  {collection.icon} {collection.name}
+                </Badge>
+              ))}
+              {bookmarkCollections.length > 2 && (
+                <Badge variant="outline" size="sm" className="text-xs">
+                  +{bookmarkCollections.length - 2}
+                </Badge>
+              )}
+            </div>
+          </div>
+        )}
+        
         {bookmark.tags.length > 0 && (
-          <div className="flex flex-wrap gap-1">
+          <div className="flex flex-wrap gap-1 mb-3">
             {bookmark.tags.slice(0, 3).map(tag => (
               <Badge key={tag} variant="outline" size="sm">{tag}</Badge>
             ))}
@@ -521,6 +715,38 @@ const BookmarkCard: React.FC<BookmarkCardProps> = ({
             )}
           </div>
         )}
+
+        {/* Collection Actions */}
+        <div className="flex items-center justify-between">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={(e) => {
+              e.stopPropagation();
+              onAddToCollection(bookmark.id);
+            }}
+            className="text-xs"
+          >
+            <svg className="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+            </svg>
+            Add to Collection
+          </Button>
+          
+          {onRemoveFromCollection && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={(e) => {
+                e.stopPropagation();
+                onRemoveFromCollection(bookmark.id);
+              }}
+              className="text-xs text-red-600 hover:text-red-700"
+            >
+              Remove
+            </Button>
+          )}
+        </div>
       </CardContent>
     </Card>
   );

@@ -1,0 +1,877 @@
+@custom-variant dark (&:is(.dark *));
+
+/* Import design tokens */
+@import url('./design-tokens.css');
+
+/* Import Brain Spark Components & Glassmorphism */
+@import url('./components.css');
+@import url('./glassmorphism.css');
+
+:root {
+  /* Base font size for responsive design */
+  --font-size: 14px;
+  
+  /* Shadcn/UI compatibility variables */
+  --background: var(--bs-bg-secondary);
+  --foreground: var(--bs-text-primary);
+  --card: var(--bs-bg-primary);
+  --card-foreground: var(--bs-text-primary);
+  --popover: var(--bs-bg-primary);
+  --popover-foreground: var(--bs-text-primary);
+  --primary: var(--bs-pink-primary);
+  --primary-foreground: var(--bs-text-inverse);
+  --secondary: var(--bs-pink-secondary);
+  --secondary-foreground: var(--bs-pink-primary);
+  --muted: var(--bs-bg-muted);
+  --muted-foreground: var(--bs-text-muted);
+  --accent: var(--bs-pink-secondary);
+  --accent-foreground: var(--bs-pink-primary);
+  --destructive: var(--bs-color-error);
+  --destructive-foreground: var(--bs-text-inverse);
+  --border: var(--bs-border-primary);
+  --input: transparent;
+  --input-background: var(--bs-bg-secondary);
+  --switch-background: var(--bs-bg-muted);
+  --font-weight-medium: var(--bs-font-weight-medium);
+  --font-weight-normal: var(--bs-font-weight-normal);
+  --ring: var(--bs-pink-primary);
+  --chart-1: var(--bs-pink-primary);
+  --chart-2: var(--bs-navy-primary);
+  --chart-3: var(--bs-sage-primary);
+  --chart-4: var(--bs-color-warning);
+  --chart-5: #6f42c1;
+  --radius: var(--bs-radius-lg);
+  --sidebar: var(--bs-bg-primary);
+  --sidebar-foreground: var(--bs-text-primary);
+  --sidebar-primary: var(--bs-pink-primary);
+  --sidebar-primary-foreground: var(--bs-text-inverse);
+  --sidebar-accent: var(--bs-pink-secondary);
+  --sidebar-accent-foreground: var(--bs-pink-primary);
+  --sidebar-border: var(--bs-border-primary);
+  --sidebar-ring: var(--bs-pink-primary);
+  
+  /* Legacy Brain Spark colors for backward compatibility */
+  --pink-primary: var(--bs-pink-primary);
+  --pink-light: var(--bs-pink-secondary);
+  --navy-dark: var(--bs-navy-primary);
+  --sage-green: var(--bs-sage-primary);
+  --gray-light: var(--bs-bg-secondary);
+  --gray-text: var(--bs-text-secondary);
+  
+  /* Legacy actionable colors for backward compatibility */
+  --actionable-primary: var(--bs-actionable-primary);
+  --actionable-secondary: var(--bs-actionable-secondary);
+  --actionable-light: var(--bs-actionable-light);
+  --actionable-blue: var(--bs-color-info);
+  --actionable-blue-light: var(--bs-color-info-light);
+  --actionable-gradient: linear-gradient(135deg, var(--bs-actionable-primary) 0%, var(--bs-color-info) 100%);
+  --actionable-hover: var(--bs-actionable-dark);
+}
+
+.dark {
+  --background: #2c3e50;
+  --foreground: #f8f9fa;
+  --card: #343a40;
+  --card-foreground: #f8f9fa;
+  --popover: #343a40;
+  --popover-foreground: #f8f9fa;
+  --primary: #f8c8d4;
+  --primary-foreground: #2c3e50;
+  --secondary: #e91e63;
+  --secondary-foreground: #ffffff;
+  --muted: #495057;
+  --muted-foreground: #adb5bd;
+  --accent: #e91e63;
+  --accent-foreground: #ffffff;
+  --destructive: #dc3545;
+  --destructive-foreground: #ffffff;
+  --border: #495057;
+  --input: #495057;
+  --ring: #f8c8d4;
+  --chart-1: #f8c8d4;
+  --chart-2: #e91e63;
+  --chart-3: #7c9885;
+  --chart-4: #ffc107;
+  --chart-5: #6f42c1;
+  --sidebar: #343a40;
+  --sidebar-foreground: #f8f9fa;
+  --sidebar-primary: #f8c8d4;
+  --sidebar-primary-foreground: #2c3e50;
+  --sidebar-accent: #495057;
+  --sidebar-accent-foreground: #f8f9fa;
+  --sidebar-border: #495057;
+  --sidebar-ring: #f8c8d4;
+  
+  /* Dark mode actionable colors */
+  --actionable-primary: #10b981;
+  --actionable-secondary: #34d399;
+  --actionable-light: #064e3b;
+  --actionable-blue: #22d3ee;
+  --actionable-blue-light: #164e63;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--bs-font-family-primary);
+    font-size: var(--bs-font-size-base);
+    line-height: var(--bs-line-height-normal);
+    font-weight: var(--bs-font-weight-normal);
+    overflow-x: hidden;
+  }
+}
+
+/**
+ * Brain Spark Typography System - Based on Figma Analysis
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-family: var(--bs-font-family-display);
+      font-size: var(--bs-font-size-5xl);
+      font-weight: var(--bs-font-weight-bold);
+      line-height: var(--bs-line-height-tight);
+      color: var(--bs-text-primary);
+      letter-spacing: -0.025em;
+    }
+
+    h2 {
+      font-family: var(--bs-font-family-display);
+      font-size: var(--bs-font-size-4xl);
+      font-weight: var(--bs-font-weight-semibold);
+      line-height: var(--bs-line-height-tight);
+      color: var(--bs-text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      font-family: var(--bs-font-family-display);
+      font-size: var(--bs-font-size-3xl);
+      font-weight: var(--bs-font-weight-semibold);
+      line-height: var(--bs-line-height-snug);
+      color: var(--bs-text-primary);
+    }
+
+    h4 {
+      font-family: var(--bs-font-family-primary);
+      font-size: var(--bs-font-size-xl);
+      font-weight: var(--bs-font-weight-medium);
+      line-height: var(--bs-line-height-snug);
+      color: var(--bs-text-primary);
+    }
+
+    h5 {
+      font-family: var(--bs-font-family-primary);
+      font-size: var(--bs-font-size-lg);
+      font-weight: var(--bs-font-weight-medium);
+      line-height: var(--bs-line-height-normal);
+      color: var(--bs-text-primary);
+    }
+
+    h6 {
+      font-family: var(--bs-font-family-primary);
+      font-size: var(--bs-font-size-base);
+      font-weight: var(--bs-font-weight-semibold);
+      line-height: var(--bs-line-height-normal);
+      color: var(--bs-text-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    p {
+      font-family: var(--bs-font-family-primary);
+      font-size: var(--bs-font-size-base);
+      font-weight: var(--bs-font-weight-normal);
+      line-height: var(--bs-line-height-relaxed);
+      color: var(--bs-text-secondary);
+    }
+
+    small {
+      font-size: var(--bs-font-size-sm);
+      font-weight: var(--bs-font-weight-normal);
+      line-height: var(--bs-line-height-normal);
+      color: var(--bs-text-muted);
+    }
+
+    label {
+      font-family: var(--bs-font-family-primary);
+      font-size: var(--bs-font-size-sm);
+      font-weight: var(--bs-font-weight-medium);
+      line-height: var(--bs-line-height-normal);
+      color: var(--bs-text-primary);
+    }
+
+    button {
+      font-family: var(--bs-font-family-primary);
+      font-size: var(--bs-font-size-sm);
+      font-weight: var(--bs-font-weight-medium);
+      line-height: var(--bs-line-height-normal);
+    }
+
+    input,
+    textarea,
+    select {
+      font-family: var(--bs-font-family-primary);
+      font-size: var(--bs-font-size-sm);
+      font-weight: var(--bs-font-weight-normal);
+      line-height: var(--bs-line-height-normal);
+    }
+  }
+}
+
+/* Brain Spark Design System Utility Classes */
+@layer utilities {
+  /* MAIN BRAIN SPARK GRADIENT - Exact from Figma Dashboard Header */
+  .brain-spark-gradient {
+    background: var(--bs-brain-spark-gradient);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .brain-spark-gradient-simplified {
+    background: var(--bs-brain-spark-gradient-simplified);
+  }
+  
+  .brain-spark-gradient::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    animation: shimmer 6s infinite;
+  }
+  
+  /* Pink Gradient Variants */
+  .brain-spark-pink-gradient {
+    background: var(--bs-pink-gradient-light);
+  }
+  
+  .brain-spark-pink-gradient-subtle {
+    background: var(--bs-pink-gradient-subtle);
+  }
+  
+  .brain-spark-pink-gradient-glow {
+    background: var(--bs-pink-gradient-glow);
+  }
+  
+  /* Actionable Green Gradient - From Bookmark Manager */
+  .brain-spark-actionable-gradient {
+    background: linear-gradient(135deg, var(--bs-actionable-primary) 0%, var(--bs-actionable-secondary) 100%);
+  }
+  
+  /* Navy Gradient */
+  .brain-spark-navy-gradient {
+    background: linear-gradient(135deg, var(--bs-navy-primary) 0%, var(--bs-navy-light) 100%);
+  }
+  
+  /* Enhanced Brain Spark Hover Effects - Using Design Tokens */
+  .brain-spark-hover {
+    transition: var(--bs-transition-smooth);
+  }
+  
+  .brain-spark-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--bs-shadow-pink);
+  }
+  
+  .brain-spark-card-hover {
+    transition: var(--bs-transition-smooth);
+    background: var(--bs-glass-background);
+    backdrop-filter: var(--bs-glass-blur);
+    border: 1px solid var(--bs-glass-border);
+    border-radius: var(--bs-radius-xl);
+  }
+  
+  .brain-spark-card-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--bs-glass-shadow-strong);
+    background: var(--bs-glass-background-strong);
+  }
+  
+  /* New Design System Utilities */
+  .bs-text-gradient {
+    background: var(--bs-brain-spark-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% 100%;
+    animation: gradientShift 3s ease-in-out infinite;
+  }
+  
+  .bs-button-primary {
+    background: var(--bs-brain-spark-gradient);
+    color: var(--bs-text-inverse);
+    border: none;
+    border-radius: var(--bs-radius-lg);
+    padding: var(--bs-space-3) var(--bs-space-6);
+    font-weight: var(--bs-font-weight-medium);
+    font-size: var(--bs-font-size-sm);
+    transition: var(--bs-transition-smooth);
+    cursor: pointer;
+  }
+  
+  .bs-button-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--bs-shadow-pink-strong);
+  }
+  
+  .bs-card {
+    background: var(--bs-bg-primary);
+    border-radius: var(--bs-radius-xl);
+    padding: var(--bs-space-6);
+    box-shadow: var(--bs-shadow-md);
+    border: 1px solid var(--bs-border-primary);
+    transition: var(--bs-transition-smooth);
+  }
+  
+  .bs-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--bs-shadow-lg);
+    border-color: var(--bs-border-hover);
+  }
+  
+  .bs-stats-card {
+    background: var(--bs-glass-background);
+    backdrop-filter: var(--bs-glass-blur);
+    border: 1px solid var(--bs-glass-border);
+    border-radius: var(--bs-radius-xl);
+    padding: var(--bs-space-6);
+    text-align: center;
+    transition: var(--bs-transition-smooth);
+  }
+  
+  .bs-stats-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--bs-glass-shadow);
+  }
+
+  /* Actionable-specific styles */
+  .actionable-card {
+    background: var(--actionable-light);
+    border: 2px solid var(--actionable-primary);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .actionable-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(5, 150, 105, 0.15);
+    border-color: var(--actionable-secondary);
+  }
+
+  .actionable-button {
+    background: var(--actionable-gradient);
+    color: white;
+    border: none;
+    transition: all 0.3s ease;
+  }
+
+  .actionable-button:hover {
+    background: var(--actionable-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+  }
+
+  .actionable-badge {
+    background: var(--actionable-primary);
+    color: white;
+  }
+
+  .actionable-icon {
+    color: var(--actionable-primary);
+  }
+
+  .actionable-text {
+    color: var(--actionable-primary);
+  }
+
+  .actionable-border {
+    border-color: var(--actionable-primary);
+  }
+
+  .actionable-gradient-text {
+    background: var(--actionable-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Enhanced Glassmorphism Effects - Using Design Tokens */
+  .glass-card {
+    background: var(--bs-glass-background);
+    backdrop-filter: var(--bs-glass-blur);
+    border: 1px solid var(--bs-glass-border);
+    box-shadow: var(--bs-glass-shadow);
+    border-radius: var(--bs-radius-xl);
+  }
+
+  .glass-card-strong {
+    background: var(--bs-glass-background-strong);
+    backdrop-filter: var(--bs-glass-blur-strong);
+    border: 1px solid var(--bs-glass-border-strong);
+    box-shadow: var(--bs-glass-shadow-strong);
+    border-radius: var(--bs-radius-xl);
+  }
+
+  .glass-card-light {
+    background: var(--bs-glass-background-light);
+    backdrop-filter: var(--bs-glass-blur-light);
+    border: 1px solid var(--bs-glass-border-light);
+    box-shadow: var(--bs-glass-shadow-light);
+    border-radius: var(--bs-radius-lg);
+  }
+
+  .glass-card-subtle {
+    background: var(--bs-glass-background-subtle);
+    backdrop-filter: var(--bs-glass-blur-subtle);
+    border: 1px solid var(--bs-glass-border-light);
+    box-shadow: var(--bs-shadow-sm);
+    border-radius: var(--bs-radius-lg);
+  }
+
+  /* Subtle floating animation */
+  .floating {
+    animation: floating 4s ease-in-out infinite;
+  }
+
+  .floating-delayed {
+    animation: floating 4s ease-in-out infinite;
+    animation-delay: 2s;
+  }
+
+  /* Refined particle background */
+  .particle-bg {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .particle-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      radial-gradient(circle at 20% 50%, rgba(233, 30, 99, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(248, 200, 212, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 40% 80%, rgba(44, 62, 80, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  /* Simplified gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, #e91e63, #2c3e50);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Subtle hover effects */
+  .magnetic-hover {
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .magnetic-hover:hover {
+    transform: scale(1.02);
+  }
+
+  /* Clean button effects */
+  .morph-button {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .morph-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .morph-button:hover::before {
+    left: 100%;
+  }
+
+  /* Ripple effect */
+  .ripple {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ripple::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(233, 30, 99, 0.2);
+    transform: translate(-50%, -50%);
+    animation: rippleEffect 0.6s ease-out;
+  }
+
+  /* Subtle pulse ring */
+  .pulse-ring {
+    position: relative;
+  }
+
+  .pulse-ring::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    border: 1px solid rgba(233, 30, 99, 0.3);
+    border-radius: inherit;
+    transform: translate(-50%, -50%);
+    animation: pulseRing 3s ease-out infinite;
+  }
+
+  /* Refined loading skeleton */
+  .skeleton-shimmer {
+    position: relative;
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmerLoad 2s infinite;
+  }
+
+  /* Elastic scaling */
+  .elastic-scale {
+    transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .elastic-scale:hover {
+    transform: scale(1.05);
+  }
+
+  /* Clean liquid button */
+  .liquid-button {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #e91e63, #2c3e50);
+    transition: all 0.3s ease;
+  }
+
+  .liquid-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #2c3e50, #e91e63);
+    transition: left 0.3s ease;
+  }
+
+  .liquid-button:hover::before {
+    left: 0;
+  }
+
+  .liquid-button span {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+/* Brain Spark Design System Animations */
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+@keyframes floating {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes rippleEffect {
+  to {
+    width: 200px;
+    height: 200px;
+    opacity: 0;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.3;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmerLoad {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Duolingo-inspired animations (simplified) */
+.streak-flame {
+  animation: flameFlicker 3s ease-in-out infinite alternate;
+}
+
+.achievement-unlock {
+  animation: achievementBounce 0.6s ease-out;
+}
+
+.streak-celebration {
+  animation: celebrationPop 0.8s ease-out;
+}
+
+.progress-fill {
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: progressShine 3s infinite;
+}
+
+.daily-completion {
+  animation: dailyPop 0.5s ease-out;
+}
+
+.milestone-glow {
+  animation: milestoneGlow 3s ease-in-out infinite;
+}
+
+@keyframes flameFlicker {
+  0% { transform: rotate(-1deg) scale(1); }
+  100% { transform: rotate(1deg) scale(1.02); }
+}
+
+@keyframes achievementBounce {
+  0% { transform: scale(0.8); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes celebrationPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes progressShine {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+@keyframes dailyPop {
+  0% { transform: scale(0.8); opacity: 0; }
+  50% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes milestoneGlow {
+  0%, 100% { 
+    box-shadow: 0 0 10px rgba(233, 30, 99, 0.2);
+  }
+  50% { 
+    box-shadow: 0 0 20px rgba(233, 30, 99, 0.4);
+  }
+}
+
+/* Responsive Design - Mobile-First Approach */
+@media (max-width: 640px) {
+  /* Mobile Typography Adjustments */
+  h1 {
+    font-size: var(--bs-font-size-4xl) !important;
+  }
+  
+  h2 {
+    font-size: var(--bs-font-size-3xl) !important;
+  }
+  
+  h3 {
+    font-size: var(--bs-font-size-2xl) !important;
+  }
+  
+  /* Mobile Spacing Adjustments */
+  .bs-card,
+  .bs-stats-card {
+    padding: var(--bs-space-4);
+  }
+  
+  /* Mobile Interaction Adjustments */
+  .brain-spark-card-hover:hover,
+  .bs-card:hover,
+  .bs-stats-card:hover {
+    transform: translateY(-1px);
+  }
+  
+  /* Mobile Animation Adjustments */
+  .floating {
+    animation-duration: 3s;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 768px) {
+  /* Tablet Adjustments */
+  .bs-card,
+  .bs-stats-card {
+    padding: var(--bs-space-5);
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Desktop Enhancements */
+  .brain-spark-card-hover:hover {
+    transform: translateY(-4px);
+  }
+  
+  .bs-card:hover {
+    transform: translateY(-3px);
+  }
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  .brain-spark-hover,
+  .brain-spark-card-hover,
+  .floating,
+  .floating-delayed,
+  .gradient-text,
+  .skeleton-shimmer,
+  .streak-flame,
+  .achievement-unlock,
+  .streak-celebration,
+  .progress-fill::after,
+  .daily-completion,
+  .milestone-glow {
+    animation: none;
+  }
+  
+  .brain-spark-hover:hover,
+  .brain-spark-card-hover:hover,
+  .magnetic-hover:hover,
+  .elastic-scale:hover {
+    transform: none;
+  }
+}
+
+/* Enhanced Dark Mode Adjustments */
+.dark .glass-card,
+.dark .glass-card-strong,
+.dark .glass-card-light,
+.dark .glass-card-subtle {
+  background: var(--bs-glass-background);
+  border: 1px solid var(--bs-glass-border);
+}
+
+.dark .bs-card {
+  background: var(--bs-bg-secondary);
+  border-color: var(--bs-border-primary);
+}
+
+.dark .bs-stats-card {
+  background: var(--bs-glass-background);
+  border: 1px solid var(--bs-glass-border);
+}
+
+.dark .particle-bg::before {
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(248, 200, 212, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(233, 30, 99, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 40% 80%, rgba(44, 62, 80, 0.1) 0%, transparent 50%);
+}
+
+html {
+  font-size: var(--font-size);
+  scroll-behavior: smooth;
+}
+
+/* Brain Spark Scrollbar Design */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bs-bg-muted);
+  border-radius: var(--bs-radius-lg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bs-pink-gradient-light);
+  border-radius: var(--bs-radius-lg);
+  border: 1px solid var(--bs-border-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--bs-brain-spark-gradient);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--bs-bg-muted);
+}

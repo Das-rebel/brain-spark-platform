@@ -1,61 +1,32 @@
-import React, { forwardRef } from 'react';
-import { cn } from '../../lib/utils';
+"use client";
 
-export interface CheckboxProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type'> {
-  label?: string;
-  description?: string;
-  error?: string;
+import * as React from "react";
+import * as CheckboxPrimitive from "@radix-ui/react-checkbox@1.1.4";
+import { CheckIcon } from "lucide-react@0.487.0";
+
+import { cn } from "./utils";
+
+function Checkbox({
+  className,
+  ...props
+}: React.ComponentProps<typeof CheckboxPrimitive.Root>) {
+  return (
+    <CheckboxPrimitive.Root
+      data-slot="checkbox"
+      className={cn(
+        "peer border bg-input-background dark:bg-input/30 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground dark:data-[state=checked]:bg-primary data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50",
+        className,
+      )}
+      {...props}
+    >
+      <CheckboxPrimitive.Indicator
+        data-slot="checkbox-indicator"
+        className="flex items-center justify-center text-current transition-none"
+      >
+        <CheckIcon className="size-3.5" />
+      </CheckboxPrimitive.Indicator>
+    </CheckboxPrimitive.Root>
+  );
 }
-
-const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
-  ({ className, label, description, error, id, ...props }, ref) => {
-    const checkboxId = id || `checkbox-${Math.random().toString(36).substr(2, 9)}`;
-
-    return (
-      <div className="space-y-2">
-        <div className="flex items-start space-x-3">
-          <div className="flex items-center h-5">
-            <input
-              type="checkbox"
-              id={checkboxId}
-              ref={ref}
-              className={cn(
-                'h-4 w-4 rounded border-sage-300 text-sage-600 transition-colors duration-200',
-                'focus:ring-2 focus:ring-sage-500 focus:ring-offset-2',
-                'disabled:cursor-not-allowed disabled:opacity-50',
-                error && 'border-blush-500 focus:ring-blush-500',
-                className
-              )}
-              {...props}
-            />
-          </div>
-          <div className="flex-1">
-            {label && (
-              <label
-                htmlFor={checkboxId}
-                className="text-sm font-medium text-ink-900 cursor-pointer"
-              >
-                {label}
-              </label>
-            )}
-            {description && (
-              <p className="text-xs text-ink-600 mt-1">
-                {description}
-              </p>
-            )}
-          </div>
-        </div>
-        {error && (
-          <p className="text-xs text-blush-600 ml-7">
-            {error}
-          </p>
-        )}
-      </div>
-    );
-  }
-);
-
-Checkbox.displayName = 'Checkbox';
 
 export { Checkbox };

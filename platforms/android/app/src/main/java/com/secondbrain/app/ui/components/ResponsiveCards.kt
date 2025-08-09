@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.secondbrain.app.data.model.Bookmark
 import com.secondbrain.app.data.model.Collection
-import com.secondbrain.app.design.SparkThreadDesign
+import com.secondbrain.app.design.BrainSparkDesign
 import com.secondbrain.app.ui.theme.spark.SparkCard
 import com.secondbrain.app.ui.theme.spark.SparkTheme
 import com.secondbrain.app.ui.utils.*
@@ -54,9 +54,9 @@ fun ResponsiveBookmarkCard(
                 onClick = { onBookmarkClick(bookmark) },
                 onLongClick = { /* TODO: Show context menu */ }
             ),
-        containerColor = SparkThreadDesign.Colors.Card,
-        shape = SparkThreadDesign.Shapes.Medium,
-        shadowElevation = SparkThreadDesign.Elevation.Card
+        containerColor = BrainSparkDesign.Colors.Card,
+        shape = BrainSparkDesign.Shapes.Medium,
+        shadowElevation = BrainSparkDesign.Elevation.Card
     ) {
         Column(
             modifier = Modifier.padding(spacing.medium),
@@ -124,7 +124,7 @@ private fun ResponsiveBookmarkHeader(
             modifier = Modifier
                 .size(if (isGridLayout) 40.dp else 48.dp)
                 .background(
-                    brush = SparkThreadDesign.Colors.WashiGradient,
+                                            brush = BrainSparkDesign.Gradients.WashiGradient,
                     shape = CircleShape
                 )
                 .clip(CircleShape),
@@ -136,7 +136,7 @@ private fun ResponsiveBookmarkHeader(
                     fontSize = (SparkTheme.typography.titleMedium.fontSize.value * typography.titleScale).sp,
                     fontWeight = FontWeight.SemiBold
                 ),
-                color = SparkThreadDesign.Colors.Primary
+                color = BrainSparkDesign.Colors.Primary
             )
         }
         
@@ -152,7 +152,7 @@ private fun ResponsiveBookmarkHeader(
                     fontSize = (SparkTheme.typography.titleSmall.fontSize.value * typography.titleScale).sp,
                     fontWeight = FontWeight.SemiBold
                 ),
-                color = SparkThreadDesign.Colors.Primary,
+                color = BrainSparkDesign.Colors.Primary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -163,7 +163,7 @@ private fun ResponsiveBookmarkHeader(
                     style = SparkTheme.typography.bodySmall.copy(
                         fontSize = (SparkTheme.typography.bodySmall.fontSize.value * typography.bodyScale).sp
                     ),
-                    color = SparkThreadDesign.Colors.MutedForeground
+                    color = BrainSparkDesign.Colors.MutedForeground
                 )
             }
         }
@@ -175,7 +175,7 @@ private fun ResponsiveBookmarkHeader(
                 style = SparkTheme.typography.bodySmall.copy(
                     fontSize = (SparkTheme.typography.bodySmall.fontSize.value * typography.bodyScale).sp
                 ),
-                color = SparkThreadDesign.Colors.MutedForeground
+                color = BrainSparkDesign.Colors.MutedForeground
             )
         }
     }
@@ -201,7 +201,7 @@ private fun ResponsiveBookmarkContent(
                 fontSize = (SparkTheme.typography.titleLarge.fontSize.value * typography.titleScale).sp,
                 fontWeight = FontWeight.Medium
             ),
-            color = SparkThreadDesign.Colors.Foreground,
+            color = BrainSparkDesign.Colors.Foreground,
             maxLines = if (isGridLayout) 2 else 3,
             overflow = TextOverflow.Ellipsis
         )
@@ -214,7 +214,7 @@ private fun ResponsiveBookmarkContent(
                     style = SparkTheme.typography.bodyMedium.copy(
                         fontSize = (SparkTheme.typography.bodyMedium.fontSize.value * typography.bodyScale).sp
                     ),
-                    color = SparkThreadDesign.Colors.MutedForeground,
+                    color = BrainSparkDesign.Colors.MutedForeground,
                     maxLines = if (isGridLayout) 2 else 3,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -233,13 +233,13 @@ private fun ResponsiveBookmarkUrlPreview(
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = SparkThreadDesign.Shapes.Small,
-        color = SparkThreadDesign.Colors.Secondary
+        shape = BrainSparkDesign.Shapes.Small,
+        color = BrainSparkDesign.Colors.Secondary
     ) {
         Text(
             text = bookmark.url,
             style = SparkTheme.typography.bodySmall,
-            color = SparkThreadDesign.Colors.Primary,
+            color = BrainSparkDesign.Colors.Primary,
             modifier = Modifier.padding(spacing.small),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
@@ -262,13 +262,13 @@ private fun ResponsiveBookmarkTags(
     ) {
         tags.take(maxTags).forEach { tag ->
             Surface(
-                shape = SparkThreadDesign.Shapes.Small,
-                color = SparkThreadDesign.Colors.Sakura.copy(alpha = 0.2f)
+                shape = BrainSparkDesign.Shapes.Small,
+                color = BrainSparkDesign.Colors.Sakura.copy(alpha = 0.2f)
             ) {
                 Text(
                     text = "#$tag",
                     style = SparkTheme.typography.labelSmall,
-                    color = SparkThreadDesign.Colors.Primary,
+                    color = BrainSparkDesign.Colors.Primary,
                     modifier = Modifier.padding(
                         horizontal = spacing.small,
                         vertical = spacing.extraSmall
@@ -279,13 +279,13 @@ private fun ResponsiveBookmarkTags(
         
         if (tags.size > maxTags) {
             Surface(
-                shape = SparkThreadDesign.Shapes.Small,
-                color = SparkThreadDesign.Colors.Muted
+                shape = BrainSparkDesign.Shapes.Small,
+                color = BrainSparkDesign.Colors.Muted
             ) {
                 Text(
                     text = "+${tags.size - maxTags}",
                     style = SparkTheme.typography.labelSmall,
-                    color = SparkThreadDesign.Colors.MutedForeground,
+                    color = BrainSparkDesign.Colors.MutedForeground,
                     modifier = Modifier.padding(
                         horizontal = spacing.small,
                         vertical = spacing.extraSmall
@@ -318,7 +318,7 @@ private fun ResponsiveBookmarkActions(
             Icon(
                 imageVector = if (bookmark.isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                 contentDescription = if (bookmark.isFavorite) "Remove from favorites" else "Add to favorites",
-                tint = if (bookmark.isFavorite) SparkThreadDesign.Colors.SealRed else SparkThreadDesign.Colors.MutedForeground,
+                tint = if (bookmark.isFavorite) BrainSparkDesign.Colors.SealRed else BrainSparkDesign.Colors.MutedForeground,
                 modifier = Modifier.size(18.dp)
             )
         }
@@ -331,7 +331,7 @@ private fun ResponsiveBookmarkActions(
             Icon(
                 imageVector = Icons.Default.Share,
                 contentDescription = "Share bookmark",
-                tint = SparkThreadDesign.Colors.MutedForeground,
+                tint = BrainSparkDesign.Colors.MutedForeground,
                 modifier = Modifier.size(18.dp)
             )
         }
@@ -344,7 +344,7 @@ private fun ResponsiveBookmarkActions(
             Icon(
                 imageVector = Icons.Default.MoreVert,
                 contentDescription = "More options",
-                tint = SparkThreadDesign.Colors.MutedForeground,
+                tint = BrainSparkDesign.Colors.MutedForeground,
                 modifier = Modifier.size(18.dp)
             )
         }
@@ -370,9 +370,9 @@ fun ResponsiveCollectionCard(
         modifier = modifier
             .size(cardSize)
             .aspectRatio(1f),
-        containerColor = SparkThreadDesign.Colors.Card,
-        shape = SparkThreadDesign.Shapes.Medium,
-        shadowElevation = SparkThreadDesign.Elevation.Card
+        containerColor = BrainSparkDesign.Colors.Card,
+        shape = BrainSparkDesign.Shapes.Medium,
+        shadowElevation = BrainSparkDesign.Elevation.Card
     ) {
         Column(
             modifier = Modifier
@@ -385,7 +385,7 @@ fun ResponsiveCollectionCard(
                 modifier = Modifier
                     .size(40.dp)
                     .background(
-                        brush = SparkThreadDesign.Colors.GoldGradient,
+                        brush = BrainSparkDesign.Gradients.GoldGradient,
                         shape = CircleShape
                     ),
                 contentAlignment = Alignment.Center
@@ -406,7 +406,7 @@ fun ResponsiveCollectionCard(
                         fontSize = (SparkTheme.typography.titleMedium.fontSize.value * typography.titleScale).sp,
                         fontWeight = FontWeight.SemiBold
                     ),
-                    color = SparkThreadDesign.Colors.Foreground,
+                    color = BrainSparkDesign.Colors.Foreground,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -418,7 +418,7 @@ fun ResponsiveCollectionCard(
                     style = SparkTheme.typography.bodySmall.copy(
                         fontSize = (SparkTheme.typography.bodySmall.fontSize.value * typography.bodyScale).sp
                     ),
-                    color = SparkThreadDesign.Colors.MutedForeground
+                    color = BrainSparkDesign.Colors.MutedForeground
                 )
             }
         }

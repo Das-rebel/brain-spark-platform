@@ -1,0 +1,62 @@
+{
+  "timestamp": 1754301225.8098261,
+  "total_tasks": 6,
+  "successful_tasks": 6,
+  "failed_tasks": 0,
+  "results": [
+    {
+      "task": "Analytics Data Utilities",
+      "file": "/Users/Subho/CascadeProjects/brain-spark-platform/platforms/web/src/lib/analytics.ts",
+      "provider": "cerebras",
+      "cost": 8.200000000000001e-06,
+      "time": 8.821487426757812e-06,
+      "tokens": 82,
+      "success": true
+    },
+    {
+      "task": "Chart.js Installation Script",
+      "file": "/Users/Subho/CascadeProjects/brain-spark-platform/platforms/web/src/install_chartjs.sh",
+      "provider": "cerebras",
+      "cost": 4.9000000000000005e-06,
+      "time": 8.106231689453125e-06,
+      "tokens": 49,
+      "success": true
+    },
+    {
+      "task": "Enhanced Analytics Dashboard",
+      "file": "/Users/Subho/CascadeProjects/brain-spark-platform/platforms/web/src/components/analytics/EnhancedAnalyticsDashboard.tsx",
+      "provider": "openai",
+      "cost": 0.0001575,
+      "time": 8.106231689453125e-06,
+      "tokens": 105,
+      "success": true
+    },
+    {
+      "task": "Advanced Chart Components",
+      "file": "/Users/Subho/CascadeProjects/brain-spark-platform/platforms/web/src/components/analytics/AdvancedChartComponents.tsx",
+      "provider": "openai",
+      "cost": 0.00017999999999999998,
+      "time": 7.867813110351562e-06,
+      "tokens": 120,
+      "success": true
+    },
+    {
+      "task": "KPI Dashboard",
+      "file": "/Users/Subho/CascadeProjects/brain-spark-platform/platforms/web/src/components/analytics/KPIDashboard.tsx",
+      "provider": "cerebras",
+      "cost": 8.400000000000001e-06,
+      "time": 5.9604644775390625e-06,
+      "tokens": 84,
+      "success": true
+    },
+    {
+      "task": "Analytics Hooks",
+      "file": "/Users/Subho/CascadeProjects/brain-spark-platform/platforms/web/src/hooks/useAnalytics.ts",
+      "provider": "cerebras",
+      "cost": 9.3e-06,
+      "time": 5.0067901611328125e-06,
+      "tokens": 93,
+      "success": true
+    }
+  ]
+}

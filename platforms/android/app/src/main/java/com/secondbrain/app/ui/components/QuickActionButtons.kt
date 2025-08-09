@@ -26,7 +26,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.secondbrain.app.design.SparkThreadDesign
+import com.secondbrain.app.design.BrainSparkDesign
 import com.secondbrain.app.ui.theme.spark.SparkTheme
 import com.secondbrain.app.ui.utils.responsiveContentPadding
 import com.secondbrain.app.ui.utils.responsiveQuickActionColumns
@@ -86,7 +86,7 @@ fun QuickActionSection(
         // Section header
         QuickActionSectionHeader()
         
-        Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.Large))
+        Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.Large))
         
         // Quick action buttons - responsive layout
         val screenSize = rememberScreenSize()
@@ -98,11 +98,11 @@ fun QuickActionSection(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = responsiveContentPadding()),
-                    verticalArrangement = Arrangement.spacedBy(SparkThreadDesign.Spacing.Medium)
+                    verticalArrangement = Arrangement.spacedBy(BrainSparkDesign.Spacing.Medium)
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(SparkThreadDesign.Spacing.Medium)
+                        horizontalArrangement = Arrangement.spacedBy(BrainSparkDesign.Spacing.Medium)
                     ) {
                         quickActions.take(2).forEachIndexed { index, action ->
                             QuickActionButton(
@@ -114,7 +114,7 @@ fun QuickActionSection(
                     }
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(SparkThreadDesign.Spacing.Medium)
+                        horizontalArrangement = Arrangement.spacedBy(BrainSparkDesign.Spacing.Medium)
                     ) {
                         quickActions.drop(2).forEachIndexed { index, action ->
                             QuickActionButton(
@@ -132,7 +132,7 @@ fun QuickActionSection(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = responsiveContentPadding()),
-                    horizontalArrangement = Arrangement.spacedBy(SparkThreadDesign.Spacing.Medium)
+                    horizontalArrangement = Arrangement.spacedBy(BrainSparkDesign.Spacing.Medium)
                 ) {
                     quickActions.forEachIndexed { index, action ->
                         QuickActionButton(
@@ -214,10 +214,10 @@ fun QuickActionButton(
                 isPressed = true
                 action.onClick()
             },
-        shape = SparkThreadDesign.Shapes.Medium,
+        shape = BrainSparkDesign.Shapes.Medium,
         elevation = CardDefaults.cardElevation(
-            defaultElevation = SparkThreadDesign.Elevation.Card,
-            pressedElevation = SparkThreadDesign.Elevation.Paper
+            defaultElevation = BrainSparkDesign.Elevation.Card,
+            pressedElevation = BrainSparkDesign.Elevation.Paper
         )
     ) {
         Box {
@@ -235,7 +235,7 @@ fun QuickActionButton(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(
-                        color = SparkThreadDesign.PaperEffects.WashiTexture
+                        color = BrainSparkDesign.PaperEffects.WashiTexture
                     )
             )
             
@@ -258,7 +258,7 @@ fun QuickActionButton(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(SparkThreadDesign.Spacing.Medium),
+                    .padding(BrainSparkDesign.Spacing.Medium),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
@@ -278,7 +278,7 @@ fun QuickActionButton(
                         modifier = Modifier
                             .size(48.dp)
                             .background(
-                                color = SparkThreadDesign.PaperEffects.InkShadow.copy(alpha = 0.1f),
+                                color = BrainSparkDesign.PaperEffects.InkShadow.copy(alpha = 0.1f),
                                 shape = CircleShape
                             )
                     )
@@ -291,16 +291,16 @@ fun QuickActionButton(
                     )
                 }
                 
-                Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.Small))
+                Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.Small))
                 
                 // Action title
                 Text(
                     text = action.title,
-                    style = SparkThreadDesign.Typography.TitleSmall.copy(
+                    style = BrainSparkDesign.Typography.TitleSmall.copy(
                         fontWeight = FontWeight.SemiBold,
                         letterSpacing = 0.3.sp
                     ),
-                    color = SparkThreadDesign.Colors.Primary,
+                    color = BrainSparkDesign.Colors.Primary,
                     textAlign = TextAlign.Center,
                     maxLines = 1
                 )
@@ -310,10 +310,10 @@ fun QuickActionButton(
                 // Action description
                 Text(
                     text = action.description,
-                    style = SparkThreadDesign.Typography.LabelSmall.copy(
+                    style = BrainSparkDesign.Typography.LabelSmall.copy(
                         fontSize = 10.sp
                     ),
-                    color = SparkThreadDesign.Colors.MutedForeground,
+                    color = BrainSparkDesign.Colors.MutedForeground,
                     textAlign = TextAlign.Center,
                     maxLines = 1
                 )
@@ -338,7 +338,7 @@ private fun QuickActionSectionHeader() {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = SparkThreadDesign.Spacing.Medium),
+            .padding(horizontal = BrainSparkDesign.Spacing.Medium),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         // Traditional separator with ink design
@@ -348,28 +348,28 @@ private fun QuickActionSectionHeader() {
                 .height(3.dp)
                 .background(
                     brush = SparkTheme.colorScheme.sakuraGradient,
-                    shape = SparkThreadDesign.Shapes.Small
+                    shape = BrainSparkDesign.Shapes.Small
                 )
         )
         
-        Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.Medium))
+        Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.Medium))
         
         Text(
             text = "Quick Actions",
-            style = SparkThreadDesign.Typography.HeadlineSmall.copy(
+            style = BrainSparkDesign.Typography.HeadlineSmall.copy(
                 fontWeight = FontWeight.Medium,
                 letterSpacing = 1.sp
             ),
-            color = SparkThreadDesign.Colors.Primary,
+            color = BrainSparkDesign.Colors.Primary,
             textAlign = TextAlign.Center
         )
         
-        Spacer(modifier = Modifier.height(SparkThreadDesign.Spacing.Small))
+        Spacer(modifier = Modifier.height(BrainSparkDesign.Spacing.Small))
         
         Text(
             text = "Common tasks at your fingertips",
-            style = SparkThreadDesign.Typography.BodyLarge,
-            color = SparkThreadDesign.Colors.MutedForeground,
+            style = BrainSparkDesign.Typography.BodyLarge,
+            color = BrainSparkDesign.Colors.MutedForeground,
             textAlign = TextAlign.Center
         )
     }

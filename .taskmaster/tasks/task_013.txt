@@ -1,0 +1,11 @@
+# Task ID: 13
+# Title: Develop Smart Collections & Organization System
+# Status: done
+# Dependencies: 12
+# Priority: high
+# Description: Create dynamic bookmark collections with drag-and-drop organization, nested folders, and smart auto-categorization
+# Details:
+Build collection CRUD interface with hierarchical folder support, implement drag-and-drop using react-beautiful-dnd or @dnd-kit, create smart collection rules engine based on tags, domains, and content analysis, add collection sharing functionality with permission levels, design collection templates for common use cases (work, research, hobbies), implement collection-based filtering and navigation, add collection statistics and insights.
+
+# Test Strategy:
+Test drag-and-drop functionality across different screen sizes, validate smart collection rule execution, test nested collection operations, verify sharing permissions and access control, test collection templates application, validate collection performance with large bookmark sets

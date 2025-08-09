@@ -5,8 +5,8 @@ import SwiftUI
 
 extension Color {
     // Primary Colors
-    static let brainSparkPrimary = Color(hex: "#2D3748")
-    static let brainSparkSecondary = Color(hex: "#F2F0EA")
+    static let brainSparkPrimary = Color(hex: "#e91e63")
+    static let brainSparkSecondary = Color(hex: "#f8c8d4")
     
     // Japanese Colors
     static let sakura = Color(hex: "#E2A3A3")

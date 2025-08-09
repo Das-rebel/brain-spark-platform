@@ -20,7 +20,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.secondbrain.app.design.SparkThreadDesign
+import com.secondbrain.app.design.BrainSparkDesign
 import com.secondbrain.app.ui.theme.spark.SparkTheme
 
 /**
@@ -37,12 +37,12 @@ fun SparkBottomNavigation(
         modifier = modifier
             .fillMaxWidth()
             .background(
-                brush = SparkThreadDesign.Colors.BackgroundGradient,
+                                        brush = BrainSparkDesign.Gradients.BackgroundGradient,
                 alpha = 0.95f
             )
             .padding(
-                horizontal = SparkThreadDesign.Spacing.Medium,
-                vertical = SparkThreadDesign.Spacing.Small
+                horizontal = BrainSparkDesign.Spacing.Medium,
+                vertical = BrainSparkDesign.Spacing.Small
             )
     ) {
         Row(
@@ -140,7 +140,7 @@ private fun SparkNavItem(
             .scale(scale)
             .clip(CircleShape)
             .clickable { onClick() }
-            .padding(SparkThreadDesign.Spacing.Small),
+            .padding(BrainSparkDesign.Spacing.Small),
         contentAlignment = Alignment.Center
     ) {
         // Enhanced background highlight for selected state
@@ -160,7 +160,7 @@ private fun SparkNavItem(
                 modifier = Modifier
                     .size(48.dp)
                     .background(
-                        color = SparkThreadDesign.PaperEffects.InkShadow.copy(alpha = 0.1f + pulseScale * 0.05f),
+                        color = BrainSparkDesign.PaperEffects.InkShadow.copy(alpha = 0.1f + pulseScale * 0.05f),
                         shape = CircleShape
                     )
             )
@@ -170,7 +170,7 @@ private fun SparkNavItem(
                 modifier = Modifier
                     .size(48.dp)
                     .background(
-                        color = SparkThreadDesign.PaperEffects.SealImprint.copy(alpha = 0.1f),
+                        color = BrainSparkDesign.PaperEffects.SealImprint.copy(alpha = 0.1f),
                         shape = CircleShape
                     )
             )
@@ -184,9 +184,9 @@ private fun SparkNavItem(
                 imageVector = icon,
                 contentDescription = label,
                 tint = if (isSelected) {
-                    SparkThreadDesign.Colors.Primary
+                    BrainSparkDesign.Colors.Primary
                 } else {
-                    SparkThreadDesign.Colors.MutedForeground
+                    BrainSparkDesign.Colors.MutedForeground
                 }.copy(alpha = alpha),
                 modifier = Modifier.size(24.dp)
             )
@@ -195,11 +195,11 @@ private fun SparkNavItem(
             
             Text(
                 text = label,
-                style = SparkThreadDesign.Typography.LabelSmall,
+                style = BrainSparkDesign.Typography.LabelSmall,
                 color = if (isSelected) {
-                    SparkThreadDesign.Colors.Primary
+                    BrainSparkDesign.Colors.Primary
                 } else {
-                    SparkThreadDesign.Colors.MutedForeground
+                    BrainSparkDesign.Colors.MutedForeground
                 }.copy(alpha = alpha),
                 fontWeight = if (isSelected) FontWeight.Medium else FontWeight.Normal,
                 fontSize = 10.sp
@@ -220,7 +220,7 @@ fun SparkBottomNavigationWithEffects(
     Surface(
         modifier = modifier.fillMaxWidth(),
         color = Color.Transparent,
-        shadowElevation = SparkThreadDesign.Elevation.Card
+        shadowElevation = BrainSparkDesign.Elevation.Card
     ) {
         Box(
             modifier = Modifier
@@ -230,10 +230,10 @@ fun SparkBottomNavigationWithEffects(
                     alpha = 0.98f
                 )
                 .padding(
-                    top = SparkThreadDesign.Spacing.Small,
-                    bottom = SparkThreadDesign.Spacing.Medium,
-                    start = SparkThreadDesign.Spacing.Medium,
-                    end = SparkThreadDesign.Spacing.Medium
+                    top = BrainSparkDesign.Spacing.Small,
+                    bottom = BrainSparkDesign.Spacing.Medium,
+                    start = BrainSparkDesign.Spacing.Medium,
+                    end = BrainSparkDesign.Spacing.Medium
                 )
         ) {
             // Enhanced paper texture layers
@@ -243,7 +243,7 @@ fun SparkBottomNavigationWithEffects(
                     .height(60.dp)
                     .background(
                         brush = SparkTheme.colorScheme.cardGradient,
-                        shape = SparkThreadDesign.Shapes.Medium
+                        shape = BrainSparkDesign.Shapes.Medium
                     )
             )
             
@@ -253,8 +253,8 @@ fun SparkBottomNavigationWithEffects(
                     .fillMaxWidth()
                     .height(60.dp)
                     .background(
-                        color = SparkThreadDesign.PaperEffects.PaperGrain,
-                        shape = SparkThreadDesign.Shapes.Medium
+                        color = BrainSparkDesign.PaperEffects.PaperGrain,
+                        shape = BrainSparkDesign.Shapes.Medium
                     )
             )
             
@@ -264,8 +264,8 @@ fun SparkBottomNavigationWithEffects(
                     .fillMaxWidth()
                     .height(60.dp)
                     .background(
-                        color = SparkThreadDesign.PaperEffects.WashiTexture,
-                        shape = SparkThreadDesign.Shapes.Medium
+                        color = BrainSparkDesign.PaperEffects.WashiTexture,
+                        shape = BrainSparkDesign.Shapes.Medium
                     )
             )
             
@@ -282,7 +282,7 @@ fun SparkBottomNavigationWithEffects(
                                 Color.Transparent
                             )
                         ),
-                        shape = SparkThreadDesign.Shapes.Medium
+                        shape = BrainSparkDesign.Shapes.Medium
                     )
             )
             

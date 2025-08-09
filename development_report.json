@@ -1,0 +1,49 @@
+{
+  "timestamp": 1754301170.639054,
+  "results": [
+    {
+      "task": "Analytics Data Utility",
+      "file": "lib/analytics.ts",
+      "error": "All providers failed. Last error: None",
+      "success": false
+    },
+    {
+      "task": "Chart.js Package Configuration",
+      "file": "install_chartjs.sh",
+      "error": "All providers failed. Last error: None",
+      "success": false
+    },
+    {
+      "task": "Enhanced Chart Card Component",
+      "file": "components/analytics/EnhancedChartCard.tsx",
+      "error": "All providers failed. Last error: None",
+      "success": false
+    },
+    {
+      "task": "Advanced KPI Dashboard",
+      "file": "components/analytics/AdvancedKPIDashboard.tsx",
+      "error": "All providers failed. Last error: None",
+      "success": false
+    },
+    {
+      "task": "Analytics Page Integration",
+      "file": "pages/AnalyticsPage.tsx",
+      "error": "All providers failed. Last error: None",
+      "success": false
+    },
+    {
+      "task": "Performance Optimization",
+      "file": "hooks/useAnalyticsOptimization.ts",
+      "error": "All providers failed. Last error: None",
+      "success": false
+    }
+  ],
+  "summary": {
+    "total_tasks": 6,
+    "successful_tasks": 0,
+    "failed_tasks": 6,
+    "total_cost": 0,
+    "total_time": 0,
+    "provider_stats": {}
+  }
+}

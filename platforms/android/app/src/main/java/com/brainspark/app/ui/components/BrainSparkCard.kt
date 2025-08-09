@@ -10,14 +10,11 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.brainspark.app.design.BrainSparkTokens
@@ -29,39 +26,35 @@ import com.brainspark.app.design.BrainSparkTokens
 @Composable
 fun BrainSparkCard(
     title: String,
-    modifier: Modifier = Modifier,
     description: String? = null,
     icon: String? = null,
-    iconColor: Color = BrainSparkTokens.Colors.Primary.Default,
-    gradient: BrainSparkGradient = BrainSparkGradient.Primary,
+    gradient: BrainSparkGradient = BrainSparkGradient.PRIMARY,
     onClick: (() -> Unit)? = null,
-    elevation: Int = 2,
-    content: @Composable ColumnScope.() -> Unit = {}
+    modifier: Modifier = Modifier
 ) {
     var isPressed by remember { mutableStateOf(false) }
     
+    val animatedScale by animateFloatAsState(
+        targetValue = if (isPressed) 0.98f else 1f,
+        animationSpec = tween(durationMillis = 100),
+        label = "scale"
+    )
+    
     val animatedElevation by animateFloatAsState(
-        targetValue = if (isPressed) elevation - 1f else elevation.toFloat(),
-        animationSpec = tween(durationMillis = 150),
+        targetValue = if (isPressed) 2f else 4f,
+        animationSpec = tween(durationMillis = 100),
         label = "elevation"
     )
     
-    val animatedScale by animateFloatAsState(
-        targetValue = if (isPressed) 0.98f else 1f,
-        animationSpec = tween(durationMillis = 150),
-        label = "scale"
-    )
-
     Card(
         modifier = modifier
-            .fillMaxWidth()
-            .graphicsLayer {
-                scaleX = animatedScale
+            .scale(
+                scaleX = animatedScale,
                 scaleY = animatedScale
-            }
+            )
             .shadow(
                 elevation = animatedElevation.dp,
-                shape = RoundedCornerShape(BrainSparkTokens.BorderRadius.Medium),
+                shape = BrainSparkTokens.BorderRadius.Md,
                 spotColor = BrainSparkTokens.Colors.Japanese.Ink.copy(alpha = 0.15f)
             )
             .clickable(enabled = onClick != null) {
@@ -76,7 +69,7 @@ fun BrainSparkCard(
                     }
                 } else Modifier
             ),
-        shape = RoundedCornerShape(BrainSparkTokens.BorderRadius.Medium),
+        shape = BrainSparkTokens.BorderRadius.Md,
         colors = CardDefaults.cardColors(
             containerColor = Color.Transparent
         ),
@@ -89,7 +82,7 @@ fun BrainSparkCard(
                 .fillMaxWidth()
                 .background(
                     brush = gradient.getBrush(),
-                    shape = RoundedCornerShape(BrainSparkTokens.BorderRadius.Medium)
+                    shape = BrainSparkTokens.BorderRadius.Md
                 )
         ) {
             // Subtle washi paper texture overlay
@@ -110,12 +103,12 @@ fun BrainSparkCard(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(BrainSparkTokens.Spacing.Medium)
+                    .padding(BrainSparkTokens.Spacing.Base)
             ) {
                 // Header with icon and title
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(BrainSparkTokens.Spacing.Small),
+                    horizontalArrangement = Arrangement.spacedBy(BrainSparkTokens.Spacing.Sm),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     // Icon
@@ -125,7 +118,7 @@ fun BrainSparkCard(
                                 .size(40.dp)
                                 .background(
                                     color = iconColor.copy(alpha = 0.1f),
-                                    shape = RoundedCornerShape(BrainSparkTokens.BorderRadius.Small)
+                                    shape = BrainSparkTokens.BorderRadius.Sm
                                 ),
                             contentAlignment = Alignment.Center
                         ) {
@@ -151,7 +144,7 @@ fun BrainSparkCard(
                 
                 // Description
                 description?.let { desc ->
-                    Spacer(modifier = Modifier.height(BrainSparkTokens.Spacing.Small))
+                    Spacer(modifier = Modifier.height(BrainSparkTokens.Spacing.Sm))
                     Text(
                         text = desc,
                         style = MaterialTheme.typography.bodyMedium.copy(
@@ -160,9 +153,6 @@ fun BrainSparkCard(
                         color = getTextColor(gradient).copy(alpha = 0.8f)
                     )
                 }
-                
-                // Custom content
-                content()
             }
         }
     }
@@ -172,100 +162,60 @@ fun BrainSparkCard(
  * Gradient types for BrainSparkCard
  */
 enum class BrainSparkGradient {
-    Primary,
-    Sakura,
-    Washi,
-    Gold,
-    Bamboo;
-    
-    @Composable
-    fun getBrush(): Brush {
-        return when (this) {
-            Primary -> Brush.linearGradient(
-                colors = listOf(
-                    BrainSparkTokens.Colors.Primary.Default,
-                    BrainSparkTokens.Colors.Primary.Default.copy(alpha = 0.8f)
-                )
+    PRIMARY, SECONDARY, JAPANESE_SAKURA, JAPANESE_BAMBOO, JAPANESE_GOLD, ERROR
+}
+
+private fun BrainSparkGradient.getBrush(): Brush {
+    return when (this) {
+        BrainSparkGradient.PRIMARY -> Brush.linearGradient(
+            colors = listOf(
+                BrainSparkTokens.Colors.Primary.P500,
+                BrainSparkTokens.Colors.Primary.P600
             )
-            Sakura -> Brush.linearGradient(
-                colors = listOf(
-                    BrainSparkTokens.Colors.Japanese.Sakura,
-                    BrainSparkTokens.Colors.Japanese.SakuraDark
-                )
+        )
+        BrainSparkGradient.SECONDARY -> Brush.linearGradient(
+            colors = listOf(
+                BrainSparkTokens.Colors.Secondary.S500,
+                BrainSparkTokens.Colors.Secondary.Default
             )
-            Washi -> Brush.linearGradient(
-                colors = listOf(
-                    BrainSparkTokens.Colors.Japanese.Washi,
-                    BrainSparkTokens.Colors.Japanese.WashiDark
-                )
+        )
+        BrainSparkGradient.JAPANESE_SAKURA -> Brush.linearGradient(
+            colors = listOf(
+                BrainSparkTokens.Colors.Japanese.Sakura,
+                BrainSparkTokens.Colors.Japanese.SakuraDark
             )
-            Gold -> Brush.linearGradient(
-                colors = listOf(
-                    BrainSparkTokens.Colors.Japanese.Gold,
-                    BrainSparkTokens.Colors.Japanese.GoldDark
-                )
+        )
+        BrainSparkGradient.JAPANESE_BAMBOO -> Brush.linearGradient(
+            colors = listOf(
+                BrainSparkTokens.Colors.Japanese.Bamboo,
+                BrainSparkTokens.Colors.Japanese.BambooDark
             )
-            Bamboo -> Brush.linearGradient(
-                colors = listOf(
-                    BrainSparkTokens.Colors.Japanese.Bamboo,
-                    BrainSparkTokens.Colors.Japanese.BambooDark
-                )
+        )
+        BrainSparkGradient.JAPANESE_GOLD -> Brush.linearGradient(
+            colors = listOf(
+                BrainSparkTokens.Colors.Japanese.Gold,
+                BrainSparkTokens.Colors.Japanese.GoldDark
             )
-        }
+        )
+        BrainSparkGradient.ERROR -> Brush.linearGradient(
+            colors = listOf(
+                BrainSparkTokens.Colors.Destructive.Default,
+                BrainSparkTokens.Colors.Destructive.Default.copy(alpha = 0.8f)
+            )
+        )
     }
 }
 
-@Composable
 private fun getTextColor(gradient: BrainSparkGradient): Color {
     return when (gradient) {
-        BrainSparkGradient.Primary -> Color.White
-        BrainSparkGradient.Sakura -> BrainSparkTokens.Colors.Japanese.Ink
-        BrainSparkGradient.Washi -> BrainSparkTokens.Colors.Japanese.Ink
-        BrainSparkGradient.Gold -> BrainSparkTokens.Colors.Japanese.Ink
-        BrainSparkGradient.Bamboo -> Color.White
+        BrainSparkGradient.PRIMARY -> BrainSparkTokens.Colors.Primary.Foreground
+        BrainSparkGradient.SECONDARY -> BrainSparkTokens.Colors.Secondary.Foreground
+        BrainSparkGradient.JAPANESE_SAKURA -> BrainSparkTokens.Colors.Japanese.Ink
+        BrainSparkGradient.JAPANESE_BAMBOO -> BrainSparkTokens.Colors.Japanese.Ink
+        BrainSparkGradient.JAPANESE_GOLD -> BrainSparkTokens.Colors.Japanese.Ink
+        BrainSparkGradient.ERROR -> BrainSparkTokens.Colors.Destructive.Foreground
     }
 }
 
-// Preview composables
-@Preview(showBackground = true)
-@Composable
-private fun BrainSparkCardPreview() {
-    MaterialTheme {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            BrainSparkCard(
-                title = "Smart Collections",
-                description = "AI-curated bookmark collections with learning paths",
-                icon = "📚",
-                gradient = BrainSparkGradient.Sakura,
-                onClick = { }
-            )
-            
-            BrainSparkCard(
-                title = "Reading Progress",
-                description = "24h reading time this week",
-                icon = "📊",
-                gradient = BrainSparkGradient.Gold,
-                onClick = { }
-            ) {
-                Spacer(modifier = Modifier.height(8.dp))
-                LinearProgressIndicator(
-                    progress = 0.75f,
-                    modifier = Modifier.fillMaxWidth(),
-                    color = BrainSparkTokens.Colors.Japanese.Ink,
-                    trackColor = BrainSparkTokens.Colors.Japanese.Ink.copy(alpha = 0.2f)
-                )
-            }
-            
-            BrainSparkCard(
-                title = "AI Assistant",
-                description = "Ask about your knowledge",
-                icon = "🤖",
-                gradient = BrainSparkGradient.Primary,
-                onClick = { }
-            )
-        }
-    }
-}
+private val iconColor: Color
+    get() = BrainSparkTokens.Colors.Japanese.Ink

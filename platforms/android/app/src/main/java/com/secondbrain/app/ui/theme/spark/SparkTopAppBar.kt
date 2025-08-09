@@ -9,7 +9,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.secondbrain.app.design.SparkThreadDesign
+import com.secondbrain.app.design.BrainSparkDesign
 
 /**
  * Modern top app bar with glass morphism effect
@@ -39,8 +39,8 @@ fun SparkTopAppBar(
                 .background(
                     brush = Brush.verticalGradient(
                         colors = listOf(
-                            SparkThreadDesign.Colors.Background,
-                            SparkThreadDesign.Colors.Background.copy(alpha = 0.8f)
+                            BrainSparkDesign.Colors.Background,
+                            BrainSparkDesign.Colors.Background.copy(alpha = 0.8f)
                         )
                     )
                 )
@@ -87,7 +87,7 @@ fun SparkLargeTopAppBar(
                 .background(
                     brush = Brush.verticalGradient(
                         colors = listOf(
-                            SparkThreadDesign.Colors.Primary.copy(alpha = 0.1f),
+                            BrainSparkDesign.Colors.Primary.copy(alpha = 0.1f),
                             Color.Transparent
                         )
                     )
@@ -135,8 +135,8 @@ fun SparkCenterAlignedTopAppBar(
                 .background(
                     brush = Brush.verticalGradient(
                         colors = listOf(
-                            SparkThreadDesign.Colors.Background,
-                            SparkThreadDesign.Colors.Background.copy(alpha = 0.8f)
+                            BrainSparkDesign.Colors.Background,
+                            BrainSparkDesign.Colors.Background.copy(alpha = 0.8f)
                         )
                     )
                 )
