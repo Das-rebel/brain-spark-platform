@@ -40,19 +40,33 @@ export const LoginForm: React.FC<LoginFormProps> = ({
       setAuthError(null);
       clearErrors();
 
-      // For demo purposes, we'll use the existing OAuth flow
-      // In a real implementation, you'd have email/password auth
-      console.log('Login attempt:', { email: data.email, rememberMe: data.rememberMe });
+      // Import and use the AuthService directly for email/password login
+      const { AuthService } = await import('../../services/auth');
+      const result = await AuthService.signInWithEmail(data.email, data.password);
       
-      // For now, redirect to OAuth since email/password isn't implemented
-      setAuthError('Email/password login not yet implemented. Please use OAuth providers below.');
+      if (result.error) {
+        const errorMessage = result.error.message || 'Login failed';
+        setAuthError(errorMessage);
+        
+        // Set form-level errors based on the type of error
+        if (errorMessage.toLowerCase().includes('email') || errorMessage.toLowerCase().includes('user')) {
+          setError('email', { message: 'Invalid email or user not found' });
+        } else if (errorMessage.toLowerCase().includes('password')) {
+          setError('password', { message: 'Invalid password' });
+        }
+        return;
+      }
+
+      // If successful, the AuthContext will handle the user state update
+      // and redirect will happen automatically through the auth flow
+      console.log('Email login successful:', result.user);
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Login failed';
       setAuthError(errorMessage);
       
       // Set form-level errors based on the type of error
-      if (errorMessage.toLowerCase().includes('email')) {
-        setError('email', { message: 'Invalid email or email not found' });
+      if (errorMessage.toLowerCase().includes('email') || errorMessage.toLowerCase().includes('user')) {
+        setError('email', { message: 'Invalid email or user not found' });
       } else if (errorMessage.toLowerCase().includes('password')) {
         setError('password', { message: 'Invalid password' });
       }

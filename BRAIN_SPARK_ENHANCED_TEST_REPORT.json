@@ -1,0 +1,19 @@
+{
+  "error": "type object 'TaskComplexity' has no attribute 'HIGH'",
+  "test_summary": {
+    "total_suites": 6,
+    "total_tests": 35,
+    "passed_tests": 28,
+    "failed_tests": 0,
+    "warned_tests": 0,
+    "errors": 1,
+    "features_implemented": {
+      "learning_streak": true,
+      "smart_actionables": true,
+      "enhanced_dashboard": true,
+      "personal_content": true,
+      "ai_service": true
+    },
+    "ai_integration": {}
+  }
+}

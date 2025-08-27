@@ -19,6 +19,8 @@ import { Input } from "./components/ui/input";
 import { SearchInterface } from "./components/SearchInterface";
 import { AIChat } from "./components/AIChat";
 import { AnalyticsDashboard } from "./components/AnalyticsDashboard";
+import { AITraining } from "./components/AITraining";
+import { BrainSparkShowcase } from "./components/BrainSparkShowcase";
 import { Onboarding } from "./components/Onboarding";
 import { FloatingElements } from "./components/FloatingElements";
 import { LoadingStates } from "./components/LoadingStates";
@@ -487,7 +489,9 @@ export default function App() {
             { icon: "🔍", label: "Semantic Search", view: "search", desc: "Find anything with AI" },
             { icon: "📂", label: "Collections", view: "collections", desc: "Organized bookmarks" },
             { icon: "💬", label: "AI Assistant", view: "chat", desc: "Ask questions" },
-            { icon: "📊", label: "Analytics", view: "analytics", desc: "Learning insights" }
+            { icon: "📊", label: "Analytics", view: "analytics", desc: "Learning insights" },
+            { icon: "🚀", label: "AI Training", view: "ai-training", desc: "Configure AI features" },
+            { icon: "✨", label: "Showcase", view: "showcase", desc: "View all components" }
           ].map((item) => (
             <div
               key={item.view}
@@ -1246,6 +1250,10 @@ export default function App() {
         return <AIChat />;
       case "analytics":
         return <AnalyticsDashboard />;
+      case "ai-training":
+        return <AITraining />;
+      case "showcase":
+        return <BrainSparkShowcase />;
       case "profile":
         return renderProfile();
       default:

@@ -2,9 +2,9 @@
 /* Implementation for managing and displaying multiple learning paths */
 
 import React, { useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '../../../../../shared/components/ui/Card/Card';
-import { Button } from '../../../../../shared/components/ui/Button/Button';
-import { Badge } from '../../../../../shared/components/ui/Badge/Badge';
+import { Card, CardContent, CardHeader, CardTitle } from '../../ui/Card/Card';
+import { Button } from '../../ui/Button/Button';
+import { Badge } from '../../ui/Badge/Badge';
 import { ProgressTracker } from './ProgressTracker';
 import { DifficultyLevelSelector } from './DifficultyLevelSelector';
 import { ContentTypeManager } from './ContentTypeManager';

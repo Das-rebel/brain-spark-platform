@@ -10,11 +10,11 @@ import {
   oauthProviders,
   STORAGE_KEYS,
   AuthRateLimitError,
-  SupabaseConfigError
+  type OAuthProvider
 } from '../lib/supabase';
 
-// Export the OAuthProvider type
-export type OAuthProvider = 'google' | 'github' | 'discord' | 'twitter';
+// Re-export the OAuthProvider type
+export type { OAuthProvider };
 
 // Rate limiting state management
 interface RateLimitState {

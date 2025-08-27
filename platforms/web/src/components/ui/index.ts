@@ -1,11 +1,18 @@
 /* Brain Spark Knowledge Management Platform - UI Components Index */
+
 /* Implementation based on TreeQuest Agent recommendations */
 
 // Base Components
 export { Button, type ButtonProps } from './Button/Button';
-export { Card, type CardProps } from './Card/Card';
+
+export { Card, CardContent, CardHeader, CardTitle, type CardProps } from './Card/Card';
+
 export { Badge, type BadgeProps } from './Badge/Badge';
+
 export { Input, type InputProps } from './Input/Input';
+
+export { Dropdown } from './Dropdown';
+export { Modal } from './Modal';
 
 // Layout Components - Placeholder exports for future implementation
 export type ContainerProps = any;
@@ -22,19 +29,21 @@ export type HeadingProps = any;
 
 // Form Components - Placeholder exports for future implementation
 export type FormFieldProps = any;
-export { Switch, type SwitchProps } from './Switch/Switch';
+export { Switch, type SwitchProps } from './Switch';
 
 // Feedback Components - Placeholder exports for future implementation
 export type AlertProps = any;
-export { Toast, type ToastProps } from './Toast/Toast';
+export { Toast, type ToastProps } from './Toast';
 
 // Navigation Components - Placeholder exports for future implementation
 export type NavLinkProps = any;
-export { Breadcrumb, type BreadcrumbProps } from './Breadcrumb/Breadcrumb';
+export { Breadcrumb, type BreadcrumbProps } from './breadcrumb';
 
 // Component Types
 export type ComponentSize = 'sm' | 'md' | 'lg';
+
 export type ComponentVariant = 'primary' | 'secondary' | 'actionable' | 'ghost';
+
 export type ComponentState = 'default' | 'hover' | 'active' | 'disabled' | 'loading';
 
 // Theme Types

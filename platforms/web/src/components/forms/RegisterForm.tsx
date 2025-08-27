@@ -71,18 +71,40 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
       setAuthError(null);
       clearErrors();
 
-      // For demo purposes, we'll log the registration data
-      // In a real implementation, you'd create the user account
-      console.log('Registration attempt:', {
-        firstName: data.firstName,
-        lastName: data.lastName,
-        email: data.email,
-        acceptTerms: data.acceptTerms,
-        allowMarketing: data.allowMarketing,
-      });
+      // Import and use the AuthService directly for email/password registration
+      const { AuthService } = await import('../../services/auth');
+      const fullName = `${data.firstName} ${data.lastName}`.trim();
       
-      // For now, redirect to OAuth since email/password registration isn't implemented
-      setAuthError('Email/password registration not yet implemented. Please use OAuth providers below.');
+      const result = await AuthService.signUpWithEmail(
+        data.email, 
+        data.password, 
+        { name: fullName }
+      );
+      
+      if (result.error) {
+        const errorMessage = result.error.message || 'Registration failed';
+        setAuthError(errorMessage);
+        
+        // Set form-level errors based on the type of error
+        if (errorMessage.toLowerCase().includes('email')) {
+          setError('email', { message: 'Email already exists or is invalid' });
+        } else if (errorMessage.toLowerCase().includes('password')) {
+          setError('password', { message: 'Password does not meet requirements' });
+        }
+        return;
+      }
+
+      // Handle email confirmation required case
+      if (result.error?.message?.includes('email')) {
+        setAuthError('Registration successful! Please check your email and click the confirmation link to complete registration.');
+        return;
+      }
+
+      // If successful, the AuthContext will handle the user state update
+      console.log('Email registration successful:', result.user);
+      
+      // Show success message and potentially redirect
+      setAuthError(null);
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Registration failed';
       setAuthError(errorMessage);
@@ -90,6 +112,8 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({
       // Set form-level errors based on the type of error
       if (errorMessage.toLowerCase().includes('email')) {
         setError('email', { message: 'Email already exists or is invalid' });
+      } else if (errorMessage.toLowerCase().includes('password')) {
+        setError('password', { message: 'Password does not meet requirements' });
       }
     } finally {
       setIsLoading(false);

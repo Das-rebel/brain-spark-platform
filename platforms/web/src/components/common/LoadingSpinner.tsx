@@ -4,12 +4,14 @@ interface LoadingSpinnerProps {
   size?: 'sm' | 'md' | 'lg';
   message?: string;
   fullScreen?: boolean;
+  className?: string;
 }
 
 const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({ 
   size = 'md', 
   message, 
-  fullScreen = true 
+  fullScreen = true,
+  className = ''
 }) => {
   const sizeClasses = {
     sm: 'w-4 h-4',
@@ -18,7 +20,7 @@ const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
   };
 
   const spinner = (
-    <div className="flex flex-col items-center justify-center space-y-4">
+    <div className={`flex flex-col items-center justify-center space-y-4 ${className}`}>
       <div
         className={`${sizeClasses[size]} border-2 border-sage-200 border-t-sage-500 rounded-full animate-spin`}
         role="status"

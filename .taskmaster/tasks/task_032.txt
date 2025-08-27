@@ -1,43 +1,11 @@
 # Task ID: 32
-# Title: Build Core UI Component Library
-# Status: in-progress
-# Dependencies: 31
-# Priority: high
-# Description: Develop reusable UI components including cards, buttons, navigation, and interactive elements with Brain Spark aesthetics
+# Title: Implement View All navigation for Recent Bookmarks
+# Status: pending
+# Dependencies: None
+# Priority: medium
+# Description: Add 'View All' navigation for Recent Bookmarks to show bookmarks list
 # Details:
-Create enhanced header component with Brain Spark branding, stats grid with 5-card layout, learning path cards with progress tracking, bookmark cards with AI summaries and platform icons, smart actionables with task suggestions, quick access grid navigation, glass-effect cards with hover animations, progress indicators with milestones, interactive buttons with micro-animations. Implement floating action buttons and modal components with keyboard shortcuts (Ctrl+B).
+
 
 # Test Strategy:
-Unit tests for all components, interaction testing for animations, accessibility testing (WCAG 2.1), cross-browser compatibility, component isolation testing
-
-# Subtasks:
-## 1. Create Enhanced Header Component with Brain Spark Branding [pending]
-### Dependencies: None
-### Description: Build a comprehensive header component with Brain Spark gradient branding, quick actions, and responsive navigation
-### Details:
-Implement header with Brain Spark gradient background, floating particles effect, quick capture button (Ctrl+B), user profile section, and responsive mobile menu. Include glassmorphism effects and micro-animations.
-
-## 2. Build Stats Grid with 5-Card Layout [pending]
-### Dependencies: None
-### Description: Create a comprehensive stats grid component with 5 learning-focused metric cards
-### Details:
-Implement stats grid with cards for total bookmarks, active learning paths, completion rate, pending actionables, and learning streak. Include trend indicators, progress bars, and Brain Spark color theming.
-
-## 3. Create Learning Path Cards with Progress Tracking [pending]
-### Dependencies: None
-### Description: Build learning path card components with visual progress indicators and milestone tracking
-### Details:
-Implement learning path cards with progress circles, difficulty levels, time estimations, completion status, and interactive hover effects. Include glassmorphism styling and floating animations.
-
-## 4. Build Bookmark Cards with AI Summaries and Platform Icons [pending]
-### Dependencies: None
-### Description: Create bookmark card components with AI-generated content summaries and platform-specific icons
-### Details:
-Implement bookmark cards with AI summaries, platform icons (Twitter, GitHub, Reddit, Medium, LinkedIn, Notion), metadata display, and smart categorization. Include glassmorphism effects and hover animations.
-
-## 5. Implement Smart Actionables with Task Suggestions [pending]
-### Dependencies: None
-### Description: Create smart actionable components with AI-generated task suggestions and workflow integration
-### Details:
-Build actionable cards with AI-generated task suggestions, priority levels, due dates, and completion tracking. Include actionable green theming, progress indicators, and interactive task management features.
 

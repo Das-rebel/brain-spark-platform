@@ -10,6 +10,8 @@ export interface BrainSparkCardProps {
   onClick?: () => void;
   className?: string;
   children?: React.ReactNode;
+  role?: string;
+  'aria-label'?: string;
 }
 
 export const BrainSparkCard: React.FC<BrainSparkCardProps> = ({
@@ -20,7 +22,9 @@ export const BrainSparkCard: React.FC<BrainSparkCardProps> = ({
   gradient = 'primary',
   onClick,
   className,
-  children
+  children,
+  role,
+  'aria-label': ariaLabel
 }) => {
   const getGradientClass = (type: string) => {
     switch (type) {
@@ -69,8 +73,9 @@ export const BrainSparkCard: React.FC<BrainSparkCardProps> = ({
     <div
       className={cn(baseClasses, className)}
       onClick={handleClick}
-      role={onClick ? 'button' : undefined}
+      role={role || (onClick ? 'button' : undefined)}
       tabIndex={onClick ? 0 : undefined}
+      aria-label={ariaLabel}
       onKeyDown={(e) => {
         if (onClick && (e.key === 'Enter' || e.key === ' ')) {
           e.preventDefault();

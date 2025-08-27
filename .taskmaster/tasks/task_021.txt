@@ -1,43 +1,11 @@
 # Task ID: 21
-# Title: Implement Brain Spark Design System Foundation
+# Title: Implement ViewModel architecture
 # Status: done
 # Dependencies: None
 # Priority: high
-# Description: Create the core design system with custom CSS properties, Tailwind configuration, and component base styles using the Brain Spark color palette and visual elements
+# Description: Created MainViewModel, BookmarkViewModel, LearningPathViewModel, AnalyticsViewModel, CollectionViewModel, SettingsViewModel with StateFlow and proper lifecycle management
 # Details:
-Set up CSS custom properties for primary pink (#e91e63), secondary pink (#f8c8d4), navy dark (#2c3e50), sage green (#7c9885), actionable green (#059669), and background (#f8f9fa). Configure Tailwind CSS with custom theme extensions for glassmorphism effects, floating animations (4s ease-in-out), gradient text utilities, and particle background patterns. Create base component styles with backdrop-blur effects and transparent card designs. Implement animation keyframes for floating elements and micro-interactions.
+
 
 # Test Strategy:
-Visual regression testing for color consistency, animation performance testing at 60fps, cross-browser compatibility testing for glassmorphism effects, and design token validation across components
-
-# Subtasks:
-## 1. Create CSS Custom Properties Foundation [done]
-### Dependencies: None
-### Description: Set up CSS custom properties for the Brain Spark color palette and core design tokens
-### Details:
-Define CSS custom properties for primary pink (#e91e63), secondary pink (#f8c8d4), navy dark (#2c3e50), sage green (#7c9885), actionable green (#059669), and background (#f8f9fa). Create additional custom properties for spacing, typography scales, border radius, and shadow values. Organize properties in logical groups and ensure proper fallbacks.
-
-## 2. Configure Tailwind CSS Theme Extensions [done]
-### Dependencies: 21.1
-### Description: Extend Tailwind CSS configuration with custom Brain Spark theme colors, utilities, and design system tokens
-### Details:
-Configure tailwind.config.js with custom color palette using CSS custom properties, add glassmorphism utility classes, create gradient text utilities, implement floating animation classes with 4s ease-in-out timing, and define particle background pattern utilities. Set up responsive design breakpoints and custom spacing scale.
-
-## 3. Implement Glassmorphism Base Styles [done]
-### Dependencies: 21.2
-### Description: Create base component styles with glassmorphism effects, backdrop-blur, and transparent card designs
-### Details:
-Implement glassmorphism card component styles with backdrop-blur effects, transparent backgrounds with subtle opacity, border styles with gradient overlays, and shadow effects. Create reusable CSS classes for different glassmorphism intensities (light, medium, strong) and ensure proper browser support with fallbacks.
-
-## 4. Create Animation Keyframes and Micro-interactions [done]
-### Dependencies: 21.2
-### Description: Implement floating element animations and micro-interaction keyframes for enhanced user experience
-### Details:
-Define CSS keyframes for floating animations with 4s ease-in-out timing, create hover micro-interactions for buttons and cards, implement smooth transitions for state changes, add pulse animations for loading states, and create particle movement animations for background elements. Ensure animations respect user preferences for reduced motion.
-
-## 5. Establish Component Architecture Foundation [done]
-### Dependencies: 21.3, 21.4
-### Description: Set up base component structure and design system organization for consistent implementation across platforms
-### Details:
-Create design system directory structure, establish component naming conventions, implement base component classes with consistent padding, margin, and typography styles, create utility mixins for common patterns, and set up CSS organization with proper imports and dependencies. Include documentation structure for design tokens and component usage guidelines.
 

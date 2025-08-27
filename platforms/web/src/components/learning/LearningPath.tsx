@@ -2,9 +2,9 @@
 /* Implementation based on TreeQuest Agent 4 recommendations and reference design */
 
 import React, { useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '../../../../../shared/components/ui/Card/Card';
-import { Button } from '../../../../../shared/components/ui/Button/Button';
-import { Badge } from '../../../../../shared/components/ui/Badge/Badge';
+import { Card, CardContent, CardHeader, CardTitle } from '../../ui/Card/Card';
+import { Button } from '../../ui/Button/Button';
+import { Badge } from '../../ui/Badge/Badge';
 import { ProgressTracker } from './ProgressTracker';
 
 export interface LearningPathItem {

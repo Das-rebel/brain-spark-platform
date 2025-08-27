@@ -1,0 +1,11 @@
+# Task ID: 50
+# Title: Add pull-to-refresh functionality
+# Status: pending
+# Dependencies: None
+# Priority: low
+# Description: Implement pull-to-refresh functionality on dashboard and lists
+# Details:
+
+
+# Test Strategy:
+

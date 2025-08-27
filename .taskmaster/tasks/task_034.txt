@@ -1,25 +1,11 @@
 # Task ID: 34
-# Title: Develop Dashboard Interface with Figma Design
+# Title: Implement bookmark URL opening functionality
 # Status: pending
-# Dependencies: 33
-# Priority: high
-# Description: Create main dashboard matching Figma specifications with Brain Spark gradient header and learning-focused components
+# Dependencies: None
+# Priority: medium
+# Description: Implement bookmark URL opening functionality with proper handling instead of basic Intent usage
 # Details:
-Implement dashboard with Brain Spark gradient header and floating particles background. Create quick action bar with capture and learning buttons. Build stats grid showing learning metrics (streak, completed items, progress, achievements, goals). Implement learning paths section with visual progress indicators. Add recent bookmarks section with AI summaries and platform icons. Integrate smart actionables with AI-generated suggestions.
+
 
 # Test Strategy:
-Visual comparison with Figma design, performance testing for animations, data loading testing, user interaction flow testing
-
-# Subtasks:
-## 1. Create Brain Spark Gradient Header [pending]
-### Dependencies: None
-### Description: Build the main dashboard header with Brain Spark gradient and floating particles
-### Details:
-Implement dashboard header with Brain Spark gradient background, floating particle animations, and gradient text effects. Include responsive design and glassmorphism elements.
-
-## 2. Build Learning-Focused Dashboard Layout [pending]
-### Dependencies: None
-### Description: Create the main dashboard layout with learning-focused sections and components
-### Details:
-Implement dashboard layout with stats grid, learning paths section, recent bookmarks, and smart actionables. Include responsive grid system and Brain Spark theming.
 

@@ -292,7 +292,7 @@ class TreeQuestService {
   }
 
   private mapTaskPriority(priority: AITaskPriority, speedRequirement?: string): TreeQuestTask['priority'] {
-    if (speedRequirement === 'fast') return 'speed';
+    if (speedRequirement === 'urgent') return 'speed';
     if (speedRequirement === 'quality') return 'accuracy';
     
     switch (priority) {

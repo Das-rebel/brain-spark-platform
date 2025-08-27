@@ -16,10 +16,21 @@ export interface Bookmark {
   title: string;
   description?: string | null;
   tags: string[];
+  category?: string;
   thumbnail_url?: string | null;
   content?: string | null;
   is_thread: boolean;
   thread_id?: string | null;
+  metadata?: {
+    word_count?: number;
+    reading_time?: number;
+    domain?: string;
+    author?: string;
+    published_date?: string;
+    content_type?: SearchContentType;
+    language?: string;
+    extracted_entities?: string[];
+  };
   created_at: string;
   updated_at: string;
 }
@@ -322,10 +333,10 @@ export type AuthEventType =
   | 'AUTH_ERROR';
 
 // OAuth provider types
-export type OAuthProvider = 'google' | 'github';
+export type OAuthProvider = 'google' | 'github' | 'twitter';
 
 // Auth method types
-export type AuthMethod = 'email' | 'phone' | 'magic_link' | 'google' | 'github' | 'demo';
+export type AuthMethod = 'email' | 'phone' | 'magic_link' | 'google' | 'github' | 'twitter' | 'demo';
 
 export type BookmarkView = 'grid' | 'list' | 'masonry';
 export type SortOrder = 'newest' | 'oldest' | 'alphabetical' | 'most_used';
@@ -370,3 +381,95 @@ export interface CollectionAnalytics {
   };
   last_updated: string;
 }
+
+// AI-powered feature types
+export interface CategorySuggestion {
+  id: string;
+  category: string;
+  confidence: number;
+  reasoning?: string;
+  tags?: string[];
+}
+
+export interface TagSuggestion {
+  id: string;
+  tag: string;
+  confidence: number;
+  source: 'content' | 'title' | 'url' | 'context';
+  existing: boolean;
+}
+
+export interface DuplicateDetection {
+  id: string;
+  url: string;
+  similarity: number;
+  type: 'exact' | 'similar_content' | 'same_domain';
+  existing_bookmark_id: string;
+  recommendation: 'merge' | 'keep_separate' | 'update_existing';
+}
+
+export interface ContentSummary {
+  id: string;
+  summary: string;
+  key_points: string[];
+  word_count: number;
+  reading_time_minutes: number;
+  complexity_score: number;
+  topics: string[];
+  sentiment?: 'positive' | 'negative' | 'neutral';
+}
+
+export interface RelatedBookmark {
+  id: string;
+  bookmark_id: string;
+  title: string;
+  url: string;
+  similarity_score: number;
+  relationship_type: 'content' | 'tags' | 'domain' | 'temporal';
+  snippet?: string;
+}
+
+// Integration and webhook types
+export interface IntegrationConfig {
+  id: string;
+  provider: string;
+  enabled: boolean;
+  settings: Record<string, any>;
+  last_sync?: string;
+  sync_frequency?: number;
+}
+
+export interface WebhookEvent {
+  id: string;
+  type: string;
+  payload: Record<string, any>;
+  timestamp: string;
+  processed: boolean;
+}
+
+export interface RSSFeed {
+  id: string;
+  url: string;
+  title: string;
+  description?: string;
+  last_fetched?: string;
+  item_count: number;
+  enabled: boolean;
+}
+
+// Enhanced bookmark type with metadata
+export interface BookmarkWithMetadata extends Bookmark {
+  metadata?: {
+    word_count?: number;
+    reading_time?: number;
+    domain?: string;
+    author?: string;
+    published_date?: string;
+    content_type?: SearchContentType;
+    language?: string;
+    extracted_entities?: string[];
+  };
+}
+
+// AI task complexity type
+export type AITaskComplexity = 'light' | 'regular' | 'heavy';

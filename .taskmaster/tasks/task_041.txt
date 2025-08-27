@@ -1,0 +1,11 @@
+# Task ID: 41
+# Title: Add real data loading instead of hardcoded sample data
+# Status: pending
+# Dependencies: None
+# Priority: high
+# Description: Replace hardcoded sample data in dashboard with real data loading from repositories
+# Details:
+
+
+# Test Strategy:
+

@@ -2,9 +2,9 @@
 /* Component for managing and filtering different types of learning content */
 
 import React from 'react';
-import { Button } from '../../../../../shared/components/ui/Button/Button';
-import { Badge } from '../../../../../shared/components/ui/Badge/Badge';
-import { Card, CardContent } from '../../../../../shared/components/ui/Card/Card';
+import { Button } from '../../ui/Button/Button';
+import { Badge } from '../../ui/Badge/Badge';
+import { Card, CardContent } from '../../ui/Card/Card';
 
 export interface ContentType {
   key: 'article' | 'video' | 'course' | 'project' | 'exercise' | 'quiz';

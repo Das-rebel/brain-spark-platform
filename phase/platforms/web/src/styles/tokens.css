@@ -1,0 +1,294 @@
+/* Brain Spark Design System - CSS Custom Properties */
+
+:root {
+  /* ==========================================
+     COLOR PALETTE - Brain Spark Core Colors
+     ========================================== */
+  
+  /* Primary Brand Colors */
+  --bs-color-primary: #e91e63;
+  --bs-color-primary-light: #f06292;
+  --bs-color-primary-dark: #ad1457;
+  --bs-color-primary-contrast: #ffffff;
+  
+  /* Secondary Brand Colors */
+  --bs-color-secondary: #f8c8d4;
+  --bs-color-secondary-light: #fce4ec;
+  --bs-color-secondary-dark: #f48fb1;
+  --bs-color-secondary-contrast: #2c3e50;
+  
+  /* Neutral Colors */
+  --bs-color-navy-dark: #2c3e50;
+  --bs-color-navy-light: #34495e;
+  --bs-color-sage-green: #7c9885;
+  --bs-color-sage-light: #95a5a6;
+  
+  /* Background Colors */
+  --bs-color-background-primary: #f8f9fa;
+  --bs-color-background-secondary: #ffffff;
+  --bs-color-background-tertiary: #f1f3f4;
+  --bs-color-background-overlay: rgba(248, 249, 250, 0.8);
+  
+  /* Text Colors */
+  --bs-color-text-primary: #2c3e50;
+  --bs-color-text-secondary: #6c757d;
+  --bs-color-text-muted: #adb5bd;
+  --bs-color-text-inverse: #ffffff;
+  
+  /* Actionable Green System */
+  --bs-color-actionable-primary: #059669;
+  --bs-color-actionable-secondary: #10b981;
+  --bs-color-actionable-light: #d1fae5;
+  --bs-color-actionable-dark: #047857;
+  --bs-color-actionable-contrast: #ffffff;
+  
+  /* Semantic Colors */
+  --bs-color-success: #10b981;
+  --bs-color-success-light: #d1fae5;
+  --bs-color-warning: #ffc107;
+  --bs-color-warning-light: #fff3cd;
+  --bs-color-error: #dc3545;
+  --bs-color-error-light: #f8d7da;
+  --bs-color-info: #0891b2;
+  --bs-color-info-light: #cffafe;
+  
+  /* Border Colors */
+  --bs-color-border-primary: #e9ecef;
+  --bs-color-border-secondary: #dee2e6;
+  --bs-color-border-focus: var(--bs-color-primary);
+  --bs-color-border-actionable: var(--bs-color-actionable-primary);
+  
+  /* ==========================================
+     SPACING SYSTEM - Consistent spacing scale
+     ========================================== */
+  
+  --bs-space-xs: 0.25rem;    /* 4px */
+  --bs-space-sm: 0.5rem;     /* 8px */
+  --bs-space-md: 0.75rem;    /* 12px */
+  --bs-space-lg: 1rem;       /* 16px */
+  --bs-space-xl: 1.5rem;     /* 24px */
+  --bs-space-2xl: 2rem;      /* 32px */
+  --bs-space-3xl: 2.5rem;    /* 40px */
+  --bs-space-4xl: 3rem;      /* 48px */
+  --bs-space-5xl: 4rem;      /* 64px */
+  --bs-space-6xl: 5rem;      /* 80px */
+  
+  /* ==========================================
+     TYPOGRAPHY SCALE - Brain Spark typography
+     ========================================== */
+  
+  /* Font Families */
+  --bs-font-family-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  --bs-font-family-mono: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
+  
+  /* Font Sizes */
+  --bs-font-size-xs: 0.75rem;   /* 12px */
+  --bs-font-size-sm: 0.875rem;  /* 14px */
+  --bs-font-size-md: 1rem;      /* 16px */
+  --bs-font-size-lg: 1.125rem;  /* 18px */
+  --bs-font-size-xl: 1.25rem;   /* 20px */
+  --bs-font-size-2xl: 1.5rem;   /* 24px */
+  --bs-font-size-3xl: 1.875rem; /* 30px */
+  --bs-font-size-4xl: 2.25rem;  /* 36px */
+  --bs-font-size-5xl: 3rem;     /* 48px */
+  --bs-font-size-6xl: 3.75rem;  /* 60px */
+  
+  /* Font Weights */
+  --bs-font-weight-light: 300;
+  --bs-font-weight-normal: 400;
+  --bs-font-weight-medium: 500;
+  --bs-font-weight-semibold: 600;
+  --bs-font-weight-bold: 700;
+  --bs-font-weight-extrabold: 800;
+  
+  /* Line Heights */
+  --bs-line-height-tight: 1.25;
+  --bs-line-height-normal: 1.5;
+  --bs-line-height-relaxed: 1.6;
+  --bs-line-height-loose: 2;
+  
+  /* ==========================================
+     BORDER RADIUS - Consistent corner rounding
+     ========================================== */
+  
+  --bs-radius-none: 0;
+  --bs-radius-sm: 0.125rem;   /* 2px */
+  --bs-radius-md: 0.375rem;   /* 6px */
+  --bs-radius-lg: 0.5rem;     /* 8px */
+  --bs-radius-xl: 0.75rem;    /* 12px */
+  --bs-radius-2xl: 1rem;      /* 16px */
+  --bs-radius-3xl: 1.5rem;    /* 24px */
+  --bs-radius-full: 50%;
+  
+  /* ==========================================
+     SHADOWS - Elevation and depth
+     ========================================== */
+  
+  --bs-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --bs-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --bs-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --bs-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --bs-shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  
+  /* Brain Spark Specific Shadows */
+  --bs-shadow-primary: 0 4px 12px rgba(233, 30, 99, 0.15);
+  --bs-shadow-actionable: 0 4px 12px rgba(5, 150, 105, 0.15);
+  --bs-shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.12);
+  
+  /* ==========================================
+     Z-INDEX SYSTEM - Layer management
+     ========================================== */
+  
+  --bs-z-index-dropdown: 1000;
+  --bs-z-index-sticky: 1020;
+  --bs-z-index-fixed: 1030;
+  --bs-z-index-modal-backdrop: 1040;
+  --bs-z-index-modal: 1050;
+  --bs-z-index-popover: 1060;
+  --bs-z-index-tooltip: 1070;
+  --bs-z-index-toast: 1080;
+  
+  /* ==========================================
+     ANIMATION TIMING - Consistent motion
+     ========================================== */
+  
+  --bs-transition-fast: 150ms ease-out;
+  --bs-transition-normal: 250ms ease-out;
+  --bs-transition-slow: 350ms ease-out;
+  
+  /* Brain Spark Specific Timings */
+  --bs-transition-floating: 4s ease-in-out infinite;
+  --bs-transition-hover: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --bs-transition-modal: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  
+  /* ==========================================
+     BREAKPOINTS - Responsive design points
+     ========================================== */
+  
+  --bs-breakpoint-sm: 576px;
+  --bs-breakpoint-md: 768px;
+  --bs-breakpoint-lg: 992px;
+  --bs-breakpoint-xl: 1200px;
+  --bs-breakpoint-2xl: 1400px;
+  
+  /* ==========================================
+     GLASSMORPHISM EFFECTS - Modern UI elements
+     ========================================== */
+  
+  --bs-glass-background: rgba(255, 255, 255, 0.8);
+  --bs-glass-background-strong: rgba(255, 255, 255, 0.9);
+  --bs-glass-background-light: rgba(255, 255, 255, 0.6);
+  --bs-glass-border: rgba(255, 255, 255, 0.3);
+  --bs-glass-backdrop-blur: blur(12px);
+  --bs-glass-backdrop-blur-strong: blur(20px);
+  
+  /* ==========================================
+     COMPONENT SPECIFIC - Reusable values
+     ========================================== */
+  
+  /* Button Heights */
+  --bs-button-height-sm: 2rem;      /* 32px */
+  --bs-button-height-md: 2.5rem;    /* 40px */
+  --bs-button-height-lg: 3rem;      /* 48px */
+  
+  /* Input Heights */
+  --bs-input-height-sm: 2rem;       /* 32px */
+  --bs-input-height-md: 2.5rem;     /* 40px */
+  --bs-input-height-lg: 3rem;       /* 48px */
+  
+  /* Card Padding */
+  --bs-card-padding-sm: var(--bs-space-lg);
+  --bs-card-padding-md: var(--bs-space-xl);
+  --bs-card-padding-lg: var(--bs-space-2xl);
+  
+  /* Content Width */
+  --bs-content-width-sm: 640px;
+  --bs-content-width-md: 768px;
+  --bs-content-width-lg: 1024px;
+  --bs-content-width-xl: 1280px;
+  --bs-content-width-2xl: 1536px;
+}
+
+/* ==========================================
+   DARK MODE OVERRIDES
+   ========================================== */
+
+.dark {
+  /* Background Colors */
+  --bs-color-background-primary: #2c3e50;
+  --bs-color-background-secondary: #34495e;
+  --bs-color-background-tertiary: #3d4f65;
+  --bs-color-background-overlay: rgba(44, 62, 80, 0.9);
+  
+  /* Text Colors */
+  --bs-color-text-primary: #f8f9fa;
+  --bs-color-text-secondary: #adb5bd;
+  --bs-color-text-muted: #6c757d;
+  --bs-color-text-inverse: #2c3e50;
+  
+  /* Primary Colors Adjusted for Dark Mode */
+  --bs-color-primary: #f8c8d4;
+  --bs-color-primary-contrast: #2c3e50;
+  
+  /* Secondary Colors */
+  --bs-color-secondary: #e91e63;
+  --bs-color-secondary-contrast: #ffffff;
+  
+  /* Border Colors */
+  --bs-color-border-primary: #495057;
+  --bs-color-border-secondary: #5a6268;
+  
+  /* Glassmorphism Dark Mode */
+  --bs-glass-background: rgba(0, 0, 0, 0.3);
+  --bs-glass-background-strong: rgba(0, 0, 0, 0.5);
+  --bs-glass-background-light: rgba(0, 0, 0, 0.2);
+  --bs-glass-border: rgba(255, 255, 255, 0.1);
+  
+  /* Actionable Colors Dark Mode */
+  --bs-color-actionable-primary: #10b981;
+  --bs-color-actionable-secondary: #34d399;
+  --bs-color-actionable-light: #064e3b;
+}
+
+/* ==========================================
+   HIGH CONTRAST MODE
+   ========================================== */
+
+@media (prefers-contrast: high) {
+  :root {
+    --bs-color-border-primary: #000000;
+    --bs-color-text-secondary: var(--bs-color-text-primary);
+    --bs-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+    --bs-shadow-md: 0 4px 8px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION PREFERENCES
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --bs-transition-floating: none;
+    --bs-transition-fast: 0ms;
+    --bs-transition-normal: 0ms;
+    --bs-transition-slow: 0ms;
+    --bs-transition-hover: 0ms;
+    --bs-transition-modal: 0ms;
+  }
+}
+
+/* ==========================================
+   PRINT STYLES
+   ========================================== */
+
+@media print {
+  :root {
+    --bs-color-background-primary: #ffffff;
+    --bs-color-text-primary: #000000;
+    --bs-color-border-primary: #000000;
+    --bs-shadow-sm: none;
+    --bs-shadow-md: none;
+    --bs-shadow-lg: none;
+  }
+}

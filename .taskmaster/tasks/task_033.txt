@@ -1,31 +1,11 @@
 # Task ID: 33
-# Title: Implement Responsive Navigation System
+# Title: Create Bookmarks List screen
 # Status: pending
-# Dependencies: 32
-# Priority: high
-# Description: Create adaptive navigation with desktop header and mobile bottom tabs, plus quick capture functionality
+# Dependencies: None
+# Priority: medium
+# Description: Create Bookmarks List screen with search, filtering, and bookmark management capabilities
 # Details:
-Build desktop navigation with top header containing Brain Spark branding, navigation links, and quick actions. Create mobile bottom tab navigation with touch-friendly icons and smooth transitions. Implement quick capture modal with keyboard shortcuts, floating action buttons for quick access. Add responsive breakpoints for tablet/desktop layouts. Include search integration and user profile access.
+
 
 # Test Strategy:
-Responsive design testing on multiple devices, touch interaction testing, keyboard navigation testing, performance testing for navigation transitions
-
-# Subtasks:
-## 1. Create Desktop Header Navigation [pending]
-### Dependencies: None
-### Description: Build desktop navigation with top header layout and quick actions
-### Details:
-Implement desktop header with main navigation links, search functionality, user menu, and quick action buttons. Include Brain Spark branding and glassmorphism effects.
-
-## 2. Build Mobile Bottom Tab Navigation [pending]
-### Dependencies: None
-### Description: Create mobile-optimized bottom tab navigation with touch-friendly icons
-### Details:
-Implement bottom tab navigation for mobile with touch-friendly icons, smooth transitions, and active state indicators. Include quick capture functionality and responsive design.
-
-## 3. Implement Quick Capture Modal with Keyboard Shortcuts [pending]
-### Dependencies: None
-### Description: Create quick capture modal with Ctrl+B keyboard shortcut and form functionality
-### Details:
-Build quick capture modal with keyboard shortcut (Ctrl+B), bookmark form, AI suggestions, and platform selection. Include glassmorphism styling and smooth animations.
 

@@ -1,0 +1,88 @@
+{
+  "name": "brain-spark-rag-service",
+  "version": "2.0.0",
+  "description": "Brain Spark Phase 2 RAG Service - Personalized AI with RAGFlow integration",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "nodemon src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "lint": "eslint src/**/*.ts",
+    "format": "prettier --write src/**/*.ts"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "compression": "^1.7.4",
+    "morgan": "^1.10.0",
+    "dotenv": "^16.3.1",
+    
+    // Database & ORM
+    "pg": "^8.11.3",
+    "typeorm": "^0.3.17",
+    "redis": "^4.6.10",
+    
+    // AI & RAG
+    "openai": "^4.20.1",
+    "@anthropic-ai/sdk": "^0.9.1",
+    "langchain": "^0.1.0",
+    "ragflow": "^0.1.0",
+    "pinecone-client": "^1.1.2",
+    "weaviate-ts-client": "^1.4.0",
+    
+    // Vector & Search
+    "elasticsearch": "^8.11.0",
+    "faiss-node": "^0.5.1",
+    "hnswlib-node": "^0.2.0",
+    
+    // Document Processing
+    "pdf-parse": "^1.1.1",
+    "mammoth": "^1.6.0",
+    "sharp": "^0.32.6",
+    "tesseract.js": "^5.0.3",
+    "multer": "^1.4.5-lts.1",
+    
+    // API Integration
+    "axios": "^1.6.2",
+    "node-fetch": "^3.3.2",
+    "cheerio": "^1.0.0-rc.12",
+    
+    // Real-time & WebSockets
+    "socket.io": "^4.7.4",
+    "ws": "^8.14.2",
+    
+    // Monitoring & Logging
+    "winston": "^3.11.0",
+    "prom-client": "^15.0.0",
+    
+    // Validation & Security
+    "joi": "^17.11.0",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    
+    // Testing
+    "jest": "^29.7.0",
+    "supertest": "^6.3.3",
+    "@types/jest": "^29.5.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.9.0",
+    "@types/express": "^4.17.21",
+    "@types/cors": "^2.8.17",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/jsonwebtoken": "^9.0.5",
+    "@types/multer": "^1.4.11",
+    "typescript": "^5.2.2",
+    "nodemon": "^3.0.2",
+    "ts-node": "^10.9.1",
+    "eslint": "^8.53.0",
+    "prettier": "^3.0.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

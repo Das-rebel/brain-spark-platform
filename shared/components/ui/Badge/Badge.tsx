@@ -112,9 +112,11 @@ const Badge = forwardRef<HTMLDivElement, BadgeProps>(
         {/* Left icon */}
         {icon && (
           <span className={cn('flex-shrink-0', children && 'mr-1.5')}>
-            {React.cloneElement(icon as React.ReactElement, {
-              className: cn('w-3 h-3', size === 'lg' && 'w-4 h-4'),
-            })}
+            {typeof icon === 'string' ? (
+              <span className={cn('w-3 h-3', size === 'lg' && 'w-4 h-4')}>{icon}</span>
+            ) : (
+              <span className={cn('w-3 h-3', size === 'lg' && 'w-4 h-4')}>{icon}</span>
+            )}
           </span>
         )}
 

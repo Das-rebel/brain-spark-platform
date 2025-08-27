@@ -77,10 +77,10 @@ export function AnalyticsDashboard() {
     collections: '156',
     readingTime: '24h',
     aiTraining: '94%',
-    monthlyGrowth: '+18%',
+    monthlyGrowth: '+18% this month',
     weeklyActive: '+3 new',
     dailyReading: '+2.5h',
-    trainingProgress: '+5%'
+    trainingProgress: '+5% this week'
   };
 
   const learningInsights: LearningInsight[] = [
@@ -265,59 +265,72 @@ export function AnalyticsDashboard() {
   return (
     <div className="min-h-screen bg-background">
       <div className="bg-white border-b p-4">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-2xl mb-2">📊 Knowledge Analytics</h2>
+        <div className="max-w-7xl mx-auto">
+          <div className="flex items-center gap-3 mb-2">
+            <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg flex items-center justify-center text-white">
+              📊
+            </div>
+            <h2 className="text-2xl font-semibold">Knowledge Analytics</h2>
+          </div>
           <p className="text-muted-foreground">Track your learning journey and build habits</p>
         </div>
       </div>
 
-      <div className="p-6 max-w-6xl mx-auto">
-        {/* Key Metrics */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-          <Card>
-            <CardContent className="p-4 text-center">
-              <div className="text-3xl mb-1">{analyticsData.totalItems}</div>
-              <div className="text-sm text-muted-foreground mb-2">Total Items</div>
-              <Badge variant="secondary" className="text-xs">
-                {analyticsData.monthlyGrowth} this month
+      <div className="p-6 max-w-7xl mx-auto">
+        {/* Enhanced Key Metrics */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+          <Card className="group hover:shadow-lg transition-all duration-200 hover:-translate-y-1">
+            <CardContent className="p-6 text-center">
+              <div className="text-4xl font-bold mb-2 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                {analyticsData.totalItems}
+              </div>
+              <div className="text-sm text-muted-foreground mb-3">Total Items</div>
+              <Badge className="text-xs bg-pink-100 text-pink-700 hover:bg-pink-200 transition-colors">
+                {analyticsData.monthlyGrowth}
               </Badge>
             </CardContent>
           </Card>
 
-          <Card>
-            <CardContent className="p-4 text-center">
-              <div className="text-3xl mb-1">{analyticsData.collections}</div>
-              <div className="text-sm text-muted-foreground mb-2">Collections</div>
-              <Badge variant="secondary" className="text-xs">
+          <Card className="group hover:shadow-lg transition-all duration-200 hover:-translate-y-1">
+            <CardContent className="p-6 text-center">
+              <div className="text-4xl font-bold mb-2 bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
+                {analyticsData.collections}
+              </div>
+              <div className="text-sm text-muted-foreground mb-3">Collections</div>
+              <Badge className="text-xs bg-green-100 text-green-700 hover:bg-green-200 transition-colors">
                 {analyticsData.weeklyActive}
               </Badge>
             </CardContent>
           </Card>
 
-          <Card>
-            <CardContent className="p-4 text-center">
-              <div className="text-3xl mb-1">{analyticsData.readingTime}</div>
-              <div className="text-sm text-muted-foreground mb-2">Reading Time</div>
-              <Badge variant="secondary" className="text-xs">
+          <Card className="group hover:shadow-lg transition-all duration-200 hover:-translate-y-1">
+            <CardContent className="p-6 text-center">
+              <div className="text-4xl font-bold mb-2 bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
+                {analyticsData.readingTime}
+              </div>
+              <div className="text-sm text-muted-foreground mb-3">Reading Time</div>
+              <Badge className="text-xs bg-orange-100 text-orange-700 hover:bg-orange-200 transition-colors">
                 {analyticsData.dailyReading}
               </Badge>
             </CardContent>
           </Card>
 
-          <Card>
-            <CardContent className="p-4 text-center">
-              <div className="text-3xl mb-1">{analyticsData.aiTraining}</div>
-              <div className="text-sm text-muted-foreground mb-2">AI Training</div>
-              <Badge className="text-xs bg-green-500">
-                {analyticsData.trainingProgress} this week
+          <Card className="group hover:shadow-lg transition-all duration-200 hover:-translate-y-1">
+            <CardContent className="p-6 text-center">
+              <div className="text-4xl font-bold mb-2 bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
+                {analyticsData.aiTraining}
+              </div>
+              <div className="text-sm text-muted-foreground mb-3">AI Training</div>
+              <Badge className="text-xs bg-green-500 text-white hover:bg-green-600 transition-colors">
+                {analyticsData.trainingProgress}
               </Badge>
             </CardContent>
           </Card>
         </div>
 
         <div className="grid lg:grid-cols-3 gap-8">
-          {/* Enhanced Streak Section - Duolingo Style */}
-          <Card className="lg:col-span-2 relative overflow-hidden">
+          {/* Enhanced Streak Section with Brain Spark Styling */}
+          <Card className="lg:col-span-2 relative overflow-hidden bg-gradient-to-br from-orange-50 to-red-50 border-orange-200">
             <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-orange-400/20 to-red-500/20 rounded-full -translate-y-8 translate-x-8"></div>
             <CardHeader>
               <CardTitle className="flex items-center gap-3">
@@ -417,12 +430,15 @@ export function AnalyticsDashboard() {
             </CardContent>
           </Card>
 
-          {/* Achievements */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                🏆 Achievements
-                <Badge variant="outline" className="text-xs">
+          {/* Enhanced Achievements with Better Visual Hierarchy */}
+          <Card className="bg-gradient-to-br from-yellow-50 to-orange-50 border-yellow-200">
+            <CardHeader className="pb-4">
+              <CardTitle className="flex items-center gap-3">
+                <div className="w-8 h-8 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-full flex items-center justify-center animate-pulse">
+                  🏆
+                </div>
+                <span>Achievements</span>
+                <Badge variant="outline" className="text-xs bg-yellow-100 text-yellow-800 border-yellow-300">
                   {achievements.filter(a => a.unlocked).length}/{achievements.length}
                 </Badge>
               </CardTitle>
@@ -463,17 +479,22 @@ export function AnalyticsDashboard() {
                 </div>
               ))}
               
-              <Button variant="outline" className="w-full mt-4">
+              <Button variant="outline" className="w-full mt-4 bg-white hover:bg-yellow-50 border-yellow-200 hover:border-yellow-300 text-yellow-800">
                 <span className="mr-2">🎯</span>
                 View All Achievements
               </Button>
             </CardContent>
           </Card>
 
-          {/* Learning Insights */}
-          <Card>
+          {/* Enhanced Learning Insights */}
+          <Card className="bg-gradient-to-br from-blue-50 to-purple-50 border-blue-200">
             <CardHeader>
-              <CardTitle>📈 Learning Insights</CardTitle>
+              <CardTitle className="flex items-center gap-3">
+                <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center">
+                  📈
+                </div>
+                Learning Insights
+              </CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
               {learningInsights.map((insight, idx) => (
@@ -486,11 +507,12 @@ export function AnalyticsDashboard() {
                 </div>
               ))}
               
-              <div className="mt-6 p-4 bg-muted rounded-lg">
-                <div className="text-sm mb-2">
-                  <strong>Weekly Summary:</strong>
+              <div className="mt-6 p-4 bg-white/80 backdrop-blur-sm rounded-lg border border-blue-200">
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="text-blue-600">🤖</span>
+                  <strong className="text-sm text-blue-800">AI Weekly Summary:</strong>
                 </div>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-blue-700">
                   You've been most active in AI & ML this week with 23 new items. 
                   Your reading pattern shows a strong focus on transformer architectures and neural networks.
                 </p>
@@ -498,12 +520,17 @@ export function AnalyticsDashboard() {
             </CardContent>
           </Card>
 
-          {/* AI Training Progress */}
-          <Card>
+          {/* Enhanced AI Training Progress */}
+          <Card className="bg-gradient-to-br from-green-50 to-emerald-50 border-green-200">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                🧠 AI Training Progress
-                <Badge className="bg-blue-500">{analyticsData.aiTraining} Trained</Badge>
+              <CardTitle className="flex items-center gap-3">
+                <div className="w-8 h-8 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center animate-pulse">
+                  🧠
+                </div>
+                <span>AI Training Progress</span>
+                <Badge className="bg-green-500 hover:bg-green-600 transition-colors">
+                  {analyticsData.aiTraining} Trained
+                </Badge>
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -541,11 +568,12 @@ export function AnalyticsDashboard() {
                 </div>
               </div>
 
-              <div className="p-4 bg-blue-50 rounded-lg">
-                <div className="text-sm mb-2">
-                  <strong>🎯 Training Status:</strong>
+              <div className="p-4 bg-white/80 backdrop-blur-sm rounded-lg border border-green-200">
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="text-green-600">🎯</span>
+                  <strong className="text-sm text-green-800">Training Status:</strong>
                 </div>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-green-700">
                   Your AI is highly trained on your preferences. It can now provide 
                   accurate recommendations and understand complex queries about your content.
                 </p>
@@ -553,10 +581,15 @@ export function AnalyticsDashboard() {
             </CardContent>
           </Card>
 
-          {/* Platform Activity */}
-          <Card>
+          {/* Enhanced Platform Activity */}
+          <Card className="bg-gradient-to-br from-indigo-50 to-purple-50 border-indigo-200">
             <CardHeader>
-              <CardTitle>📱 Platform Activity</CardTitle>
+              <CardTitle className="flex items-center gap-3">
+                <div className="w-8 h-8 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full flex items-center justify-center">
+                  📱
+                </div>
+                Platform Activity
+              </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
@@ -567,9 +600,9 @@ export function AnalyticsDashboard() {
                   { platform: 'Discord', items: '234', status: 'connected', color: 'bg-indigo-600', sync: '30 mins ago' },
                   { platform: 'Web Clips', items: '324', status: 'disconnected', color: 'bg-red-500', sync: '1 day ago' }
                 ].map((platform, idx) => (
-                  <div key={idx} className="flex items-center justify-between p-3 bg-muted rounded-lg">
+                  <div key={idx} className="flex items-center justify-between p-4 bg-white/80 backdrop-blur-sm rounded-lg border border-gray-200 hover:border-indigo-300 transition-all duration-200">
                     <div className="flex items-center gap-3">
-                      <div className={`w-4 h-4 rounded ${platform.color}`}></div>
+                      <div className={`w-5 h-5 rounded-full ${platform.color} shadow-md`}></div>
                       <div>
                         <div className="font-medium text-sm">{platform.platform}</div>
                         <div className="text-xs text-muted-foreground">{platform.sync}</div>
@@ -579,17 +612,22 @@ export function AnalyticsDashboard() {
                       <Badge 
                         variant={platform.status === 'connected' ? 'default' : 
                                platform.status === 'syncing' ? 'secondary' : 'destructive'}
-                        className="text-xs mb-1"
+                        className={`text-xs mb-1 ${
+                          platform.status === 'connected' ? 'bg-green-500 hover:bg-green-600' :
+                          platform.status === 'syncing' ? 'bg-yellow-500 hover:bg-yellow-600' :
+                          'bg-red-500 hover:bg-red-600'
+                        }`}
                       >
                         {platform.status}
                       </Badge>
-                      <div className="text-xs text-muted-foreground">{platform.items} items</div>
+                      <div className="text-xs text-muted-foreground font-medium">{platform.items} items</div>
                     </div>
                   </div>
                 ))}
               </div>
               
-              <Button variant="outline" className="w-full mt-4">
+              <Button variant="outline" className="w-full mt-4 bg-white hover:bg-indigo-50 border-indigo-200 hover:border-indigo-300 text-indigo-800">
+                <span className="mr-2">🔄</span>
                 Sync All Platforms
               </Button>
             </CardContent>

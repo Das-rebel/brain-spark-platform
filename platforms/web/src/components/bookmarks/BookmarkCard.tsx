@@ -2,10 +2,10 @@
 /* Individual bookmark display with platform integration */
 
 import React, { useState } from 'react';
-import { Card, CardContent } from '../../../../../shared/components/ui/Card/Card';
-import { Button } from '../../../../../shared/components/ui/Button/Button';
-import { Badge } from '../../../../../shared/components/ui/Badge/Badge';
-import { Bookmark } from './BookmarkManager';
+import { Card, CardContent } from '../../ui/Card/Card';
+import { Button } from '../../ui/Button/Button';
+import { Badge } from '../../ui/Badge/Badge';
+import type { Bookmark } from './BookmarkManager';
 
 export interface BookmarkCardProps {
   bookmark: Bookmark;
@@ -199,7 +199,7 @@ export const BookmarkCard: React.FC<BookmarkCardProps> = ({
                   {(['unread', 'reading', 'read'] as const).map(status => (
                     <Button
                       key={status}
-                      variant={bookmark.status === status ? 'default' : 'ghost'}
+                      variant={bookmark.status === status ? 'primary' : 'ghost'}
                       size="sm"
                       className="h-7 px-2 text-xs"
                       onClick={() => handleStatusChange(status)}
@@ -324,7 +324,7 @@ export const BookmarkCard: React.FC<BookmarkCardProps> = ({
           {(['unread', 'reading', 'read'] as const).map(status => (
             <Button
               key={status}
-              variant={bookmark.status === status ? 'default' : 'ghost'}
+              variant={bookmark.status === status ? 'primary' : 'ghost'}
               size="sm"
               className="h-7 px-2 text-xs flex-1"
               onClick={() => handleStatusChange(status)}

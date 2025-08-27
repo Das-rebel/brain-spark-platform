@@ -82,7 +82,7 @@ class PerformanceMonitor {
     this.interceptAPICalls();
     
     // Monitor component render times
-    this.interceptComponentRenders();
+    // Component rendering will be tracked manually via trackComponentRender method
     
     // Start periodic flushing
     this.startPeriodicFlush();
@@ -109,8 +109,12 @@ class PerformanceMonitor {
       const observer = new PerformanceObserver((list) => {
         const entries = list.getEntries();
         entries.forEach((entry) => {
-          this.metrics.fid = entry.processingStart - entry.startTime;
-          this.recordMetric('fid', this.metrics.fid);
+          // First Input Delay calculation
+          const fidEntry = entry as any; // Type assertion for PerformanceEventTiming
+          if (fidEntry.processingStart) {
+            this.metrics.fid = fidEntry.processingStart - entry.startTime;
+            this.recordMetric('fid', this.metrics.fid);
+          }
         });
       });
       
@@ -201,7 +205,7 @@ class PerformanceMonitor {
         const endTime = performance.now();
         const duration = endTime - startTime;
         
-        this.recordMetric('apiError', { url, duration, error: error.message });
+        this.recordMetric('apiError', { url, duration, error: error instanceof Error ? error.message : 'Unknown error' });
         throw error;
       }
     };

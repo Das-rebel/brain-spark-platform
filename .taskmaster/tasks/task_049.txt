@@ -1,0 +1,11 @@
+# Task ID: 49
+# Title: Implement swipe gestures for bookmark actions
+# Status: pending
+# Dependencies: None
+# Priority: low
+# Description: Add swipe gestures for bookmark actions (archive, favorite, delete)
+# Details:
+
+
+# Test Strategy:
+

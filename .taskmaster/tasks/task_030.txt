@@ -1,11 +1,11 @@
 # Task ID: 30
-# Title: Develop Mobile Navigation and Cross-Platform Optimization
-# Status: done
-# Dependencies: 29
-# Priority: low
-# Description: Implement responsive mobile navigation with bottom tab bar, optimize for cross-platform consistency, and setup PWA capabilities
+# Title: Implement View All navigation for Learning Paths
+# Status: pending
+# Dependencies: None
+# Priority: medium
+# Description: Add 'View All' navigation for Learning Paths to show detailed paths screen
 # Details:
-Create MobileNavigation component with 5-tab bottom navigation (Home, Learning, Bookmarks, Search, Profile). Implement ResponsiveLayout with mobile-first approach and touch-friendly interactions. Build ProfileSettings component with comprehensive settings management, AI training control, integration management, and notification preferences. Create DataManagement features for export, sync, and privacy controls. Setup PWA configuration with service workers, offline capabilities, and app manifest. Implement performance optimizations including code splitting, lazy loading, and bundle size optimization.
+
 
 # Test Strategy:
-Mobile responsiveness testing across devices, touch interaction testing, PWA functionality validation, performance benchmarking (page load < 2s, 60fps animations), cross-browser compatibility testing, and offline functionality testing
+

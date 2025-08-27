@@ -274,7 +274,8 @@ const BulkOperationsPanel: React.FC<BulkOperationsPanelProps> = ({
               size="sm"
               onClick={handleBulkDelete}
               disabled={progress?.isRunning}
-              variant="destructive"
+              variant="outline"
+              className="border-red-500 text-red-500 hover:bg-red-50"
             >
               Delete Selected
             </Button>

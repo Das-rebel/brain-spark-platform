@@ -1,11 +1,11 @@
 # Task ID: 5
-# Title: Implement Database Caching Strategy
-# Status: done
-# Dependencies: 2, 3
+# Title: Validate parity (re-capture & compare)
+# Status: pending
+# Dependencies: 4
 # Priority: medium
-# Description: Add caching layer for frequently accessed bookmark data to improve performance
+# Description: Re-capture screenshots and confirm zero-diff visually; update report
 # Details:
-Implement Redis or Supabase built-in caching for bookmark queries. Cache frequently accessed bookmark lists, user preferences, and search results. Implement cache invalidation strategies for bookmark CRUD operations. Add cache warming for new users. Configure cache TTL based on data access patterns. Implement cache hit/miss monitoring.
+Store under platforms/android/screenshots/after; ensure all diffs resolved
 
 # Test Strategy:
-Cache performance benchmarks, cache invalidation tests, concurrent access tests, cache hit ratio monitoring, memory usage tests
+

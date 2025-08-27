@@ -1,0 +1,10 @@
+{
+  "screens": [
+    { "name": "home", "device": "screenshots/baseline/home.png", "figma": "out/images/2-1076-SECTION.png" },
+    { "name": "stats", "device": "screenshots/baseline/stats.png", "figma": "out/images/2-1030-FRAME.png" },
+    { "name": "quick-actions", "device": "screenshots/baseline/quick-actions.png", "figma": "out/images/2-1044-FRAME.png" },
+    { "name": "learning-paths", "device": "screenshots/baseline/learning-paths.png", "figma": "out/images/2-1081-FRAME.png" },
+    { "name": "bookmarks", "device": "screenshots/baseline/bookmarks.png", "figma": "out/images/2-1111-TEXT.png" },
+    { "name": "actionables", "device": "screenshots/baseline/actionables.png", "figma": "out/images/2-1154-FRAME.png" }
+  ]
+}

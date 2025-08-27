@@ -1,0 +1,871 @@
+/* Brain Spark Knowledge Management Platform - Core UI Components */
+/* Implementation based on Figma Design Analysis (2-938-SECTION.png, 2-431-SECTION.png) */
+/* Task 16.2 - Core UI Components & Layout System */
+
+/* ==========================================
+   GLASSMORPHISM CARD COMPONENTS - Dashboard & Bookmark Manager
+   ========================================== */
+
+/* Main dashboard stats cards (5-card grid) */
+.bs-stats-card {
+  background: var(--bs-glass-background);
+  backdrop-filter: var(--bs-glass-blur);
+  border: 1px solid var(--bs-glass-border);
+  border-radius: var(--bs-radius-2xl);
+  padding: var(--bs-space-6);
+  box-shadow: var(--bs-glass-shadow);
+  transition: all var(--bs-transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.bs-stats-card:hover {
+  transform: translateY(-4px);
+  background: var(--bs-glass-background-strong);
+  backdrop-filter: var(--bs-glass-blur-strong);
+  box-shadow: var(--bs-glass-shadow-strong);
+}
+
+.bs-stats-card .stats-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--bs-radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--bs-space-3);
+  font-size: 24px;
+}
+
+.bs-stats-card .stats-value {
+  font-size: var(--bs-font-size-3xl);
+  font-weight: var(--bs-font-weight-bold);
+  color: var(--bs-text-primary);
+  line-height: var(--bs-line-height-tight);
+  margin-bottom: var(--bs-space-1);
+}
+
+.bs-stats-card .stats-label {
+  font-size: var(--bs-font-size-sm);
+  color: var(--bs-text-secondary);
+  font-weight: var(--bs-font-weight-medium);
+}
+
+/* Learning path cards from dashboard */
+.bs-learning-path-card {
+  background: var(--bs-glass-background);
+  backdrop-filter: var(--bs-glass-blur);
+  border: 1px solid var(--bs-glass-border);
+  border-radius: var(--bs-radius-xl);
+  padding: var(--bs-space-6);
+  box-shadow: var(--bs-glass-shadow-light);
+  transition: all var(--bs-transition-normal);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--bs-space-4);
+}
+
+.bs-learning-path-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--bs-glass-shadow);
+}
+
+.bs-learning-path-card .platform-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--bs-radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bs-learning-path-card .content {
+  flex: 1;
+  min-width: 0;
+}
+
+.bs-learning-path-card .title {
+  font-size: var(--bs-font-size-base);
+  font-weight: var(--bs-font-weight-semibold);
+  color: var(--bs-text-primary);
+  margin-bottom: var(--bs-space-1);
+}
+
+.bs-learning-path-card .subtitle {
+  font-size: var(--bs-font-size-sm);
+  color: var(--bs-text-secondary);
+  margin-bottom: var(--bs-space-3);
+}
+
+.bs-learning-path-card .progress-info {
+  display: flex;
+  align-items: center;
+  gap: var(--bs-space-2);
+}
+
+/* Bookmark cards from bookmark manager */
+.bs-bookmark-card {
+  background: var(--bs-glass-background);
+  backdrop-filter: var(--bs-glass-blur);
+  border: 1px solid var(--bs-glass-border);
+  border-radius: var(--bs-radius-xl);
+  padding: var(--bs-space-6);
+  box-shadow: var(--bs-glass-shadow-light);
+  transition: all var(--bs-transition-normal);
+  position: relative;
+}
+
+.bs-bookmark-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--bs-glass-shadow);
+}
+
+.bs-bookmark-card .bookmark-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--bs-space-4);
+  margin-bottom: var(--bs-space-4);
+}
+
+.bs-bookmark-card .bookmark-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--bs-radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 20px;
+  color: white;
+}
+
+.bs-bookmark-card .bookmark-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.bs-bookmark-card .bookmark-title {
+  font-size: var(--bs-font-size-lg);
+  font-weight: var(--bs-font-weight-semibold);
+  color: var(--bs-text-primary);
+  margin-bottom: var(--bs-space-1);
+  line-height: var(--bs-line-height-snug);
+}
+
+.bs-bookmark-card .bookmark-description {
+  font-size: var(--bs-font-size-sm);
+  color: var(--bs-text-secondary);
+  line-height: var(--bs-line-height-relaxed);
+  margin-bottom: var(--bs-space-3);
+}
+
+.bs-bookmark-card .bookmark-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--bs-space-2);
+  margin-bottom: var(--bs-space-4);
+}
+
+.bs-bookmark-card .bookmark-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* AI suggestion highlight boxes (green background from Figma) */
+.bs-ai-suggestion-card {
+  background: linear-gradient(135deg, 
+    rgba(5, 150, 105, 0.1) 0%, 
+    rgba(16, 185, 129, 0.15) 100%);
+  backdrop-filter: var(--bs-glass-blur);
+  border: 1px solid var(--bs-actionable-200);
+  border-radius: var(--bs-radius-xl);
+  padding: var(--bs-space-4);
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.1);
+  margin-top: var(--bs-space-3);
+}
+
+.bs-ai-suggestion-card .suggestion-header {
+  display: flex;
+  align-items: center;
+  gap: var(--bs-space-2);
+  margin-bottom: var(--bs-space-3);
+  font-size: var(--bs-font-size-sm);
+  font-weight: var(--bs-font-weight-medium);
+  color: var(--bs-actionable-700);
+}
+
+.bs-ai-suggestion-card .suggestion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bs-space-2);
+}
+
+/* Quick access cards from dashboard */
+.bs-quick-access-card {
+  background: var(--bs-glass-background-light);
+  backdrop-filter: var(--bs-glass-blur-subtle);
+  border: 1px solid var(--bs-glass-border-light);
+  border-radius: var(--bs-radius-xl);
+  padding: var(--bs-space-6);
+  text-align: center;
+  transition: all var(--bs-transition-normal);
+  cursor: pointer;
+}
+
+.bs-quick-access-card:hover {
+  background: var(--bs-glass-background);
+  transform: translateY(-2px);
+  box-shadow: var(--bs-glass-shadow-light);
+}
+
+.bs-quick-access-card .icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto var(--bs-space-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--bs-radius-lg);
+  background: linear-gradient(135deg, var(--bs-pink-100) 0%, var(--bs-pink-200) 100%);
+  color: var(--bs-pink-700);
+  font-size: 24px;
+}
+
+.bs-quick-access-card .title {
+  font-size: var(--bs-font-size-base);
+  font-weight: var(--bs-font-weight-semibold);
+  color: var(--bs-text-primary);
+  margin-bottom: var(--bs-space-1);
+}
+
+.bs-quick-access-card .description {
+  font-size: var(--bs-font-size-sm);
+  color: var(--bs-text-secondary);
+}
+
+/* ==========================================
+   LAYOUT GRID SYSTEMS - Matching Figma Layouts
+   ========================================== */
+
+/* Dashboard 5-card stats grid */
+.bs-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--bs-space-6);
+  margin-bottom: var(--bs-space-8);
+}
+
+@media (max-width: 1280px) {
+  .bs-stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .bs-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--bs-space-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .bs-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Learning paths grid */
+.bs-learning-paths-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: var(--bs-space-4);
+  margin-bottom: var(--bs-space-8);
+}
+
+/* Dashboard sections grid */
+.bs-dashboard-sections {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--bs-space-8);
+}
+
+@media (max-width: 1024px) {
+  .bs-dashboard-sections {
+    grid-template-columns: 1fr;
+    gap: var(--bs-space-6);
+  }
+}
+
+/* Quick access grid */
+.bs-quick-access-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--bs-space-4);
+}
+
+@media (max-width: 1024px) {
+  .bs-quick-access-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .bs-quick-access-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Bookmark manager layout */
+.bs-bookmark-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bs-space-4);
+}
+
+/* ==========================================
+   PROGRESS INDICATORS - Learning Path Components
+   ========================================== */
+
+/* Progress bar component */
+.bs-progress-bar {
+  width: 100%;
+  height: 6px;
+  background-color: var(--bs-navy-100);
+  border-radius: var(--bs-radius-full);
+  overflow: hidden;
+}
+
+.bs-progress-bar .progress-fill {
+  height: 100%;
+  background: var(--bs-brain-spark-gradient);
+  border-radius: var(--bs-radius-full);
+  transition: width var(--bs-transition-normal);
+}
+
+/* Circular progress indicator */
+.bs-progress-circle {
+  position: relative;
+  width: 48px;
+  height: 48px;
+}
+
+.bs-progress-circle svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.bs-progress-circle .progress-bg {
+  fill: none;
+  stroke: var(--bs-navy-100);
+  stroke-width: 4;
+}
+
+.bs-progress-circle .progress-fill {
+  fill: none;
+  stroke: url(#progress-gradient);
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--bs-transition-normal);
+}
+
+.bs-progress-circle .progress-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: var(--bs-font-size-xs);
+  font-weight: var(--bs-font-weight-semibold);
+  color: var(--bs-text-primary);
+}
+
+/* Progress milestone markers */
+.bs-progress-milestones {
+  display: flex;
+  align-items: center;
+  gap: var(--bs-space-2);
+}
+
+.bs-progress-milestone {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--bs-radius-full);
+  background-color: var(--bs-navy-200);
+  transition: all var(--bs-transition-normal);
+}
+
+.bs-progress-milestone.completed {
+  background-color: var(--bs-pink-primary);
+}
+
+.bs-progress-milestone.current {
+  background-color: var(--bs-pink-primary);
+  box-shadow: 0 0 0 4px rgba(233, 30, 99, 0.2);
+}
+
+/* ==========================================
+   BADGE SYSTEM - Platform Tags & Status Indicators
+   ========================================== */
+
+/* Base badge component */
+.bs-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bs-space-1);
+  padding: var(--bs-space-1) var(--bs-space-3);
+  border-radius: var(--bs-radius-full);
+  font-size: var(--bs-font-size-xs);
+  font-weight: var(--bs-font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  transition: all var(--bs-transition-fast);
+}
+
+/* Status badges */
+.bs-badge-new {
+  background-color: var(--bs-pink-100);
+  color: var(--bs-pink-700);
+  border: 1px solid var(--bs-pink-200);
+}
+
+.bs-badge-popular {
+  background-color: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+.bs-badge-trending {
+  background-color: #fecaca;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+.bs-badge-featured {
+  background-color: var(--bs-actionable-100);
+  color: var(--bs-actionable-700);
+  border: 1px solid var(--bs-actionable-200);
+}
+
+/* Platform badges */
+.bs-badge-platform {
+  background-color: var(--bs-navy-100);
+  color: var(--bs-navy-700);
+  border: 1px solid var(--bs-navy-200);
+}
+
+.bs-badge-platform.youtube {
+  background-color: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+.bs-badge-platform.github {
+  background-color: #f3f4f6;
+  color: #374151;
+  border: 1px solid #d1d5db;
+}
+
+.bs-badge-platform.medium {
+  background-color: #f9fafb;
+  color: #111827;
+  border: 1px solid #e5e7eb;
+}
+
+/* Category badges */
+.bs-badge-category {
+  background-color: var(--bs-glass-background-light);
+  color: var(--bs-text-secondary);
+  border: 1px solid var(--bs-glass-border);
+  backdrop-filter: var(--bs-glass-blur-subtle);
+}
+
+/* ==========================================
+   PLATFORM ICON SYSTEM - Consistent Sizing & Styling
+   ========================================== */
+
+/* Platform icon container */
+.bs-platform-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--bs-radius-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.bs-platform-icon.size-sm {
+  width: 32px;
+  height: 32px;
+}
+
+.bs-platform-icon.size-md {
+  width: 40px;
+  height: 40px;
+}
+
+.bs-platform-icon.size-lg {
+  width: 48px;
+  height: 48px;
+}
+
+/* Platform-specific styles - Exact Figma Implementation */
+.bs-platform-icon.llama {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  color: white;
+}
+
+.bs-platform-icon.ai-fundamentals {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: white;
+}
+
+.bs-platform-icon.web-development {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  color: white;
+}
+
+.bs-platform-icon.data-science {
+  background: linear-gradient(135deg, #7c2d12 0%, #92400e 100%);
+  color: white;
+}
+
+.bs-platform-icon.react {
+  background: linear-gradient(135deg, #61dafb 0%, #21d4fd 100%);
+  color: white;
+}
+
+.bs-platform-icon.best-sci-fi {
+  background: linear-gradient(135deg, #ea580c 0%, #dc2626 100%);
+  color: white;
+}
+
+.bs-platform-icon.twitter {
+  background: #1da1f2;
+  color: white;
+}
+
+.bs-platform-icon.youtube {
+  background: #dc2626;
+  color: white;
+}
+
+.bs-platform-icon.github {
+  background: #1f2937;
+  color: white;
+}
+
+.bs-platform-icon.medium {
+  background: #000000;
+  color: white;
+}
+
+.bs-platform-icon.reddit {
+  background: #ff4500;
+  color: white;
+}
+
+.bs-platform-icon.linkedin {
+  background: #0077b5;
+  color: white;
+}
+
+.bs-platform-icon.sample {
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+  color: white;
+}
+
+/* ==========================================
+   SECTION HEADERS & TITLES - Consistent Typography
+   ========================================== */
+
+.bs-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--bs-space-6);
+}
+
+.bs-section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--bs-space-3);
+  font-size: var(--bs-font-size-xl);
+  font-weight: var(--bs-font-weight-semibold);
+  color: var(--bs-text-primary);
+}
+
+.bs-section-title .icon {
+  width: 24px;
+  height: 24px;
+  color: var(--bs-pink-primary);
+}
+
+.bs-section-action {
+  font-size: var(--bs-font-size-sm);
+  color: var(--bs-text-link);
+  font-weight: var(--bs-font-weight-medium);
+  cursor: pointer;
+  transition: color var(--bs-transition-fast);
+}
+
+.bs-section-action:hover {
+  color: var(--bs-text-link-hover);
+}
+
+/* ==========================================
+   SEARCH & FILTER INTERFACE - Bookmark Manager
+   ========================================== */
+
+.bs-search-filter-bar {
+  background: var(--bs-glass-background);
+  backdrop-filter: var(--bs-glass-blur);
+  border: 1px solid var(--bs-glass-border);
+  border-radius: var(--bs-radius-xl);
+  padding: var(--bs-space-4);
+  margin-bottom: var(--bs-space-6);
+  display: flex;
+  align-items: center;
+  gap: var(--bs-space-4);
+  flex-wrap: wrap;
+}
+
+.bs-search-input {
+  flex: 1;
+  min-width: 250px;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: var(--bs-font-size-base);
+  color: var(--bs-text-primary);
+}
+
+.bs-search-input::placeholder {
+  color: var(--bs-text-muted);
+}
+
+.bs-filter-dropdown {
+  display: flex;
+  align-items: center;
+  gap: var(--bs-space-2);
+  font-size: var(--bs-font-size-sm);
+  color: var(--bs-text-secondary);
+}
+
+/* ==========================================
+   BULK ACTIONS TOOLBAR - Bookmark Manager
+   ========================================== */
+
+.bs-bulk-actions-toolbar {
+  background: var(--bs-glass-background);
+  backdrop-filter: var(--bs-glass-blur);
+  border: 1px solid var(--bs-glass-border);
+  border-radius: var(--bs-radius-lg);
+  padding: var(--bs-space-3) var(--bs-space-4);
+  margin-bottom: var(--bs-space-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bs-bulk-actions-info {
+  font-size: var(--bs-font-size-sm);
+  color: var(--bs-text-secondary);
+}
+
+.bs-bulk-actions-buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--bs-space-2);
+}
+
+/* ==========================================
+   FLOATING HEADER GRADIENT - Dashboard
+   ========================================== */
+
+.bs-header-gradient {
+  background: var(--bs-brain-spark-gradient);
+  border-radius: var(--bs-radius-2xl);
+  padding: var(--bs-space-8);
+  color: white;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: var(--bs-space-8);
+}
+
+.bs-header-gradient .header-content {
+  position: relative;
+  z-index: 2;
+}
+
+.bs-header-gradient .welcome-title {
+  font-size: var(--bs-font-size-2xl);
+  font-weight: var(--bs-font-weight-bold);
+  margin-bottom: var(--bs-space-2);
+}
+
+.bs-header-gradient .welcome-subtitle {
+  font-size: var(--bs-font-size-base);
+  opacity: 0.9;
+}
+
+.bs-header-gradient .header-actions {
+  position: absolute;
+  top: var(--bs-space-6);
+  right: var(--bs-space-6);
+  display: flex;
+  align-items: center;
+  gap: var(--bs-space-3);
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN ADJUSTMENTS
+   ========================================== */
+
+@media (max-width: 768px) {
+  .bs-stats-card,
+  .bs-learning-path-card,
+  .bs-bookmark-card {
+    padding: var(--bs-space-4);
+  }
+
+  .bs-header-gradient {
+    padding: var(--bs-space-6);
+    border-radius: var(--bs-radius-xl);
+  }
+
+  .bs-header-gradient .header-actions {
+    position: relative;
+    top: auto;
+    right: auto;
+    margin-top: var(--bs-space-4);
+  }
+
+  .bs-section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--bs-space-2);
+  }
+
+  .bs-search-filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bs-search-input {
+    min-width: 100%;
+  }
+
+  .bs-bulk-actions-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--bs-space-3);
+  }
+}
+
+/* ==========================================
+   DARK MODE OVERRIDES
+   ========================================== */
+
+.dark .bs-stats-card,
+.dark .bs-learning-path-card,
+.dark .bs-bookmark-card,
+.dark .bs-quick-access-card {
+  background: rgba(44, 62, 80, 0.4);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.dark .bs-ai-suggestion-card {
+  background: linear-gradient(135deg, 
+    rgba(5, 150, 105, 0.2) 0%, 
+    rgba(16, 185, 129, 0.25) 100%);
+  border-color: rgba(5, 150, 105, 0.3);
+}
+
+.dark .bs-progress-bar {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.dark .bs-progress-milestone {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ==========================================
+   ACCESSIBILITY ENHANCEMENTS
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .bs-stats-card,
+  .bs-learning-path-card,
+  .bs-bookmark-card,
+  .bs-quick-access-card {
+    transition: none;
+  }
+
+  .bs-stats-card:hover,
+  .bs-learning-path-card:hover,
+  .bs-bookmark-card:hover,
+  .bs-quick-access-card:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-contrast: high) {
+  .bs-stats-card,
+  .bs-learning-path-card,
+  .bs-bookmark-card,
+  .bs-quick-access-card {
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid var(--bs-border-primary);
+    backdrop-filter: none;
+  }
+
+  .dark .bs-stats-card,
+  .dark .bs-learning-path-card,
+  .dark .bs-bookmark-card,
+  .dark .bs-quick-access-card {
+    background: rgba(44, 62, 80, 0.95);
+    border: 2px solid var(--bs-border-secondary);
+  }
+}
+
+/* ==========================================
+   UTILITIES - Additional Helper Classes
+   ========================================== */
+
+.bs-gradient-text {
+  background: var(--bs-brain-spark-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bs-glass-border {
+  border: 1px solid var(--bs-glass-border);
+}
+
+.bs-glass-shadow {
+  box-shadow: var(--bs-glass-shadow);
+}
+
+.bs-interactive-lift:hover {
+  transform: translateY(-2px);
+  transition: transform var(--bs-transition-normal);
+}
+
+.bs-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

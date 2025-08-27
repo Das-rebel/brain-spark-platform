@@ -1,25 +1,11 @@
 # Task ID: 36
-# Title: Implement Advanced Bookmark Management
+# Title: Create Add Bookmark screen/dialog
 # Status: pending
-# Dependencies: 35
+# Dependencies: None
 # Priority: medium
-# Description: Create sophisticated bookmark system with multi-platform integration, AI summarization, and smart categorization
+# Description: Create 'Add Bookmark' screen/dialog for manual bookmark creation
 # Details:
-Build bookmark manager with integrations for Twitter/X, GitHub, Reddit, Medium, LinkedIn, and Notion. Implement AI-powered content summarization using OpenAI/TreeQuest APIs. Create smart tagging and auto-categorization system. Build advanced filtering with semantic search, date ranges, platforms, tags. Add bulk operations (delete, move, export), bookmark collections, and sharing functionality. Include platform-specific metadata extraction and icon display.
+
 
 # Test Strategy:
-Platform integration testing, AI summarization accuracy testing, search functionality testing, bulk operations testing, data export/import testing
-
-# Subtasks:
-## 1. Build Multi-Platform Bookmark Integration [pending]
-### Dependencies: None
-### Description: Create bookmark system with support for multiple platforms and services
-### Details:
-Implement bookmark integration for Twitter, GitHub, Reddit, Medium, LinkedIn, and Notion. Include platform-specific icons, metadata extraction, and unified bookmark management.
-
-## 2. Implement AI-Powered Content Summarization [pending]
-### Dependencies: None
-### Description: Create AI summarization system for bookmark content and metadata
-### Details:
-Build AI-powered content summarization using OpenAI/TreeQuest, smart tagging, and categorization. Include summary generation, key points extraction, and content analysis.
 

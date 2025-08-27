@@ -1,11 +1,11 @@
 # Task ID: 25
-# Title: Implement Learning Path System
-# Status: done
-# Dependencies: 24
-# Priority: medium
-# Description: Build comprehensive learning path management with structured journeys, progress tracking, difficulty levels, and gamification features
+# Title: Implement TreeQuest Agent 2: AI-powered Smart Actions engine
+# Status: pending
+# Dependencies: None
+# Priority: high
+# Description: AI-powered Smart Actions and real-time suggestions engine using TreeQuest Agent 2
 # Details:
-Create LearningPath component with multi-step educational journey structure. Implement ProgressTracker with visual progress bars, completion percentages, and milestone markers. Build DifficultyLevelSelector (Beginner, Intermediate, Advanced) with appropriate styling. Create ContentTypeManager for articles, videos, courses, and projects with individual checkbox controls. Implement LearningStreak component with daily tracking, streak counters, and gamification rewards. Design PathNavigation for moving between learning items with breadcrumb navigation.
+
 
 # Test Strategy:
-Learning path completion flow testing, progress calculation accuracy tests, streak tracking persistence tests, difficulty level filtering tests, and content type rendering validation
+

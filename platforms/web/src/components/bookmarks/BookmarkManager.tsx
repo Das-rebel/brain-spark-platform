@@ -2,9 +2,9 @@
 /* Implementation based on TreeQuest Agent 1 recommendations */
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '../../../../../shared/components/ui/Card/Card';
-import { Button } from '../../../../../shared/components/ui/Button/Button';
-import { Badge } from '../../../../../shared/components/ui/Badge/Badge';
+import { Card, CardContent, CardHeader, CardTitle } from '../../ui/Card/Card';
+import { Button } from '../../ui/Button/Button';
+import { Badge } from '../../ui/Badge/Badge';
 import { BookmarkCard } from './BookmarkCard';
 import { AdvancedFilters } from './AdvancedFilters';
 import { SuggestedActions } from './SuggestedActions';
@@ -329,7 +329,7 @@ export const BookmarkManager: React.FC = () => {
                   {(['grid', 'list', 'compact'] as const).map(mode => (
                     <Button
                       key={mode}
-                      variant={viewMode === mode ? 'default' : 'ghost'}
+                      variant={viewMode === mode ? 'primary' : 'ghost'}
                       size="sm"
                       className="h-8 px-3"
                       onClick={() => setViewMode(mode)}
@@ -377,7 +377,7 @@ export const BookmarkManager: React.FC = () => {
                 <Button size="sm" onClick={() => handleBulkAction('mark-unread')}>
                   Mark Unread
                 </Button>
-                <Button size="sm" variant="destructive" onClick={() => handleBulkAction('delete')}>
+                <Button size="sm" variant="outline" className="border-red-500 text-red-500 hover:bg-red-50" onClick={() => handleBulkAction('delete')}>
                   Delete
                 </Button>
                 <Button size="sm" variant="outline" onClick={() => setSelectedBookmarks(new Set())}>

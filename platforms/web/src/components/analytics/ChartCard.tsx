@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import { BrainSparkCard } from '../BrainSparkCard';
 import {
   Chart as ChartJS,
@@ -76,7 +76,7 @@ export const ChartCard: React.FC<ChartCardProps> = ({
           displayColors: true,
           titleFont: {
             size: 13,
-            weight: 'bold'
+            weight: 'normal'
           },
           bodyFont: {
             size: 12
@@ -221,13 +221,6 @@ export const ChartCard: React.FC<ChartCardProps> = ({
       neutral: '#6b7280'
     };
 
-    const gradients = {
-      primary: 'linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%)',
-      secondary: 'linear-gradient(135deg, #ec4899 0%, #be185d 100%)',
-      accent: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
-      success: 'linear-gradient(135deg, #10b981 0%, #047857 100%)',
-      info: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)'
-    };
 
     if (type === 'doughnut') {
       return {
@@ -299,7 +292,7 @@ export const ChartCard: React.FC<ChartCardProps> = ({
     const commonProps = {
       ref: chartRef,
       data: chartData,
-      options: chartOptions,
+      options: chartOptions as any,
       height
     };
 

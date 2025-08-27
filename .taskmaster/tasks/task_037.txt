@@ -1,25 +1,11 @@
 # Task ID: 37
-# Title: Develop AI Chat Assistant Interface
+# Title: Implement Search functionality
 # Status: pending
-# Dependencies: 36
+# Dependencies: None
 # Priority: medium
-# Description: Create intelligent chat interface with natural language processing and context-aware responses
+# Description: Implement 'Search' functionality across bookmarks, learning paths, and content
 # Details:
-Implement chat interface with message history, typing indicators, and markdown support. Integrate OpenAI/TreeQuest APIs for natural language processing. Build context-aware system using user bookmarks, learning paths, and behavior data. Add voice integration with speech-to-text and text-to-speech. Create conversation memory and follow-up question suggestions. Include chat export and search within conversations.
+
 
 # Test Strategy:
-Chat functionality testing, AI response accuracy testing, voice integration testing, context relevance testing, conversation persistence testing
-
-# Subtasks:
-## 1. Create Natural Language Chat Interface [pending]
-### Dependencies: None
-### Description: Build chat interface with natural language processing and conversation flow
-### Details:
-Implement chat interface with message bubbles, typing indicators, and conversation history. Include Brain Spark theming and smooth animations for message transitions.
-
-## 2. Implement Context-Aware AI Responses [pending]
-### Dependencies: None
-### Description: Create AI system with context awareness using bookmarks and learning data
-### Details:
-Build context-aware AI system that uses bookmark data, learning progress, and user preferences to generate relevant responses. Include knowledge base integration and learning recommendations.
 

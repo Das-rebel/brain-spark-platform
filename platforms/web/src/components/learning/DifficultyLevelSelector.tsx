@@ -2,8 +2,8 @@
 /* Component for selecting learning difficulty levels with Brain Spark styling */
 
 import React from 'react';
-import { Button } from '../../../../../shared/components/ui/Button/Button';
-import { Badge } from '../../../../../shared/components/ui/Badge/Badge';
+import { Button } from '../../ui/Button/Button';
+import { Badge } from '../../ui/Badge/Badge';
 
 export interface DifficultyLevel {
   key: 'Beginner' | 'Intermediate' | 'Advanced';

@@ -2,10 +2,10 @@
 /* Multi-dimensional filtering system for bookmarks */
 
 import React, { useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '../../../../../shared/components/ui/Card/Card';
-import { Button } from '../../../../../shared/components/ui/Button/Button';
-import { Badge } from '../../../../../shared/components/ui/Badge/Badge';
-import { Bookmark, FilterOptions } from './BookmarkManager';
+import { Card, CardContent, CardHeader, CardTitle } from '../../ui/Card/Card';
+import { Button } from '../../ui/Button/Button';
+import { Badge } from '../../ui/Badge/Badge';
+import type { Bookmark, FilterOptions } from './BookmarkManager';
 
 export interface AdvancedFiltersProps {
   filters: FilterOptions;
@@ -178,7 +178,7 @@ export const AdvancedFilters: React.FC<AdvancedFiltersProps> = ({
                 return (
                   <Button
                     key={platform.key}
-                    variant={isSelected ? 'default' : 'outline'}
+                    variant={isSelected ? 'primary' : 'outline'}
                     size="sm"
                     className={`h-8 px-2 text-xs ${
                       isSelected ? `${platform.color} text-white` : ''
@@ -208,7 +208,7 @@ export const AdvancedFilters: React.FC<AdvancedFiltersProps> = ({
                 return (
                   <Button
                     key={status.key}
-                    variant={isSelected ? 'default' : 'outline'}
+                    variant={isSelected ? 'primary' : 'outline'}
                     size="sm"
                     className="h-8 px-2 text-xs"
                     onClick={() => handleArrayFilterChange('status', status.key, !isSelected)}
@@ -236,7 +236,7 @@ export const AdvancedFilters: React.FC<AdvancedFiltersProps> = ({
                 return (
                   <Button
                     key={priority.key}
-                    variant={isSelected ? 'default' : 'outline'}
+                    variant={isSelected ? 'primary' : 'outline'}
                     size="sm"
                     className="h-8 px-2 text-xs"
                     onClick={() => handleArrayFilterChange('priority', priority.key, !isSelected)}
@@ -268,7 +268,7 @@ export const AdvancedFilters: React.FC<AdvancedFiltersProps> = ({
                     return (
                       <Button
                         key={tag}
-                        variant={isSelected ? 'default' : 'outline'}
+                        variant={isSelected ? 'primary' : 'outline'}
                         size="sm"
                         className="h-7 px-2 text-xs"
                         onClick={() => handleArrayFilterChange('tags', tag, !isSelected)}
@@ -301,7 +301,7 @@ export const AdvancedFilters: React.FC<AdvancedFiltersProps> = ({
                     return (
                       <Button
                         key={collection}
-                        variant={isSelected ? 'default' : 'outline'}
+                        variant={isSelected ? 'primary' : 'outline'}
                         size="sm"
                         className="h-7 px-2 text-xs"
                         onClick={() => handleArrayFilterChange('collections', collection, !isSelected)}

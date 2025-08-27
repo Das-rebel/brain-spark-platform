@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Spark UI Test</title>
+    <link rel="stylesheet" href="./src/globals.css">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: var(--background);
+            color: var(--foreground);
+        }
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .test-section {
+            margin-bottom: 40px;
+            padding: 20px;
+            border-radius: 12px;
+            background: var(--card);
+            border: 1px solid var(--border);
+        }
+        .test-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: var(--foreground);
+        }
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .test-card {
+            padding: 20px;
+            border-radius: 12px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        .test-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        .glassmorphism-test {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .gradient-test {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+        }
+        .button-test {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 8px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .button-test:hover {
+            background: var(--primary-foreground);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1 style="text-align: center; margin-bottom: 40px; color: var(--primary);">
+            🧠 Brain Spark UI Test
+        </h1>
+
+        <div class="test-section">
+            <div class="test-title">Color System Test</div>
+            <div class="test-grid">
+                <div class="test-card" style="background: var(--primary); color: var(--primary-foreground);">
+                    <h3>Primary Color</h3>
+                    <p>This card uses the primary color variables.</p>
+                </div>
+                <div class="test-card" style="background: var(--secondary); color: var(--secondary-foreground);">
+                    <h3>Secondary Color</h3>
+                    <p>This card uses the secondary color variables.</p>
+                </div>
+                <div class="test-card" style="background: var(--muted); color: var(--muted-foreground);">
+                    <h3>Muted Color</h3>
+                    <p>This card uses the muted color variables.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <div class="test-title">Glassmorphism Test</div>
+            <div class="test-grid">
+                <div class="test-card glassmorphism-test">
+                    <h3>Glassmorphism Effect</h3>
+                    <p>This card demonstrates the glassmorphism styling with backdrop blur and transparency.</p>
+                </div>
+                <div class="test-card gradient-test">
+                    <h3>Gradient Background</h3>
+                    <p>This card shows a gradient background using CSS custom properties.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <div class="test-title">Interactive Elements Test</div>
+            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                <a href="#" class="button-test">Primary Button</a>
+                <a href="#" class="button-test" style="background: var(--secondary);">Secondary Button</a>
+                <a href="#" class="button-test" style="background: var(--muted); color: var(--muted-foreground);">Muted Button</a>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <div class="test-title">Typography Test</div>
+            <div class="test-card">
+                <h1>Heading 1 - Main Title</h1>
+                <h2>Heading 2 - Section Title</h2>
+                <h3>Heading 3 - Subsection Title</h3>
+                <p>This is a regular paragraph with normal text. It demonstrates the base typography and color scheme.</p>
+                <p style="color: var(--muted-foreground);">This is muted text for secondary information.</p>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <div class="test-title">Responsive Grid Test</div>
+            <div class="test-grid">
+                <div class="test-card">
+                    <h3>Card 1</h3>
+                    <p>This grid should be responsive and adapt to different screen sizes.</p>
+                </div>
+                <div class="test-card">
+                    <h3>Card 2</h3>
+                    <p>Cards should stack on mobile and display in a grid on larger screens.</p>
+                </div>
+                <div class="test-card">
+                    <h3>Card 3</h3>
+                    <p>The grid uses CSS Grid with auto-fit for responsive behavior.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple test to verify CSS custom properties are working
+        console.log('Brain Spark UI Test Loaded');
+        console.log('Primary color:', getComputedStyle(document.documentElement).getPropertyValue('--primary'));
+        console.log('Background color:', getComputedStyle(document.documentElement).getPropertyValue('--background'));
+        
+        // Add some interactive behavior
+        document.querySelectorAll('.test-card').forEach(card => {
+            card.addEventListener('click', () => {
+                card.style.transform = 'scale(1.02)';
+                setTimeout(() => {
+                    card.style.transform = '';
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>

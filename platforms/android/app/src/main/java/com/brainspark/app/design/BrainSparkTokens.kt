@@ -24,82 +24,76 @@ object BrainSparkTokens {
         }
 
         object Primary {
-            val Shade50 = Color(0xFFfdf2f8)
-            val Shade100 = Color(0xFFfce7f3)
-            val Shade200 = Color(0xFFfbcfe8)
-            val Shade300 = Color(0xFFf9a8d4)
-            val Shade400 = Color(0xFFf472b6)
-            val Shade500 = Color(0xFFe91e63)
-            val Shade600 = Color(0xFFdb2777)
-            val Shade700 = Color(0xFFbe185d)
-            val Shade800 = Color(0xFF9d174d)
-            val Shade900 = Color(0xFF831843)
+            val 50 = Color(0xFFfdf2f8)
+            val 100 = Color(0xFFfce7f3)
+            val 200 = Color(0xFFfbcfe8)
+            val 300 = Color(0xFFf9a8d4)
+            val 400 = Color(0xFFf472b6)
+            val 500 = Color(0xFFe91e63)
+            val 600 = Color(0xFFdb2777)
+            val 700 = Color(0xFFbe185d)
+            val 800 = Color(0xFF9d174d)
+            val 900 = Color(0xFF831843)
             val Default = Color(0xFFe91e63)
             val Foreground = Color(0xFFFBF9F5)
-            // Aliases for legacy names
-            val P500 = Shade500
-            val P600 = Shade600
-            val P700 = Shade700
         }
 
         object Secondary {
-            val Shade50 = Color(0xFFfef7f9)
-            val Shade100 = Color(0xFFfdf2f5)
-            val Shade200 = Color(0xFFfce7f0)
-            val Shade300 = Color(0xFFfbd1e6)
-            val Shade400 = Color(0xFFf8c8d4)
-            val Shade500 = Color(0xFFf4a5c7)
-            val Shade600 = Color(0xFFf087b8)
-            val Shade700 = Color(0xFFe85a9a)
-            val Shade800 = Color(0xFFd61f69)
-            val Shade900 = Color(0xFFb91c47)
+            val 50 = Color(0xFFfef7f9)
+            val 100 = Color(0xFFfdf2f5)
+            val 200 = Color(0xFFfce7f0)
+            val 300 = Color(0xFFfbd1e6)
+            val 400 = Color(0xFFf8c8d4)
+            val 500 = Color(0xFFf4a5c7)
+            val 600 = Color(0xFFf087b8)
+            val 700 = Color(0xFFe85a9a)
+            val 800 = Color(0xFFd61f69)
+            val 900 = Color(0xFFb91c47)
             val Default = Color(0xFFf8c8d4)
             val Foreground = Color(0xFF1A1412)
-            // Aliases for legacy names
-            val S500 = Shade500
         }
 
         object Navy {
-            val Shade50 = Color(0xFFf8fafc)
-            val Shade100 = Color(0xFFf1f5f9)
-            val Shade200 = Color(0xFFe2e8f0)
-            val Shade300 = Color(0xFFcbd5e1)
-            val Shade400 = Color(0xFF94a3b8)
-            val Shade500 = Color(0xFF64748b)
-            val Shade600 = Color(0xFF475569)
-            val Shade700 = Color(0xFF334155)
-            val Shade800 = Color(0xFF2c3e50)
-            val Shade900 = Color(0xFF1e293b)
+            val 50 = Color(0xFFf8fafc)
+            val 100 = Color(0xFFf1f5f9)
+            val 200 = Color(0xFFe2e8f0)
+            val 300 = Color(0xFFcbd5e1)
+            val 400 = Color(0xFF94a3b8)
+            val 500 = Color(0xFF64748b)
+            val 600 = Color(0xFF475569)
+            val 700 = Color(0xFF334155)
+            val 800 = Color(0xFF2c3e50)
+            val 900 = Color(0xFF1e293b)
             val Default = Color(0xFF2c3e50)
             val Foreground = Color(0xFFFBF9F5)
         }
 
         object Sage {
-            val Shade50 = Color(0xFFf6f7f6)
-            val Shade100 = Color(0xFFe3e7e3)
-            val Shade200 = Color(0xFFc7d0c7)
-            val Shade300 = Color(0xFFa3b1a3)
-            val Shade400 = Color(0xFF7c9885)
-            val Shade500 = Color(0xFF5a7a5a)
-            val Shade600 = Color(0xFF4a6b4a)
-            val Shade700 = Color(0xFF3d5a3d)
-            val Shade800 = Color(0xFF334a33)
-            val Shade900 = Color(0xFF2b3d2b)
+            val 50 = Color(0xFFf6f7f6)
+            val 100 = Color(0xFFe3e7e3)
+            val 200 = Color(0xFFc7d0c7)
+            val 300 = Color(0xFFa3b1a3)
+            val 400 = Color(0xFF7c9885)
+            val 500 = Color(0xFF5a7a5a)
+            val 600 = Color(0xFF4a6b4a)
+            val 700 = Color(0xFF3d5a3d)
+            val 800 = Color(0xFF334a33)
+            val 900 = Color(0xFF2b3d2b)
             val Default = Color(0xFF7c9885)
             val Foreground = Color(0xFFFBF9F5)
         }
 
         object Actionable {
-            val Shade50 = Color(0xFFecfdf5)
-            val Shade100 = Color(0xFFd1fae5)
-            val Shade200 = Color(0xFFa7f3d0)
-            val Shade300 = Color(0xFF6ee7b7)
-            val Shade400 = Color(0xFF34d399)
-            val Shade500 = Color(0xFF059669)
-            val Shade600 = Color(0xFF047857)
-            val Shade700 = Color(0xFF065f46)
-            val Shade800 = Color(0xFF064e3b)
-            val Shade900 = Color(0xFF064e3b)
+            val 50 = Color(0xFFecfdf5)
+            val 100 = Color(0xFFd1fae5)
+            val 200 = Color(0xFFa7f3d0)
+            val 300 = Color(0xFF6ee7b7)
+            val 400 = Color(0xFF34d399)
+            val 500 = Color(0xFF059669)
+            val 600 = Color(0xFF047857)
+            val 700 = Color(0xFF065f46)
+            val 800 = Color(0xFF064e3b)
+            val 900 = Color(0xFF064e3b)
             val Default = Color(0xFF059669)
             val Foreground = Color(0xFFFBF9F5)
         }
@@ -147,33 +141,31 @@ object BrainSparkTokens {
             val Base = 14.sp
             val Lg = 16.sp
             val Xl = 18.sp
-            val Size2xl = 20.sp
-            val Size3xl = 24.sp
-            val Size4xl = 28.sp
-            val Size5xl = 30.sp
-            val Size6xl = 36.sp
-            val Size7xl = 48.sp
+            val 2xl = 20.sp
+            val 3xl = 24.sp
+            val 4xl = 28.sp
+            val 5xl = 30.sp
+            val 6xl = 36.sp
+            val 7xl = 48.sp
         }
     }
     
     // Spacing
     object Spacing {
-        val None = 0.dp
-        val Xs = 4.dp
-        val Sm = 8.dp
-        val Md = 12.dp
-        val Lg = 16.dp
-        val Xl = 20.dp
-        val Xl2 = 24.dp
-        val Xl3 = 32.dp
-        val Xl4 = 40.dp
-        val Xl5 = 48.dp
-        val Xl6 = 64.dp
-        val Xl7 = 80.dp
-        val Xl8 = 96.dp
-        val Xl9 = 128.dp
-        // Legacy alias
-        val Base = Lg
+        val 0 = 0.dp
+        val 1 = 4.dp
+        val 2 = 8.dp
+        val 3 = 12.dp
+        val 4 = 16.dp
+        val 5 = 20.dp
+        val 6 = 24.dp
+        val 8 = 32.dp
+        val 10 = 40.dp
+        val 12 = 48.dp
+        val 16 = 64.dp
+        val 20 = 80.dp
+        val 24 = 96.dp
+        val 32 = 128.dp
     }
     
     // Border Radius

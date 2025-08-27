@@ -1,11 +1,31 @@
 # Task ID: 4
-# Title: Implement Batch Processing for Bookmark Operations
-# Status: done
-# Dependencies: 2, 3
-# Priority: medium
-# Description: Create batch processing capabilities for bookmark imports, exports, and bulk operations
+# Title: Apply UI fixes for 1:1 Figma parity
+# Status: pending
+# Dependencies: 3
+# Priority: high
+# Description: Patch Compose screens/components to match Figma exactly; adjust BrainSparkTokens if needed
 # Details:
-Implement batch import endpoint for JSON/CSV bookmark files with progress tracking. Create batch export functionality with multiple format support (JSON, CSV, HTML). Add bulk operations for delete, update, categorize bookmarks. Implement queue-based processing using Supabase edge functions or external job queue. Add progress tracking and status reporting for long-running batch operations.
+Focus: header height, grid gaps, card radii, shadows, icon sizes, text sizes/weights, paddings
 
 # Test Strategy:
-Batch operation tests with various file sizes, concurrent batch processing tests, data integrity validation after batch operations, progress tracking accuracy tests
+
+
+# Subtasks:
+## 1. Fix header gradient and height [pending]
+### Dependencies: None
+### Description: Adjust header height, gradient colors, and Brain Spark branding positioning to match Figma exactly
+### Details:
+Based on parity analysis, home screen shows 97.541% difference. Focus on header component styling, gradient direction, and typography alignment.
+
+## 2. Fix stats grid layout and spacing [pending]
+### Dependencies: None
+### Description: Fix stats cards (2.8k, 47, 24h, 12, 94%) layout, spacing, and styling to match Figma design
+### Details:
+Stats component shows 100% difference. Adjust grid gaps, card dimensions, corner radius, typography sizes, and background colors.
+
+## 3. Standardize card styling across components [pending]
+### Dependencies: None
+### Description: Apply consistent card styling to Learning Paths, Bookmarks, and Smart Actionables components
+### Details:
+Learning paths (99.985%), bookmarks (100%), and actionables (100%) show major differences. Standardize corner radius, shadows, padding, and background styling.
+

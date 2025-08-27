@@ -180,25 +180,42 @@ export class AuthService {
     }
 
     try {
-      // Check if profile exists
-      const existingProfile = await DatabaseService.getProfile(user.id);
+      // Create/update user record
+      await DatabaseService.upsertUser({
+        id: user.id,
+        email: user.email,
+        display_name: user.name,
+        avatar_url: user.avatar_url || null,
+        github_username: user.provider === 'github' ? user.email.split('@')[0] : null,
+        google_id: user.provider === 'google' ? user.id : null,
+        subscription_tier: 'free',
+        preferences: {},
+      });
 
-      if (!existingProfile) {
-        // Create new profile
-        await DatabaseService.createProfile({
-          id: user.id,
-          email: user.email,
-          name: user.name,
-          avatar_url: user.avatar_url || null,
-        });
-      } else {
-        // Update existing profile with latest info
-        await DatabaseService.updateProfile(user.id, {
-          email: user.email,
-          name: user.name,
-          avatar_url: user.avatar_url || null,
-        });
-      }
+      // Create/update user profile with default settings
+      await DatabaseService.upsertUserProfile({
+        user_id: user.id,
+        bio: null,
+        website_url: null,
+        location: null,
+        timezone: 'UTC',
+        language: 'en',
+        theme: 'light',
+        email_notifications: true,
+        push_notifications: true,
+        marketing_emails: false,
+      });
+
+      // Initialize user preferences with defaults
+      await DatabaseService.updateUserPreferences(user.id, {
+        dashboard_layout: {},
+        bookmark_view: 'grid',
+        items_per_page: 25,
+        auto_save_enabled: true,
+        keyboard_shortcuts_enabled: true,
+        ai_suggestions_enabled: true,
+        collaboration_enabled: true,
+      });
     } catch (error) {
       console.error('Error ensuring user profile:', error);
     }
@@ -266,6 +283,126 @@ export class AuthService {
     } catch (error) {
       console.error('Error checking authentication:', error);
       return false;
+    }
+  }
+
+  // Reset password
+  static async resetPassword(email: string): Promise<{ error: AuthError | null }> {
+    if (isDemoMode) {
+      // In demo mode, simulate successful password reset
+      console.log('Demo mode: Password reset email would be sent to:', email);
+      return { error: null };
+    }
+
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}/auth/callback?type=password_reset`,
+      });
+      
+      return { error };
+    } catch (error) {
+      return { error: error as AuthError };
+    }
+  }
+
+  // Update password (requires authenticated user)
+  static async updatePassword(password: string): Promise<{ error: AuthError | null }> {
+    if (isDemoMode) {
+      // In demo mode, simulate successful password update
+      console.log('Demo mode: Password would be updated for demo user');
+      return { error: null };
+    }
+
+    try {
+      const { error } = await supabase.auth.updateUser({
+        password: password,
+      });
+      
+      return { error };
+    } catch (error) {
+      return { error: error as AuthError };
+    }
+  }
+
+  // Sign in with email and password
+  static async signInWithEmail(email: string, password: string): Promise<{ user: AuthUser | null; error: AuthError | null }> {
+    if (isDemoMode) {
+      // In demo mode, check if it's the demo credentials
+      if (email === 'demo@brainspark.com' || email === 'demo@example.com') {
+        return { user: this.demoUser, error: null };
+      } else {
+        return { 
+          user: null, 
+          error: { message: 'In demo mode, use demo@brainspark.com or try OAuth providers' } as AuthError 
+        };
+      }
+    }
+
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
+
+      if (error || !data.user) {
+        return { user: null, error };
+      }
+
+      const authUser = this.mapSupabaseUserToAuthUser(data.user);
+      await this.ensureUserProfile(authUser);
+
+      return { user: authUser, error: null };
+    } catch (error) {
+      return { 
+        user: null, 
+        error: error as AuthError 
+      };
+    }
+  }
+
+  // Sign up with email and password
+  static async signUpWithEmail(email: string, password: string, metadata?: { name?: string }): Promise<{ user: AuthUser | null; error: AuthError | null }> {
+    if (isDemoMode) {
+      // In demo mode, return demo user for any signup attempt
+      console.log('Demo mode: User signup simulated for:', email);
+      return { user: this.demoUser, error: null };
+    }
+
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            name: metadata?.name || email.split('@')[0],
+          },
+          emailRedirectTo: `${window.location.origin}/auth/callback?type=signup`,
+        },
+      });
+
+      if (error || !data.user) {
+        return { user: null, error };
+      }
+
+      // Handle case where email confirmation is required
+      if (!data.session) {
+        return {
+          user: null,
+          error: {
+            message: 'Please check your email and click the confirmation link to complete registration.',
+          } as AuthError,
+        };
+      }
+
+      const authUser = this.mapSupabaseUserToAuthUser(data.user);
+      await this.ensureUserProfile(authUser);
+
+      return { user: authUser, error: null };
+    } catch (error) {
+      return { 
+        user: null, 
+        error: error as AuthError 
+      };
     }
   }
 }

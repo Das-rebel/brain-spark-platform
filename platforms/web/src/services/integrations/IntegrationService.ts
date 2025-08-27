@@ -1,7 +1,7 @@
 // Brain Spark Integration Service
 // Handles third-party service integrations, webhooks, and API endpoints
 
-import type { Bookmark, Collection, IntegrationConfig, WebhookEvent, RSSFeed } from '../../types';
+import type { Bookmark, Collection, WebhookEvent, RSSFeed } from '../../types';
 
 interface IntegrationServiceConfig {
   pocket: {
@@ -70,17 +70,16 @@ class IntegrationService {
 
         bookmarks.push({
           id: `pocket-${id}`,
+          user_id: '',
           url: pocketItem.given_url || pocketItem.resolved_url,
           title: pocketItem.given_title || pocketItem.resolved_title,
           description: pocketItem.excerpt || '',
           tags: pocketItem.tags ? Object.keys(pocketItem.tags) : [],
+          is_thread: false,
           created_at: new Date(parseInt(pocketItem.time_added) * 1000).toISOString(),
+          updated_at: new Date(parseInt(pocketItem.time_added) * 1000).toISOString(),
           metadata: {
-            source: 'pocket',
-            pocket_id: id,
-            favorite: pocketItem.favorite === '1',
             word_count: pocketItem.word_count,
-            image: pocketItem.image?.src,
             domain: pocketItem.domain_metadata?.name
           }
         });
@@ -119,16 +118,17 @@ class IntegrationService {
       data.forEach((item: any) => {
         bookmarks.push({
           id: `instapaper-${item.bookmark_id}`,
+          user_id: '',
           url: item.url,
           title: item.title,
           description: item.description || '',
           tags: [],
+          is_thread: false,
           created_at: new Date(item.time * 1000).toISOString(),
+          updated_at: new Date(item.time * 1000).toISOString(),
           metadata: {
-            source: 'instapaper',
-            instapaper_id: item.bookmark_id,
-            progress: item.progress,
-            type: item.type
+            word_count: undefined,
+            reading_time: undefined
           }
         });
       });
@@ -164,17 +164,16 @@ class IntegrationService {
       data.items.forEach((item: any) => {
         bookmarks.push({
           id: `raindrop-${item._id}`,
+          user_id: '',
           url: item.link,
           title: item.title,
           description: item.excerpt || '',
           tags: item.tags || [],
+          is_thread: false,
           created_at: new Date(item.created).toISOString(),
+          updated_at: new Date(item.created).toISOString(),
           metadata: {
-            source: 'raindrop',
-            raindrop_id: item._id,
-            collection: item.collection?.title,
-            domain: item.domain,
-            cover: item.cover
+            domain: item.domain
           }
         });
       });
@@ -214,17 +213,15 @@ class IntegrationService {
           if (link && title) {
             bookmarks.push({
               id: `rss-${feed.id}-${index}`,
+              user_id: '',
               url: link,
               title: title,
               description: description,
-              tags: feed.tags || [],
+              tags: [],
+              is_thread: false,
               created_at: pubDate ? new Date(pubDate).toISOString() : new Date().toISOString(),
-              metadata: {
-                source: 'rss',
-                feed_id: feed.id,
-                feed_title: feed.title,
-                feed_url: feed.url
-              }
+              updated_at: pubDate ? new Date(pubDate).toISOString() : new Date().toISOString(),
+              metadata: {}
             });
           }
         });
@@ -311,15 +308,15 @@ class IntegrationService {
           if (href && title) {
             bookmarks.push({
               id: `browser-${index}`,
+              user_id: '',
               url: href,
               title: title,
               description: '',
               tags: tags ? tags.split(',') : [],
+              is_thread: false,
               created_at: addDate ? new Date(parseInt(addDate) * 1000).toISOString() : new Date().toISOString(),
-              metadata: {
-                source: 'browser-import',
-                folder: this.getBookmarkFolder(link)
-              }
+              updated_at: addDate ? new Date(parseInt(addDate) * 1000).toISOString() : new Date().toISOString(),
+              metadata: {}
             });
           }
         });
@@ -331,15 +328,15 @@ class IntegrationService {
         items.forEach((item: any, index: number) => {
           bookmarks.push({
             id: `import-${index}`,
+            user_id: '',
             url: item.url || item.href,
             title: item.title || item.name || 'Untitled',
             description: item.description || item.notes || '',
             tags: item.tags || [],
+            is_thread: false,
             created_at: item.created_at || new Date().toISOString(),
-            metadata: {
-              source: 'json-import',
-              original_id: item.id
-            }
+            updated_at: item.updated_at || item.created_at || new Date().toISOString(),
+            metadata: {}
           });
         });
       }
@@ -424,29 +421,30 @@ class IntegrationService {
     // Validate and create bookmark from external source
     const bookmark: Bookmark = {
       id: `external-${Date.now()}`,
+      user_id: '',
       url: data.url,
       title: data.title || 'Untitled',
       description: data.description || '',
       tags: data.tags || [],
+      is_thread: false,
       created_at: new Date().toISOString(),
-      metadata: {
-        source: 'external-api',
-        external_id: data.external_id,
-        external_source: data.source
-      }
+      updated_at: new Date().toISOString(),
+      metadata: {}
     };
 
     // Send webhook notification
     await this.sendWebhook({
+      id: `webhook-${Date.now()}`,
       type: 'bookmark.created',
-      data: bookmark,
-      timestamp: new Date().toISOString()
+      payload: { bookmark },
+      timestamp: new Date().toISOString(),
+      processed: false
     });
 
     return bookmark;
   }
 
-  private async getBookmarksForExternal(filters: any): Promise<Bookmark[]> {
+  private async getBookmarksForExternal(_filters: any): Promise<Bookmark[]> {
     // Return bookmarks with optional filtering
     return []; // Implementation would fetch from database
   }

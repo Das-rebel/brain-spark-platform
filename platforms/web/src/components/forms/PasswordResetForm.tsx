@@ -34,10 +34,17 @@ export const PasswordResetForm: React.FC<PasswordResetFormProps> = ({
       setIsLoading(true);
       setError(null);
 
-      // Simulate password reset API call
-      await new Promise(resolve => setTimeout(resolve, 2000));
+      // Import and use the AuthService for password reset
+      const { AuthService } = await import('../../services/auth');
+      const result = await AuthService.resetPassword(data.email);
       
-      console.log('Password reset requested for:', data.email);
+      if (result.error) {
+        const errorMessage = result.error.message || 'Failed to send reset email';
+        setError(errorMessage);
+        return;
+      }
+
+      console.log('Password reset email sent for:', data.email);
       setIsSubmitted(true);
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Failed to send reset email';

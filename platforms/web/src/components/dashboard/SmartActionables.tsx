@@ -1,90 +1,168 @@
-/* Brain Spark Knowledge Management Platform - Smart Actionables */
-/* Implementation based on Figma design specifications */
+import React from 'react';
+import { Card } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { useSmartActionables } from '@/hooks/useSmartActionables';
+import { SmartActionable } from '@/types/database';
 
-import * as React from 'react';
-import { Card, CardContent } from '../ui/Card/Card';
-import { Button } from '../ui/Button/Button';
-import { Badge } from '../ui/Badge/Badge';
-
-interface Actionable {
-  id: string;
-  title: string;
-  description: string;
-  priority: 'low' | 'medium' | 'high';
-  category: string;
-  estimatedTime: string;
-  isCompleted: boolean;
-  aiGenerated: boolean;
+export interface SmartActionablesProps {
+  className?: string;
 }
 
-interface SmartActionablesProps {
-  actionables: Actionable[];
-}
+const ActionableCard: React.FC<{
+  actionable: SmartActionable;
+  onComplete: () => void;
+  onDismiss: () => void;
+}> = ({ actionable, onComplete, onDismiss }) => {
+  const getActionIcon = (type: string) => {
+    switch (type) {
+      case 'create_learning_path': return '🛤️';
+      case 'organize_collection': return '📁';
+      case 'review_content': return '👀';
+      case 'explore_topic': return '🔍';
+      case 'connect_ideas': return '🔗';
+      case 'optimize_workflow': return '⚡';
+      default: return '💡';
+    }
+  };
 
-const priorityColors = {
-  low: 'bg-gray-100 text-gray-800',
-  medium: 'bg-yellow-100 text-yellow-800',
-  high: 'bg-red-100 text-red-800'
+  const getPriorityColor = (score: number) => {
+    if (score >= 0.8) return 'destructive';
+    if (score >= 0.6) return 'default';
+    return 'secondary';
+  };
+
+  return (
+    <Card className="p-4 border border-green-200/30 bg-gradient-to-br from-green-50/80 to-emerald-100/60 hover:shadow-md transition-all duration-300">
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex gap-3 flex-1">
+          <div className="text-2xl">{getActionIcon(actionable.action_type)}</div>
+          <div className="space-y-2 flex-1">
+            <div className="flex items-center gap-2">
+              <h4 className="font-semibold text-navy-dark">{actionable.title}</h4>
+              <Badge variant={getPriorityColor(actionable.priority_score)} className="text-xs">
+                {Math.round(actionable.priority_score * 100)}% match
+              </Badge>
+            </div>
+            <p className="text-sm text-gray-600">{actionable.description}</p>
+            {actionable.ai_reasoning && (
+              <p className="text-xs text-gray-500">
+                AI Insight: {actionable.ai_reasoning.trigger || 'Pattern detected'}
+              </p>
+            )}
+          </div>
+        </div>
+        
+        <div className="flex flex-col gap-2">
+          <Button 
+            onClick={onComplete}
+            size="sm"
+            className="bg-green-500 hover:bg-green-600 text-white"
+          >
+            Do it
+          </Button>
+          <Button 
+            onClick={onDismiss}
+            size="sm"
+            variant="ghost"
+            className="text-gray-500"
+          >
+            Later
+          </Button>
+        </div>
+      </div>
+    </Card>
+  );
 };
 
-const priorityIcons = {
-  low: '🟢',
-  medium: '🟡',
-  high: '🔴'
-};
+export const SmartActionables: React.FC<SmartActionablesProps> = ({ className }) => {
+  const { 
+    actionables, 
+    completeAction, 
+    dismissAction, 
+    generateMore,
+    isLoading 
+  } = useSmartActionables();
 
-export const SmartActionables: React.FC<SmartActionablesProps> = ({ actionables }) => {
-  if (actionables.length === 0) {
+  if (isLoading) {
     return (
-      <div className="text-center py-8">
-        <div className="text-4xl mb-4">🤖</div>
-        <h3 className="text-lg font-semibold text-foreground mb-2">No Smart Actionables</h3>
-        <p className="text-muted-foreground">AI will suggest tasks based on your learning patterns.</p>
+      <div className={`space-y-4 ${className}`}>
+        <div className="flex items-center justify-between">
+          <h3 className="text-lg font-semibold">⚡ Smart Actions</h3>
+          <div className="w-20 h-6 bg-gray-200 animate-pulse rounded"></div>
+        </div>
+        <div className="space-y-3">
+          {Array.from({ length: 3 }).map((_, i) => (
+            <Card key={i} className="p-4 animate-pulse">
+              <div className="flex gap-3">
+                <div className="w-8 h-8 bg-gray-200 rounded"></div>
+                <div className="space-y-2 flex-1">
+                  <div className="h-4 bg-gray-200 rounded w-3/4"></div>
+                  <div className="h-3 bg-gray-200 rounded w-full"></div>
+                </div>
+              </div>
+            </Card>
+          ))}
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="space-y-3">
-      {actionables.map((actionable) => (
-        <Card key={actionable.id} className="glassmorphism-light hover:glassmorphism transition-all duration-300">
-          <CardContent className="p-3">
-            <div className="flex items-start space-x-3">
-              <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-sm ${priorityColors[actionable.priority]}`}>
-                {priorityIcons[actionable.priority]}
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center space-x-2 mb-1">
-                  <h4 className="font-medium text-foreground text-sm truncate" title={actionable.title}>
-                    {actionable.title}
-                  </h4>
-                  {actionable.aiGenerated && (
-                    <Badge variant="outline" size="sm" className="text-xs">
-                      AI
-                    </Badge>
-                  )}
-                </div>
-                <p className="text-xs text-muted-foreground line-clamp-2 mb-2">
-                  {actionable.description}
-                </p>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-2">
-                    <Badge variant="outline" size="sm" className="text-xs">
-                      {actionable.category}
-                    </Badge>
-                    <span className="text-xs text-muted-foreground">
-                      ⏱️ {actionable.estimatedTime}
-                    </span>
-                  </div>
-                  <Button variant="actionable" size="sm" className="text-xs">
-                    Start
-                  </Button>
-                </div>
-              </div>
+    <div className={`space-y-4 ${className}`}>
+      <div className="flex items-center justify-between">
+        <h3 className="text-lg font-semibold flex items-center gap-2">
+          <span>⚡</span> Smart Actions
+        </h3>
+        <div className="flex items-center gap-2">
+          <Badge variant="outline" className="text-xs">
+            {actionables.length} suggestions
+          </Badge>
+          <Button 
+            onClick={generateMore}
+            size="sm"
+            variant="ghost"
+            className="text-green-600 hover:text-green-700"
+          >
+            Refresh
+          </Button>
+        </div>
+      </div>
+      
+      <p className="text-sm text-gray-600">
+        AI-generated task suggestions based on your bookmarks and learning patterns.
+      </p>
+      
+      <div className="space-y-3">
+        {actionables.length === 0 ? (
+          <Card className="p-6 text-center border-dashed border-2 border-gray-200">
+            <div className="space-y-2">
+              <div className="text-2xl">🎯</div>
+              <p className="text-gray-600">No smart actions available right now.</p>
+              <p className="text-sm text-gray-500">
+                Keep using Brain Spark and we'll suggest helpful actions based on your patterns.
+              </p>
+              <Button 
+                onClick={generateMore}
+                variant="outline"
+                size="sm"
+                className="mt-2"
+              >
+                Check for suggestions
+              </Button>
             </div>
-          </CardContent>
-        </Card>
-      ))}
+          </Card>
+        ) : (
+          actionables.map(actionable => (
+            <ActionableCard
+              key={actionable.id}
+              actionable={actionable}
+              onComplete={() => completeAction(actionable.id)}
+              onDismiss={() => dismissAction(actionable.id)}
+            />
+          ))
+        )}
+      </div>
     </div>
   );
 };

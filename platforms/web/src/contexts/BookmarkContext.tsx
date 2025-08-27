@@ -98,8 +98,11 @@ interface BookmarkContextType {
   state: BookmarkState;
   fetchBookmarks: () => Promise<void>;
   createBookmark: (bookmark: Omit<Bookmark, 'id' | 'created_at' | 'updated_at'>) => Promise<void>;
+  addBookmark: (bookmark: Omit<Bookmark, 'id' | 'created_at' | 'updated_at'>) => Promise<void>;
   updateBookmark: (id: string, updates: Partial<Bookmark>) => Promise<void>;
   deleteBookmark: (id: string) => Promise<void>;
+  restoreBookmark: (id: string) => Promise<void>;
+  exportBookmarks: (format?: 'json' | 'csv' | 'html') => Promise<Blob>;
   fetchCollections: () => Promise<void>;
   createCollection: (collection: Omit<Collection, 'id' | 'created_at' | 'updated_at'>) => Promise<void>;
   updateCollection: (id: string, updates: Partial<Collection>) => Promise<void>;
@@ -107,6 +110,7 @@ interface BookmarkContextType {
   setSelectedBookmarks: (ids: string[]) => void;
   toggleBookmarkSelection: (id: string) => void;
   setSearchFilters: (filters: SearchFilters) => void;
+  isLoading: boolean;
 }
 
 const BookmarkContext = createContext<BookmarkContextType | undefined>(undefined);
@@ -333,12 +337,68 @@ export const BookmarkProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     dispatch({ type: 'SET_SEARCH_FILTERS', payload: filters });
   };
 
+  // Add alias for createBookmark to match interface
+  const addBookmark = createBookmark;
+
+  // Restore a deleted bookmark (placeholder implementation)
+  const restoreBookmark = async (id: string) => {
+    // TODO: Implement restore functionality when soft deletes are added
+    console.warn('Restore bookmark not yet implemented:', id);
+  };
+
+  // Export bookmarks in various formats
+  const exportBookmarks = async (format: 'json' | 'csv' | 'html' = 'json'): Promise<Blob> => {
+    try {
+      const bookmarks = state.bookmarks;
+      
+      switch (format) {
+        case 'json':
+          const jsonData = JSON.stringify(bookmarks, null, 2);
+          return new Blob([jsonData], { type: 'application/json' });
+        
+        case 'csv':
+          const csvHeader = 'Title,URL,Description,Tags,Created At\n';
+          const csvRows = bookmarks.map(b => 
+            `"${b.title}","${b.url}","${b.description || ''}","${b.tags?.join(';') || ''}","${b.created_at}"`
+          ).join('\n');
+          const csvData = csvHeader + csvRows;
+          return new Blob([csvData], { type: 'text/csv' });
+        
+        case 'html':
+          const htmlData = `
+            <!DOCTYPE html>
+            <html>
+            <head><title>Brain Spark Bookmarks</title></head>
+            <body>
+              <h1>Brain Spark Bookmarks</h1>
+              <ul>
+                ${bookmarks.map(b => 
+                  `<li><a href="${b.url}">${b.title}</a>${b.description ? ` - ${b.description}` : ''}</li>`
+                ).join('')}
+              </ul>
+            </body>
+            </html>
+          `;
+          return new Blob([htmlData], { type: 'text/html' });
+        
+        default:
+          throw new Error(`Unsupported export format: ${format}`);
+      }
+    } catch (error) {
+      dispatch({ type: 'SET_ERROR', payload: (error as Error).message });
+      throw error;
+    }
+  };
+
   const value = {
     state,
     fetchBookmarks,
     createBookmark,
+    addBookmark,
     updateBookmark,
     deleteBookmark,
+    restoreBookmark,
+    exportBookmarks,
     fetchCollections,
     createCollection,
     updateCollection,
@@ -346,6 +406,7 @@ export const BookmarkProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setSelectedBookmarks,
     toggleBookmarkSelection,
     setSearchFilters,
+    isLoading: state.loading,
   };
 
   return (

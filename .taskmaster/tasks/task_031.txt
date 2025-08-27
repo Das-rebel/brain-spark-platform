@@ -1,49 +1,11 @@
 # Task ID: 31
-# Title: Implement Brain Spark Design System Foundation
-# Status: done
+# Title: Create LearningPath detailed screen
+# Status: pending
 # Dependencies: None
-# Priority: high
-# Description: Create comprehensive design system with Brain Spark color palette, glassmorphism effects, typography, and component architecture
+# Priority: medium
+# Description: Create LearningPath detailed screen with lessons, progress tracking, and completion functionality
 # Details:
-Establish design system with primary pink (#e91e63), secondary pink (#f8c8d4), navy dark (#2c3e50), sage green (#7c9885), actionable green (#059669). Implement glassmorphism utility classes with backdrop-blur-sm/md/lg effects. Create CSS/styled-components for floating animations (4s ease-in-out), typography system using SF Pro/Segoe UI/Roboto with sizes XS(10px) to 7XL, weights 300-700, and 16px grid spacing system. Build base component architecture with consistent theming.
+
 
 # Test Strategy:
-Visual regression testing for color consistency, responsive design testing across viewports, accessibility testing for contrast ratios, component storybook development
-
-# Subtasks:
-## 1. Implement Brain Spark Color Palette and Theme Configuration [done]
-### Dependencies: None
-### Description: Create comprehensive color system with Brain Spark branded colors including primary pink (#e91e63), secondary pink (#f8c8d4), navy dark (#2c3e50), sage green (#7c9885), and actionable green (#059669)
-### Details:
-Define color palette constants, implement theme configuration object, create color utility functions, set up light/dark theme variants, establish semantic color mapping (primary, secondary, accent, neutral, success, warning, error), and implement theme context provider for runtime theme switching
-
-## 2. Create Glassmorphism Utility Classes and Effects [done]
-### Dependencies: 31.1
-### Description: Implement glassmorphism design effects with backdrop blur utilities and translucent backgrounds
-### Details:
-Create CSS utility classes for backdrop-blur-sm/md/lg effects, implement translucent background overlays with proper alpha transparency, add glass morphism card components, create floating glass effect mixins, implement hover and focus states for glass elements, and ensure cross-browser compatibility for backdrop-filter property
-
-## 3. Establish Typography System with Font Stacks and Sizing [done]
-### Dependencies: 31.1
-### Description: Create comprehensive typography system using SF Pro/Segoe UI/Roboto font stack with standardized sizing from XS (10px) to 7XL
-### Details:
-Define font family hierarchy (SF Pro Display, SF Pro Text, Segoe UI, Roboto as fallbacks), implement font size scale from XS (10px) to 7XL, create font weight scale (300-700), establish line height ratios, implement responsive typography with fluid scaling, create text utility classes, and add font loading optimization
-
-## 4. Implement Grid Spacing and Layout System [done]
-### Dependencies: 31.1
-### Description: Create 16px-based grid system with consistent spacing utilities and layout components
-### Details:
-Establish 16px base grid unit, create spacing scale (4px, 8px, 16px, 24px, 32px, 48px, 64px), implement margin and padding utilities, create responsive breakpoint system, build flexible grid and flexbox layout utilities, add container and wrapper components with max-widths, and implement responsive spacing modifiers
-
-## 5. Build Base Component Architecture and Theming Infrastructure [done]
-### Dependencies: 31.1, 31.2, 31.3, 31.4
-### Description: Establish foundational component architecture with consistent theming system and prop interfaces
-### Details:
-Create base component interfaces and prop types, implement theme provider context, build styled-components/CSS-in-JS infrastructure, create component variant system, establish consistent API patterns across components, implement animation and transition utilities (4s ease-in-out floating animations), and create component composition patterns
-
-## 6. Setup CSS Custom Properties and Design Tokens [done]
-### Dependencies: 31.1, 31.2, 31.3, 31.4
-### Description: Implement CSS custom properties system with design tokens for maintainable theming
-### Details:
-Convert design system values to CSS custom properties, create design token structure (color, spacing, typography, shadows, borders), implement CSS custom property fallbacks, create token generation system, establish naming conventions for CSS variables, implement CSS custom property based theme switching, and create documentation for design tokens usage
 
