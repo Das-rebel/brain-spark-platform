@@ -1,0 +1,177 @@
+/* Glassmorphism Gradient System */
+/* Based on Figma design analysis for Brain Spark Platform */
+
+:root {
+  /* Primary gradient colors */
+  --gradient-primary-start: #667eea;
+  --gradient-primary-end: #764ba2;
+  
+  /* Secondary gradient colors */
+  --gradient-secondary-start: #f093fb;
+  --gradient-secondary-end: #f5576c;
+  
+  /* Accent gradient colors */
+  --gradient-accent-start: #4facfe;
+  --gradient-accent-end: #00f2fe;
+  
+  /* Warm gradient colors */
+  --gradient-warm-start: #fa709a;
+  --gradient-warm-end: #fee140;
+  
+  /* Cool gradient colors */
+  --gradient-cool-start: #a8edea;
+  --gradient-cool-end: #fed6e3;
+  
+  /* Glassmorphism background colors */
+  --glass-bg-primary: rgba(255, 255, 255, 0.1);
+  --glass-bg-secondary: rgba(255, 255, 255, 0.05);
+  --glass-bg-elevated: rgba(255, 255, 255, 0.15);
+  
+  /* Border colors */
+  --glass-border-primary: rgba(255, 255, 255, 0.2);
+  --glass-border-secondary: rgba(255, 255, 255, 0.1);
+  
+  /* Shadow colors */
+  --glass-shadow-primary: rgba(0, 0, 0, 0.1);
+  --glass-shadow-secondary: rgba(255, 255, 255, 0.1);
+}
+
+/* Main background gradients */
+.bg-gradient-primary {
+  background: linear-gradient(135deg, var(--gradient-primary-start) 0%, var(--gradient-primary-end) 100%);
+}
+
+.bg-gradient-secondary {
+  background: linear-gradient(135deg, var(--gradient-secondary-start) 0%, var(--gradient-secondary-end) 100%);
+}
+
+.bg-gradient-accent {
+  background: linear-gradient(135deg, var(--gradient-accent-start) 0%, var(--gradient-accent-end) 100%);
+}
+
+.bg-gradient-warm {
+  background: linear-gradient(135deg, var(--gradient-warm-start) 0%, var(--gradient-warm-end) 100%);
+}
+
+.bg-gradient-cool {
+  background: linear-gradient(135deg, var(--gradient-cool-start) 0%, var(--gradient-cool-end) 100%);
+}
+
+/* Diagonal gradients */
+.bg-gradient-diagonal-primary {
+  background: linear-gradient(45deg, var(--gradient-primary-start) 0%, var(--gradient-primary-end) 100%);
+}
+
+.bg-gradient-diagonal-secondary {
+  background: linear-gradient(45deg, var(--gradient-secondary-start) 0%, var(--gradient-secondary-end) 100%);
+}
+
+/* Radial gradients */
+.bg-gradient-radial-primary {
+  background: radial-gradient(circle at center, var(--gradient-primary-start) 0%, var(--gradient-primary-end) 100%);
+}
+
+.bg-gradient-radial-secondary {
+  background: radial-gradient(circle at center, var(--gradient-secondary-start) 0%, var(--gradient-secondary-end) 100%);
+}
+
+/* Glassmorphism backgrounds */
+.bg-glass-primary {
+  background: var(--glass-bg-primary);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.bg-glass-secondary {
+  background: var(--glass-bg-secondary);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.bg-glass-elevated {
+  background: var(--glass-bg-elevated);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Animated gradients */
+.bg-gradient-animated {
+  background: linear-gradient(-45deg, 
+    var(--gradient-primary-start), 
+    var(--gradient-secondary-start), 
+    var(--gradient-accent-start), 
+    var(--gradient-warm-start)
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Hover effects */
+.bg-gradient-hover {
+  transition: all 0.3s ease;
+}
+
+.bg-gradient-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Glassmorphism card backgrounds */
+.glass-card-primary {
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.1) 0%, 
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border-primary);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.glass-card-secondary {
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.08) 0%, 
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border-secondary);
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Responsive gradients */
+@media (max-width: 768px) {
+  .bg-gradient-primary,
+  .bg-gradient-secondary,
+  .bg-gradient-accent {
+    background-size: 200% 200%;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --glass-bg-primary: rgba(0, 0, 0, 0.2);
+    --glass-bg-secondary: rgba(0, 0, 0, 0.1);
+    --glass-bg-elevated: rgba(0, 0, 0, 0.3);
+    
+    --glass-border-primary: rgba(255, 255, 255, 0.1);
+    --glass-border-secondary: rgba(255, 255, 255, 0.05);
+  }
+}

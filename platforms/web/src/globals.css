@@ -2,6 +2,8 @@
 @import './styles/tokens.css';
 @import './styles/glassmorphism.css';
 @import './styles/animations.css';
+@import './styles/glassmorphism-gradients.css';
+@import './styles/enhanced-shadows.css';
 
 /* Brain Spark Knowledge Management Platform - Global Styles */
 @custom-variant dark (&:is(.dark *));

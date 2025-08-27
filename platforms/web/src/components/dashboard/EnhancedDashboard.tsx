@@ -6,7 +6,11 @@ import { useAuth } from '../../contexts/AuthContext';
 import { LearningStreakEnhanced } from '../learning/LearningStreakEnhanced';
 import { SmartActionablesEnhanced } from '../learning/SmartActionablesEnhanced';
 import { AICompetitiveFeaturesDashboard } from '../ai/AICompetitiveFeaturesDashboard';
+import EnhancedAIFeatures from '../ai/EnhancedAIFeatures';
 import { useBookmarks } from '../../contexts/BookmarkContext';
+import GlassmorphismCard from '../ui/GlassmorphismCard';
+import PlatformIcon from '../ui/PlatformIcon';
+import MicroInteractions from '../ui/MicroInteractions';
 
 export const EnhancedDashboard: React.FC = () => {
   const { user, signOut } = useAuth();
@@ -262,6 +266,80 @@ export const EnhancedDashboard: React.FC = () => {
                 // Handle AI feature actions here
               }}
             />
+            
+            {/* Enhanced AI Features with Glassmorphism */}
+            <div className="mt-8">
+              <EnhancedAIFeatures 
+                bookmarks={bookmarks || []}
+                learningPaths={[]}
+                userId={user.email || 'anonymous'}
+              />
+            </div>
+            
+            {/* Glassmorphism Showcase */}
+            <div className="mt-8">
+              <h3 className="text-lg font-semibold text-gray-800 mb-4">
+                🎨 Glassmorphism Design System
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <GlassmorphismCard variant="default" className="text-center">
+                  <div className="space-y-3">
+                    <div className="text-3xl">✨</div>
+                    <h4 className="font-semibold">Default Glassmorphism</h4>
+                    <p className="text-sm text-gray-600">Subtle transparency with backdrop blur</p>
+                  </div>
+                </GlassmorphismCard>
+                
+                <GlassmorphismCard variant="elevated" className="text-center">
+                  <div className="space-y-3">
+                    <div className="text-3xl">🚀</div>
+                    <h4 className="font-semibold">Elevated Glassmorphism</h4>
+                    <p className="text-sm text-gray-600">Enhanced depth and shadows</p>
+                  </div>
+                </GlassmorphismCard>
+                
+                <GlassmorphismCard variant="subtle" className="text-center">
+                  <div className="space-y-3">
+                    <div className="text-3xl">💎</div>
+                    <h4 className="font-semibold">Subtle Glassmorphism</h4>
+                    <p className="text-sm text-gray-600">Minimal transparency effect</p>
+                  </div>
+                </GlassmorphismCard>
+              </div>
+            </div>
+            
+            {/* Platform Icons Showcase */}
+            <div className="mt-8">
+              <h3 className="text-lg font-semibold text-gray-800 mb-4">
+                🔗 Platform Icon System
+              </h3>
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                <div className="text-center">
+                  <PlatformIcon platform="twitter" size="lg" variant="glassmorphism" />
+                  <p className="text-xs mt-2">Twitter</p>
+                </div>
+                <div className="text-center">
+                  <PlatformIcon platform="github" size="lg" variant="glassmorphism" />
+                  <p className="text-xs mt-2">GitHub</p>
+                </div>
+                <div className="text-center">
+                  <PlatformIcon platform="reddit" size="lg" variant="glassmorphism" />
+                  <p className="text-xs mt-2">Reddit</p>
+                </div>
+                <div className="text-center">
+                  <PlatformIcon platform="linkedin" size="lg" variant="glassmorphism" />
+                  <p className="text-xs mt-2">LinkedIn</p>
+                </div>
+                <div className="text-center">
+                  <PlatformIcon platform="youtube" size="lg" variant="glassmorphism" />
+                  <p className="text-xs mt-2">YouTube</p>
+                </div>
+                <div className="text-center">
+                  <PlatformIcon platform="medium" size="lg" variant="glassmorphism" />
+                  <p className="text-xs mt-2">Medium</p>
+                </div>
+              </div>
+            </div>
           </div>
         );
 

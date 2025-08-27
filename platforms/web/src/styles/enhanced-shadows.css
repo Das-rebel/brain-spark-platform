@@ -1,0 +1,261 @@
+/* Enhanced Shadow and Depth System */
+/* Based on Figma design analysis for Brain Spark Platform */
+
+:root {
+  /* Shadow color variables */
+  --shadow-color-primary: rgba(0, 0, 0, 0.1);
+  --shadow-color-secondary: rgba(0, 0, 0, 0.08);
+  --shadow-color-tertiary: rgba(0, 0, 0, 0.06);
+  --shadow-color-elevated: rgba(0, 0, 0, 0.15);
+  
+  /* Glassmorphism shadow colors */
+  --glass-shadow-primary: rgba(255, 255, 255, 0.1);
+  --glass-shadow-secondary: rgba(255, 255, 255, 0.05);
+  --glass-shadow-elevated: rgba(255, 255, 255, 0.15);
+  
+  /* Depth layer variables */
+  --depth-1: 0 1px 3px;
+  --depth-2: 0 4px 6px;
+  --depth-3: 0 10px 15px;
+  --depth-4: 0 20px 25px;
+  --depth-5: 0 25px 50px;
+  --depth-6: 0 35px 60px;
+  
+  /* Blur radius variables */
+  --blur-sm: 4px;
+  --blur-md: 8px;
+  --blur-lg: 16px;
+  --blur-xl: 24px;
+  --blur-2xl: 32px;
+}
+
+/* Base shadow system */
+.shadow-depth-1 {
+  box-shadow: var(--depth-1) var(--shadow-color-primary);
+}
+
+.shadow-depth-2 {
+  box-shadow: var(--depth-2) var(--shadow-color-primary);
+}
+
+.shadow-depth-3 {
+  box-shadow: var(--depth-3) var(--shadow-color-primary);
+}
+
+.shadow-depth-4 {
+  box-shadow: var(--depth-4) var(--shadow-color-primary);
+}
+
+.shadow-depth-5 {
+  box-shadow: var(--depth-5) var(--shadow-color-primary);
+}
+
+.shadow-depth-6 {
+  box-shadow: var(--depth-6) var(--shadow-color-primary);
+}
+
+/* Glassmorphism shadows */
+.shadow-glass-primary {
+  box-shadow: 
+    0 8px 32px var(--glass-shadow-primary),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.shadow-glass-secondary {
+  box-shadow: 
+    0 4px 16px var(--glass-shadow-secondary),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.shadow-glass-elevated {
+  box-shadow: 
+    0 12px 40px var(--glass-shadow-elevated),
+    0 4px 16px var(--shadow-color-primary),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Layered shadows for depth */
+.shadow-layered-1 {
+  box-shadow: 
+    0 1px 3px var(--shadow-color-tertiary),
+    0 1px 2px var(--shadow-color-secondary);
+}
+
+.shadow-layered-2 {
+  box-shadow: 
+    0 1px 3px var(--shadow-color-tertiary),
+    0 4px 6px var(--shadow-color-secondary),
+    0 2px 4px var(--shadow-color-primary);
+}
+
+.shadow-layered-3 {
+  box-shadow: 
+    0 1px 3px var(--shadow-color-tertiary),
+    0 10px 15px var(--shadow-color-secondary),
+    0 4px 6px var(--shadow-color-primary);
+}
+
+.shadow-layered-4 {
+  box-shadow: 
+    0 1px 3px var(--shadow-color-tertiary),
+    0 20px 25px var(--shadow-color-secondary),
+    0 10px 15px var(--shadow-color-primary);
+}
+
+/* Hover shadow effects */
+.shadow-hover-lift {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.shadow-hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--depth-5) var(--shadow-color-elevated);
+}
+
+.shadow-hover-glow {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.shadow-hover-glow:hover {
+  box-shadow: 
+    0 0 20px var(--glass-shadow-primary),
+    0 0 40px var(--glass-shadow-secondary);
+}
+
+/* Focus shadows for accessibility */
+.shadow-focus-primary {
+  transition: box-shadow 0.2s ease;
+}
+
+.shadow-focus-primary:focus {
+  outline: none;
+  box-shadow: 
+    0 0 0 3px rgba(59, 130, 246, 0.5),
+    var(--depth-2) var(--shadow-color-primary);
+}
+
+.shadow-focus-glass {
+  transition: box-shadow 0.2s ease;
+}
+
+.shadow-focus-glass:focus {
+  outline: none;
+  box-shadow: 
+    0 0 0 3px rgba(255, 255, 255, 0.3),
+    var(--depth-2) var(--glass-shadow-primary);
+}
+
+/* Interactive shadow states */
+.shadow-interactive {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.shadow-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--depth-4) var(--shadow-color-primary);
+}
+
+.shadow-interactive:active {
+  transform: translateY(0);
+  box-shadow: var(--depth-2) var(--shadow-color-primary);
+}
+
+/* Card-specific shadows */
+.shadow-card-default {
+  box-shadow: var(--depth-2) var(--shadow-color-primary);
+}
+
+.shadow-card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.shadow-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--depth-4) var(--shadow-color-elevated);
+}
+
+.shadow-card-elevated {
+  box-shadow: var(--depth-4) var(--shadow-color-elevated);
+}
+
+/* Button shadows */
+.shadow-button-primary {
+  box-shadow: var(--depth-1) var(--shadow-color-primary);
+  transition: all 0.2s ease;
+}
+
+.shadow-button-primary:hover {
+  box-shadow: var(--depth-2) var(--shadow-color-primary);
+}
+
+.shadow-button-primary:active {
+  box-shadow: var(--depth-1) var(--shadow-color-primary);
+  transform: translateY(1px);
+}
+
+/* Modal and overlay shadows */
+.shadow-modal {
+  box-shadow: var(--depth-6) var(--shadow-color-elevated);
+}
+
+.shadow-overlay {
+  box-shadow: var(--depth-5) var(--shadow-color-primary);
+}
+
+/* Responsive shadows */
+@media (max-width: 768px) {
+  .shadow-depth-4,
+  .shadow-depth-5,
+  .shadow-depth-6 {
+    box-shadow: var(--depth-3) var(--shadow-color-primary);
+  }
+  
+  .shadow-layered-4 {
+    box-shadow: var(--depth-3) var(--shadow-color-primary);
+  }
+}
+
+/* Dark mode shadow adjustments */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --shadow-color-primary: rgba(0, 0, 0, 0.3);
+    --shadow-color-secondary: rgba(0, 0, 0, 0.25);
+    --shadow-color-tertiary: rgba(0, 0, 0, 0.2);
+    --shadow-color-elevated: rgba(0, 0, 0, 0.4);
+    
+    --glass-shadow-primary: rgba(255, 255, 255, 0.05);
+    --glass-shadow-secondary: rgba(255, 255, 255, 0.03);
+    --glass-shadow-elevated: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* Animation keyframes for shadow transitions */
+@keyframes shadowFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    box-shadow: var(--depth-2) var(--shadow-color-primary);
+  }
+}
+
+.shadow-animate-fade-in {
+  animation: shadowFadeIn 0.3s ease-out;
+}
+
+@keyframes shadowPulse {
+  0%, 100% {
+    box-shadow: var(--depth-2) var(--shadow-color-primary);
+  }
+  50% {
+    box-shadow: var(--depth-4) var(--shadow-color-elevated);
+  }
+}
+
+.shadow-animate-pulse {
+  animation: shadowPulse 2s ease-in-out infinite;
+}
