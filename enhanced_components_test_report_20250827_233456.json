@@ -1,0 +1,134 @@
+{
+  "test_summary": {
+    "total_tests": 19,
+    "passed": 12,
+    "failed": 1,
+    "skipped": 6,
+    "success_rate": 63.16,
+    "duration_seconds": 4.38,
+    "start_time": "2025-08-27T23:34:51.769622",
+    "end_time": "2025-08-27T23:34:56.148201"
+  },
+  "test_results": [
+    {
+      "timestamp": "23:34:51",
+      "test": "Server Connectivity",
+      "status": "\u2705 PASS",
+      "details": "Status: 200"
+    },
+    {
+      "timestamp": "23:34:51",
+      "test": "Showcase Button Presence",
+      "status": "\u274c FAIL",
+      "details": "Button not found"
+    },
+    {
+      "timestamp": "23:34:51",
+      "test": "Showcase Route Test",
+      "status": "\u26a0\ufe0f INFO",
+      "details": "Requires JavaScript execution"
+    },
+    {
+      "timestamp": "23:34:51",
+      "test": "CSS File: /src/styles/glassmorphism-gradients.css",
+      "status": "\u2705 PASS",
+      "details": "File accessible"
+    },
+    {
+      "timestamp": "23:34:51",
+      "test": "CSS File: /src/styles/enhanced-shadows.css",
+      "status": "\u2705 PASS",
+      "details": "File accessible"
+    },
+    {
+      "timestamp": "23:34:51",
+      "test": "Visual Element: backdrop-blur",
+      "status": "\u26a0\ufe0f INFO",
+      "details": "Not found (may be in CSS)"
+    },
+    {
+      "timestamp": "23:34:51",
+      "test": "Visual Element: bg-white/",
+      "status": "\u26a0\ufe0f INFO",
+      "details": "Not found (may be in CSS)"
+    },
+    {
+      "timestamp": "23:34:51",
+      "test": "Visual Element: border-white/",
+      "status": "\u26a0\ufe0f INFO",
+      "details": "Not found (may be in CSS)"
+    },
+    {
+      "timestamp": "23:34:51",
+      "test": "Visual Element: shadow-glass",
+      "status": "\u26a0\ufe0f INFO",
+      "details": "Not found (may be in CSS)"
+    },
+    {
+      "timestamp": "23:34:51",
+      "test": "Platform Icon Component",
+      "status": "\u26a0\ufe0f INFO",
+      "details": "Component not found in HTML"
+    },
+    {
+      "timestamp": "23:34:51",
+      "test": "File Exists: platforms/web/src/components/ui/GlassmorphismCard.tsx",
+      "status": "\u2705 PASS",
+      "details": "Size: 2516 bytes"
+    },
+    {
+      "timestamp": "23:34:51",
+      "test": "File Exists: platforms/web/src/components/ui/PlatformIcon.tsx",
+      "status": "\u2705 PASS",
+      "details": "Size: 4588 bytes"
+    },
+    {
+      "timestamp": "23:34:51",
+      "test": "File Exists: platforms/web/src/components/ui/MicroInteractions.tsx",
+      "status": "\u2705 PASS",
+      "details": "Size: 4616 bytes"
+    },
+    {
+      "timestamp": "23:34:51",
+      "test": "File Exists: platforms/web/src/components/ai/EnhancedAIFeatures.tsx",
+      "status": "\u2705 PASS",
+      "details": "Size: 10273 bytes"
+    },
+    {
+      "timestamp": "23:34:51",
+      "test": "File Exists: platforms/web/src/components/ui/ComponentShowcase.tsx",
+      "status": "\u2705 PASS",
+      "details": "Size: 11255 bytes"
+    },
+    {
+      "timestamp": "23:34:51",
+      "test": "File Exists: platforms/web/src/styles/glassmorphism-gradients.css",
+      "status": "\u2705 PASS",
+      "details": "Size: 4734 bytes"
+    },
+    {
+      "timestamp": "23:34:51",
+      "test": "File Exists: platforms/web/src/styles/enhanced-shadows.css",
+      "status": "\u2705 PASS",
+      "details": "Size: 6018 bytes"
+    },
+    {
+      "timestamp": "23:34:52",
+      "test": "TypeScript Compilation",
+      "status": "\u2705 PASS",
+      "details": "No compilation errors"
+    },
+    {
+      "timestamp": "23:34:56",
+      "test": "Build Process",
+      "status": "\u2705 PASS",
+      "details": "Build successful"
+    }
+  ],
+  "recommendations": [
+    "\ud83d\udd34 Critical: Fix failed tests before proceeding",
+    "\ud83d\udd34 Check server connectivity and component compilation",
+    "\ud83d\udfe2 Success: Core components are working correctly",
+    "\ud83d\udfe2 Ready for visual testing in browser"
+  ]
+}
