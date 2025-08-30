@@ -3,6 +3,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { Card, CardContent } from '../ui/Card/Card';
+import GlassmorphismCard from '../ui/GlassmorphismCard';
 import { Button } from '../ui/Button/Button';
 import { Input } from '../ui/Input/Input';
 
@@ -202,8 +203,7 @@ export const AIChatInterface: React.FC<AIChatInterfaceProps> = ({
             className={`flex ${message.sender === 'user' ? 'justify-end' : 'justify-start'}`}
           >
             <div className={`max-w-[80%] ${message.sender === 'user' ? 'order-2' : 'order-1'}`}>
-              <Card
-                variant="glassmorphism"
+              <GlassmorphismCard
                 className={`${
                   message.sender === 'user'
                     ? 'bg-primary/10 border-primary/20'
@@ -274,7 +274,7 @@ export const AIChatInterface: React.FC<AIChatInterfaceProps> = ({
                     </div>
                   )}
                 </CardContent>
-              </Card>
+              </GlassmorphismCard>
             </div>
           </div>
         ))}
@@ -282,7 +282,7 @@ export const AIChatInterface: React.FC<AIChatInterfaceProps> = ({
         {/* Typing Indicator */}
         {isTyping && (
           <div className="flex justify-start">
-            <Card variant="glassmorphism" className="bg-muted/50 border-border">
+            <GlassmorphismCard className="bg-muted/50 border-border">
               <CardContent className="p-4">
                 <div className="flex items-center space-x-2">
                   <div className="flex space-x-1">
@@ -293,7 +293,7 @@ export const AIChatInterface: React.FC<AIChatInterfaceProps> = ({
                   <span className="text-sm text-muted-foreground">AI is thinking...</span>
                 </div>
               </CardContent>
-            </Card>
+            </GlassmorphismCard>
           </div>
         )}
 

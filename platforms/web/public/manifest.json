@@ -1,14 +1,14 @@
 {
-  "name": "Brain Spark - Knowledge Management Platform",
+  "name": "Brain Spark - AI Knowledge Management",
   "short_name": "Brain Spark",
-  "description": "Your intelligent bookmark and knowledge management system with AI-powered features",
+  "description": "Intelligent knowledge management platform with AI-powered learning and organization",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#fef3c7",
-  "theme_color": "#84cc16",
+  "background_color": "#ffffff",
+  "theme_color": "#6366f1",
   "orientation": "portrait-primary",
   "scope": "/",
-  "lang": "en",
+  "lang": "en-US",
   "dir": "ltr",
   "categories": ["productivity", "education", "utilities"],
   "icons": [
@@ -63,111 +63,54 @@
   ],
   "shortcuts": [
     {
-      "name": "Add Bookmark",
-      "short_name": "Add",
-      "description": "Quickly add a new bookmark",
-      "url": "/bookmarks/add",
+      "name": "Quick Capture",
+      "short_name": "Capture",
+      "description": "Quickly capture a new bookmark or note",
+      "url": "/?action=capture",
       "icons": [
         {
-          "src": "/icons/add-bookmark-96x96.png",
-          "sizes": "96x96",
-          "type": "image/png"
+          "src": "/icons/quick-capture-96x96.png",
+          "sizes": "96x96"
         }
       ]
     },
     {
       "name": "Search",
       "short_name": "Search",
-      "description": "Search your bookmarks",
-      "url": "/search",
+      "description": "Search through your knowledge base",
+      "url": "/search-enhanced",
       "icons": [
         {
           "src": "/icons/search-96x96.png",
-          "sizes": "96x96",
-          "type": "image/png"
+          "sizes": "96x96"
         }
       ]
     },
     {
-      "name": "Analytics",
-      "short_name": "Analytics",
-      "description": "View your learning analytics",
-      "url": "/analytics",
+      "name": "AI Training",
+      "short_name": "AI",
+      "description": "Train and optimize your AI models",
+      "url": "/ai-training",
       "icons": [
         {
-          "src": "/icons/analytics-96x96.png",
-          "sizes": "96x96",
-          "type": "image/png"
+          "src": "/icons/ai-training-96x96.png",
+          "sizes": "96x96"
         }
       ]
     }
   ],
   "screenshots": [
     {
-      "src": "/screenshots/desktop-1.png",
+      "src": "/screenshots/dashboard-mobile.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "label": "Brain Spark Dashboard on Mobile"
+    },
+    {
+      "src": "/screenshots/dashboard-desktop.png",
       "sizes": "1280x720",
       "type": "image/png",
-      "form_factor": "wide",
-      "label": "Brain Spark Dashboard"
-    },
-    {
-      "src": "/screenshots/mobile-1.png",
-      "sizes": "390x844",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "Mobile Dashboard"
-    },
-    {
-      "src": "/screenshots/mobile-2.png",
-      "sizes": "390x844",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "Mobile Search"
+      "label": "Brain Spark Dashboard on Desktop"
     }
-  ],
-  "related_applications": [],
-  "prefer_related_applications": false,
-  "edge_side_panel": {
-    "preferred_width": 400
-  },
-  "launch_handler": {
-    "client_mode": "focus-existing"
-  },
-  "handle_links": "preferred",
-  "capture_links": "existing-client-navigate",
-  "file_handlers": [
-    {
-      "action": "/import",
-      "accept": {
-        "text/html": [".html", ".htm"],
-        "application/json": [".json"],
-        "text/plain": [".txt"]
-      }
-    }
-  ],
-  "protocol_handlers": [
-    {
-      "protocol": "web+bookmark",
-      "url": "/import?url=%s"
-    }
-  ],
-  "share_target": {
-    "action": "/share",
-    "method": "POST",
-    "enctype": "multipart/form-data",
-    "params": {
-      "title": "title",
-      "text": "text",
-      "url": "url"
-    }
-  },
-  "permissions": [
-    "notifications",
-    "storage"
-  ],
-  "features": [
-    "cross-origin-isolated",
-    "payment",
-    "web-share"
   ]
 }

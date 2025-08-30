@@ -1,0 +1,80 @@
+{
+  "name": "brain-spark-web",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "platforms/web/src",
+  "projectType": "application",
+  "tags": ["platform:web", "type:app"],
+  "targets": {
+    "build": {
+      "executor": "@nx/vite:build",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "platforms/web/dist"
+      },
+      "configurations": {
+        "development": {
+          "mode": "development"
+        },
+        "production": {
+          "mode": "production",
+          "fileReplacements": [
+            {
+              "replace": "platforms/web/src/environments/environment.ts",
+              "with": "platforms/web/src/environments/environment.prod.ts"
+            }
+          ]
+        }
+      }
+    },
+    "serve": {
+      "executor": "@nx/vite:dev-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "brain-spark-web:build"
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "brain-spark-web:build:development",
+          "hmr": true
+        },
+        "production": {
+          "buildTarget": "brain-spark-web:build:production",
+          "hmr": false
+        }
+      }
+    },
+    "preview": {
+      "executor": "@nx/vite:preview-server",
+      "options": {
+        "buildTarget": "brain-spark-web:build"
+      }
+    },
+    "test": {
+      "executor": "@nx/vite:test",
+      "outputs": ["{projectRoot}/coverage"],
+      "options": {
+        "passWithNoTests": true
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": ["platforms/web/**/*.{ts,tsx,js,jsx}"]
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cd platforms/web && npx tsc --noEmit"
+      }
+    },
+    "bundle-analyze": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cd platforms/web && npm run build:analyze"
+      }
+    }
+  }
+}

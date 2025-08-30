@@ -14,6 +14,19 @@ export { Input, type InputProps } from './Input/Input';
 export { Dropdown } from './Dropdown';
 export { Modal } from './Modal';
 
+// Additional UI Components
+export { Spinner, type SpinnerProps } from './Spinner';
+export { default as GlassmorphismCard } from './GlassmorphismCard';
+export { Tabs, TabsList, TabsTrigger, TabsContent } from './tabs';
+export { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from './sheet';
+export { Alert, AlertDescription } from './alert';
+export { Progress } from './progress';
+export { Pagination } from './Pagination';
+export { Toast, ToastContainer, type ToastProps } from './Toast';
+export { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './select';
+export { Checkbox } from './Checkbox';
+export { Textarea } from './textarea';
+
 // Layout Components - Placeholder exports for future implementation
 export type ContainerProps = any;
 export type GridProps = any;
@@ -33,11 +46,10 @@ export { Switch, type SwitchProps } from './Switch';
 
 // Feedback Components - Placeholder exports for future implementation
 export type AlertProps = any;
-export { Toast, type ToastProps } from './Toast';
 
 // Navigation Components - Placeholder exports for future implementation
 export type NavLinkProps = any;
-export { Breadcrumb, type BreadcrumbProps } from './breadcrumb';
+export { Breadcrumb } from './breadcrumb';
 
 // Component Types
 export type ComponentSize = 'sm' | 'md' | 'lg';

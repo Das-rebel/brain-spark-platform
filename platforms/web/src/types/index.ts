@@ -12,25 +12,30 @@ export interface UserProfile {
 export interface Bookmark {
   id: string;
   user_id: string;
+  collection_id: string | null;
   url: string;
   title: string;
-  description?: string | null;
+  description: string | null;
+  content: string | null;
+  excerpt: string | null;
+  metadata: Record<string, any>; // JSONB
   tags: string[];
-  category?: string;
-  thumbnail_url?: string | null;
-  content?: string | null;
-  is_thread: boolean;
-  thread_id?: string | null;
-  metadata?: {
-    word_count?: number;
-    reading_time?: number;
-    domain?: string;
-    author?: string;
-    published_date?: string;
-    content_type?: SearchContentType;
-    language?: string;
-    extracted_entities?: string[];
-  };
+  source_platform: string | null;
+  platform_id: string | null;
+  author_name: string | null;
+  author_url: string | null;
+  published_at: string | null;
+  scraped_at: string | null;
+  last_accessed_at: string | null;
+  is_archived: boolean;
+  is_favorite: boolean;
+  is_private: boolean;
+  read_status: 'unread' | 'reading' | 'completed';
+  reading_progress: number;
+  reading_time_minutes: number | null;
+  word_count: number | null;
+  image_url: string | null;
+  favicon_url: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -473,3 +478,106 @@ export interface BookmarkWithMetadata extends Bookmark {
 
 // AI task complexity type
 export type AITaskComplexity = 'light' | 'regular' | 'heavy';
+
+// AI and analytics types
+export interface ContentAnalytics {
+  contentId: string;
+  analyticsType: 'views' | 'engagement' | 'completion';
+  value: number;
+  timestamp: string;
+  metadata?: Record<string, any>;
+}
+
+export interface ContentRecommendation {
+  id: string;
+  contentId: string;
+  recommendationType: 'similar' | 'related' | 'trending' | 'personalized';
+  confidence: number;
+  reason: string;
+  metadata?: Record<string, any>;
+}
+
+export interface CrossPlatformSync {
+  id: string;
+  userId: string;
+  platform: 'web' | 'android' | 'ios';
+  syncType: 'bookmarks' | 'collections' | 'preferences' | 'all';
+  status: 'pending' | 'in_progress' | 'completed' | 'failed';
+  lastSyncAt?: string;
+  errorMessage?: string;
+}
+
+export interface ExportImportData {
+  id: string;
+  userId: string;
+  operation: 'export' | 'import';
+  format: 'json' | 'csv' | 'html' | 'markdown';
+  status: 'pending' | 'in_progress' | 'completed' | 'failed';
+  filePath?: string;
+  errorMessage?: string;
+  createdAt: string;
+}
+
+export interface LearningPath {
+  id: string;
+  userId: string;
+  title: string;
+  description?: string;
+  items: LearningPathItem[];
+  progress: number;
+  estimatedTime: number;
+  difficulty: 'beginner' | 'intermediate' | 'advanced';
+  status: 'draft' | 'active' | 'completed';
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface LearningPathItem {
+  id: string;
+  bookmarkId: string;
+  order: number;
+  estimatedTime: number;
+  completed: boolean;
+  notes?: string;
+}
+
+export interface SmartOrganization {
+  id: string;
+  userId: string;
+  contentId: string;
+  organizationType: 'auto_tag' | 'auto_collection' | 'smart_grouping';
+  confidence: number;
+  appliedRules: string[];
+  createdAt: string;
+}
+
+// User preferences types
+export interface UserPreferences {
+  id: string;
+  userId: string;
+  theme: 'light' | 'dark' | 'system';
+  language: string;
+  timezone: string;
+  emailNotifications: boolean;
+  pushNotifications: boolean;
+  aiSuggestions: boolean;
+  autoSave: boolean;
+  dashboardLayout: Record<string, any>;
+  bookmarkView: 'grid' | 'list' | 'card';
+  itemsPerPage: number;
+}
+
+export interface AIConfiguration {
+  enabled: boolean;
+  model: string;
+  temperature: number;
+  maxTokens: number;
+  features: {
+    autoCategorization: boolean;
+    autoTagging: boolean;
+    contentSummarization: boolean;
+    duplicateDetection: boolean;
+    smartSearch: boolean;
+    recommendations: boolean;
+  };
+}

@@ -1,0 +1,11 @@
+# Task ID: 6
+# Title: Testing & Quality Assurance
+# Status: done
+# Dependencies: None
+# Priority: medium
+# Description: Expand testing to web platform (Jest, Cypress), implement clean testing strategy with database resets, add visual regression testing for Figma compliance, achieve >90% test coverage across all platforms
+# Details:
+Testing expansion: Expand testing to web platform (Jest, Cypress), implement clean testing strategy with database resets, add visual regression testing for Figma compliance, achieve >90% test coverage across all platforms
+
+# Test Strategy:
+

@@ -2,11 +2,11 @@
 /* Implementation based on Figma design specifications */
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Button } from '../ui/button';
-import { Input } from '../ui/input';
+import { Button } from '../ui/Button/Button';
+import { Input } from '../ui/Input/Input';
 import { Textarea } from '../ui/textarea';
-import { Card } from '../ui/card';
-import { Badge } from '../ui/badge';
+import { Card } from '../ui/Card/Card';
+import { Badge } from '../ui/Badge/Badge';
 import { cn } from '../../lib/utils';
 
 interface QuickCaptureModalProps {

@@ -7,7 +7,7 @@ interface CrossPlatformSyncProps {
   onSyncComplete?: (syncResult: CrossPlatformSync) => void;
 }
 
-export const CrossPlatformSync: React.FC<CrossPlatformSyncProps> = ({
+export const CrossPlatformSyncComponent: React.FC<CrossPlatformSyncProps> = ({
   bookmarks,
   onSyncComplete
 }) => {
@@ -356,4 +356,6 @@ export const CrossPlatformSync: React.FC<CrossPlatformSyncProps> = ({
   );
 };
 
-export default CrossPlatformSync;
+export default CrossPlatformSyncComponent;
+// Alias for backward compatibility
+export const CrossPlatformSync = CrossPlatformSyncComponent;

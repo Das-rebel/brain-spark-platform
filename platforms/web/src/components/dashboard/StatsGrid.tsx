@@ -1,5 +1,5 @@
 import React from 'react';
-import { Card } from '@/components/ui/card';
+import { Card } from '@/components/ui/Card/Card';
 import { Progress } from '@/components/ui/progress';
 import { useDashboardStats } from '@/hooks/useDashboardStats';
 import { LearningStreakCard } from './LearningStreakCard';

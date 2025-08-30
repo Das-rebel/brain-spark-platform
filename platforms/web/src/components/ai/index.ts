@@ -6,6 +6,7 @@ export { default as ContentAnalyticsDashboard } from './ContentAnalyticsDashboar
 export { default as CrossPlatformSync } from './CrossPlatformSync';
 export { default as ExportImportData } from './ExportImportData';
 export { default as AICompetitiveFeaturesDashboard } from './AICompetitiveFeaturesDashboard';
+export { default as AITrainingInterface } from './AITrainingInterface';
 
 // Re-export existing AI features
 export { default as AIFeaturesProvider, useAIFeatures } from './AIFeaturesProvider';

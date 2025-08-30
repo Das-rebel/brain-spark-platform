@@ -1,0 +1,11 @@
+# Task ID: 1
+# Title: Figma Design System Validation & Matching
+# Status: done
+# Dependencies: None
+# Priority: high
+# Description: Run comprehensive Figma diff analysis on current web/Android builds to achieve <1% pixel difference for "nearest pixel" match
+# Details:
+Use existing tools: run-diff-pixel.js (Android), parallel_figma_visual_comparison.py (web). Target: <1% pixel difference for "nearest pixel" match. Implement missing glassmorphism effects and animations. Standardize design tokens across platforms.
+
+# Test Strategy:
+

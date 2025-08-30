@@ -2,8 +2,8 @@
 /* Implementation based on Figma design specifications */
 
 import React, { useState, useEffect } from 'react';
-import { Button } from '../ui/button';
-import { Card } from '../ui/card';
+import { Button } from '../ui/Button/Button';
+import { Card } from '../ui/Card/Card';
 import { useTheme } from '../../contexts/ThemeContext';
 
 interface EnhancedHeaderProps {
@@ -99,14 +99,26 @@ export const EnhancedHeader: React.FC<EnhancedHeaderProps> = ({
             <a href="/bookmarks" className="text-foreground hover:text-primary transition-colors font-medium">
               Bookmarks
             </a>
+            <a href="/bookmarks-enhanced" className="text-foreground hover:text-primary transition-colors font-medium bg-gradient-to-r from-emerald-600 to-green-600 bg-clip-text text-transparent">
+              🏷️ Enhanced Manager
+            </a>
             <a href="/collections" className="text-foreground hover:text-primary transition-colors font-medium">
               Collections
             </a>
             <a href="/learning" className="text-foreground hover:text-primary transition-colors font-medium">
               Learning
             </a>
-            <a href="/analytics" className="text-foreground hover:text-primary transition-colors font-medium">
-              Analytics
+            <a href="/analytics" className="text-foreground hover:text-primary transition-colors font-medium bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+              📊 Advanced Analytics
+            </a>
+            <a href="/ai-training" className="text-foreground hover:text-primary transition-colors font-medium bg-gradient-to-r from-pink-600 to-pink-400 bg-clip-text text-transparent">
+              🚀 AI Training
+            </a>
+            <a href="/smart-actions" className="text-foreground hover:text-primary transition-colors font-medium bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+              🧠 Smart Actions
+            </a>
+            <a href="/search-enhanced" className="text-foreground hover:text-primary transition-colors font-medium bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent">
+              🔍 AI Search
             </a>
           </nav>
 

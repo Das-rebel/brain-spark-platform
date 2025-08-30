@@ -99,8 +99,8 @@ export function useRealtime<T extends DatabaseTable>(
   const [isConnected, setIsConnected] = useState(false);
 
   const subscriptionsRef = useRef<Set<RealtimeSubscription>>(new Set());
-  const debounceTimerRef = useRef<NodeJS.Timeout>();
-  const retryCountRef = useRef(0);
+  const debounceTimerRef = useRef<NodeJS.Timeout | undefined>(undefined);
+  const retryCountRef = useRef<number>(0);
 
   // Debounced data update function
   const updateData = useCallback((newData: RealtimePayload<T>[]) => {
@@ -247,7 +247,7 @@ export function usePresence(
   const [isOnline, setIsOnline] = useState(false);
 
   const subscriptionRef = useRef<PresenceSubscription | null>(null);
-  const updateTimerRef = useRef<NodeJS.Timeout>();
+  const updateTimerRef = useRef<NodeJS.Timeout | undefined>(undefined);
 
   // Calculate online users from presence state
   const onlineUsers = useMemo(() => {
@@ -541,7 +541,7 @@ export function useThrottledRealtime<T extends DatabaseTable>(
 ) {
   const realtimeHook = useRealtime(table, options);
   const [throttledData, setThrottledData] = useState(realtimeHook.data);
-  const throttleTimerRef = useRef<NodeJS.Timeout>();
+  const throttleTimerRef = useRef<NodeJS.Timeout | undefined>(undefined);
 
   useEffect(() => {
     if (throttleTimerRef.current) {
@@ -577,7 +577,7 @@ export function useBatchedRealtime<T extends DatabaseTable>(
   const realtimeHook = useRealtime(table, options);
   const [batchedData, setBatchedData] = useState(realtimeHook.data);
   const batchRef = useRef<RealtimePayload<T>[]>([]);
-  const batchTimerRef = useRef<NodeJS.Timeout>();
+  const batchTimerRef = useRef<NodeJS.Timeout | undefined>(undefined);
 
   useEffect(() => {
     const newItems = realtimeHook.data.slice(batchedData.length);
