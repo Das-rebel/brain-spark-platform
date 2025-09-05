@@ -1,0 +1,11 @@
+# Task ID: 12
+# Title: Implement Missing Core Screens
+# Status: pending
+# Dependencies: 11
+# Priority: high
+# Description: Create essential missing screens for complete app functionality
+# Details:
+Implement missing core screens: 1) CollectionsScreen - Manage bookmark collections with CRUD operations; 2) SettingsScreen - User preferences, app configuration, theme selection; 3) ProfileScreen - User profile management, statistics, achievements; 4) BookmarkDetailScreen - Detailed bookmark view with actions and metadata; 5) CreateBookmarkScreen - Add new bookmarks with AI suggestions; 6) LearningPathScreen - AI-powered learning recommendations and progress tracking
+
+# Test Strategy:
+Test each screen functionality, verify navigation flow, ensure proper data binding and state management

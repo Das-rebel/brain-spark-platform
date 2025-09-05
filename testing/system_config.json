@@ -1,0 +1,73 @@
+{
+  "system_info": {
+    "name": "Android Quality-First System",
+    "version": "1.0.0",
+    "deployment_date": "2025-09-02T16:36:40.028814",
+    "project_root": "/Users/Subho/CascadeProjects/brain-spark-platform"
+  },
+  "quality_thresholds": {
+    "figma_compliance": 95.0,
+    "performance": 85.0,
+    "vivo_compatibility": 90.0,
+    "overall_confidence": 92.0
+  },
+  "figma_specifications": {
+    "colors": {
+      "primary_pink": "#e91e63",
+      "secondary_pink": "#f8c8d4",
+      "navy_dark": "#2c3e50",
+      "sage_green": "#7c9885",
+      "actionable_green": "#059669"
+    },
+    "typography": {
+      "primary_font": "Inter",
+      "secondary_font": "Roboto",
+      "font_sizes": [
+        12,
+        14,
+        16,
+        18,
+        20,
+        24,
+        32,
+        48
+      ],
+      "font_weights": [
+        400,
+        500,
+        600,
+        700
+      ]
+    },
+    "spacing": {
+      "grid_size": 16,
+      "margins": [
+        8,
+        16,
+        24,
+        32,
+        48
+      ],
+      "padding": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24
+      ]
+    }
+  },
+  "vivo_device_specs": {
+    "screen_resolution": "1080x2400",
+    "density": "440dpi",
+    "android_version": "13",
+    "ram": "8GB"
+  },
+  "testing_config": {
+    "max_iterations": 10,
+    "target_confidence": 95.0,
+    "screenshot_format": "png",
+    "quality_threshold": 100
+  }
+}

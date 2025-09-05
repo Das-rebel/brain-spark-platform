@@ -1,0 +1,23 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "verbatimModuleSyntax": false,
+    "noEmit": false,
+    "declaration": false,
+    "skipLibCheck": true,
+    "strict": false,
+    "noImplicitAny": false,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noFallthroughCasesInSwitch": false,
+    "noUncheckedSideEffectImports": false,
+    "noImplicitReturns": false,
+    "noImplicitThis": false,
+    "allowImportingTsExtensions": false
+  },
+  "exclude": [
+    "src/**/__tests__/**/*",
+    "src/**/*.{test,spec}.{ts,tsx}",
+    "src/setupTests.ts"
+  ]
+}

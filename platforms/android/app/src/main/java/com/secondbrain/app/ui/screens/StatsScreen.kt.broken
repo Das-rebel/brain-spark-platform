@@ -1,0 +1,484 @@
+package com.secondbrain.app.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.secondbrain.app.ui.components.GlassProgressIndicator
+
+@Composable
+fun StatsScreen(
+    modifier: Modifier = Modifier
+) {
+    // Sample analytics data
+    val weeklyStats = listOf(
+        StatItem("Bookmarks Added", "47", "+12%", Icons.Default.Bookmark, Color(0xFFE91E63)),
+        StatItem("Learning Hours", "23.5", "+8%", Icons.Default.School, Color(0xFF7C9885)),
+        StatItem("Articles Read", "31", "+15%", Icons.Default.Article, Color(0xFF2196F3)),
+        StatItem("Tasks Completed", "18", "+22%", Icons.Default.CheckCircle, Color(0xFF059669))
+    )
+    
+    val achievements = listOf(
+        Achievement("Learning Streak", "7 days", Icons.Default.Whatshot, Color(0xFFFF9800), true),
+        Achievement("Knowledge Explorer", "50 bookmarks", Icons.Default.Explore, Color(0xFF9C27B0), true),
+        Achievement("Speed Reader", "100 articles", Icons.Default.Speed, Color(0xFF2196F3), false),
+        Achievement("Task Master", "100 tasks", Icons.Default.EmojiEvents, Color(0xFFFFD700), false)
+    )
+    
+    val learningPaths = listOf(
+        LearningProgress("React Advanced", 0.75f, Color(0xFF61DAFB)),
+        LearningProgress("System Design", 0.45f, Color(0xFFFF6B35)),
+        LearningProgress("Machine Learning", 0.30f, Color(0xFF4CAF50)),
+        LearningProgress("UI/UX Design", 0.85f, Color(0xFFE91E63))
+    )
+    
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .background(Color(0xFFF8F9FA))
+    ) {
+        // Glassmorphism header
+        Card(
+            height = 80.dp,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(16.dp)
+            ) {
+                Icon(
+                    Icons.Default.Analytics,
+                    contentDescription = "Analytics",
+                    tint = Color(0xFF2196F3),
+                    modifier = Modifier.size(24.dp)
+                )
+                Spacer(modifier = Modifier.width(12.dp))
+                Text(
+                    text = "Analytics Dashboard",
+                    fontSize = 18.sp,
+fontWeight = FontWeight.Medium,
+                    color = Color(0xFF1A1A1A)
+                )
+            }
+        }
+        
+        LazyColumn(
+            contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(20.dp)
+        ) {
+            // Weekly Stats Cards
+            item {
+                Text(
+                    text = "This Week",
+                    fontSize = 16.sp,
+fontWeight = FontWeight.Medium,
+                    color = Color(0xFF1A1A1A),
+                    modifier = Modifier.padding(bottom = 12.dp)
+                )
+                
+                LazyRow(
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    items(weeklyStats) { stat ->
+                        StatCard(stat = stat)
+                    }
+                }
+            }
+            
+            // Learning Progress Section
+            item {
+                Text(
+                    text = "Learning Progress",
+                    fontSize = 16.sp,
+fontWeight = FontWeight.Medium,
+                    color = Color(0xFF1A1A1A),
+                    modifier = Modifier.padding(bottom = 12.dp)
+                )
+                
+                Card(
+    shape = RoundedCornerShape(12.dp),
+    colors = CardDefaults.cardColors(containerColor = Color.White),
+    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.1f))
+                ) {
+                    Column(
+                        modifier = Modifier.padding(20.dp),
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        learningPaths.forEach { path ->
+                            LearningProgressItem(progress = path)
+                        }
+                    }
+                }
+            }
+            
+            // Achievements Section
+            item {
+                Text(
+                    text = "Achievements",
+                    fontSize = 16.sp,
+fontWeight = FontWeight.Medium,
+                    color = Color(0xFF1A1A1A),
+                    modifier = Modifier.padding(bottom = 12.dp)
+                )
+                
+                LazyRow(
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    items(achievements) { achievement ->
+                        AchievementBadge(achievement = achievement)
+                    }
+                }
+            }
+            
+            // Reading Analytics
+            item {
+                Text(
+                    text = "Reading Analytics",
+                    fontSize = 16.sp,
+fontWeight = FontWeight.Medium,
+                    color = Color(0xFF1A1A1A),
+                    modifier = Modifier.padding(bottom = 12.dp)
+                )
+                
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Card(
+    shape = RoundedCornerShape(12.dp),
+    colors = CardDefaults.cardColors(containerColor = Color.White),
+    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+    modifier = Modifier.weight(1f),
+                        colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.1f))
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(
+                                text = "Avg. Reading Time",
+                                fontSize = 14.sp,
+                                color = Color(0xFF666666)
+                            )
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Text(
+                                text = "12 min",
+                                fontSize = 18.sp,
+fontWeight = FontWeight.Medium,
+                                color = Color(0xFF1A1A1A)
+                            )
+                            Text(
+                                text = "per article",
+                                fontSize = 12.sp,
+                                color = Color(0xFF666666)
+                            )
+                        }
+                    }
+                    
+                    Card(
+    shape = RoundedCornerShape(12.dp),
+    colors = CardDefaults.cardColors(containerColor = Color.White),
+    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+    modifier = Modifier.weight(1f),
+                        colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.1f))
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(
+                                text = "Comprehension",
+                                fontSize = 14.sp,
+                                color = Color(0xFF666666)
+                            )
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Text(
+                                text = "87%",
+                                fontSize = 18.sp,
+fontWeight = FontWeight.Medium,
+                                color = Color(0xFF059669)
+                            )
+                            Text(
+                                text = "accuracy",
+                                fontSize = 12.sp,
+                                color = Color(0xFF666666)
+                            )
+                        }
+                    }
+                }
+            }
+            
+            // Goal Tracking
+            item {
+                Text(
+                    text = "Monthly Goals",
+                    fontSize = 16.sp,
+fontWeight = FontWeight.Medium,
+                    color = Color(0xFF1A1A1A),
+                    modifier = Modifier.padding(bottom = 12.dp)
+                )
+                
+                Card(
+    shape = RoundedCornerShape(12.dp),
+    colors = CardDefaults.cardColors(containerColor = Color.White),
+    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.1f))
+                ) {
+                    Column(
+                        modifier = Modifier.padding(20.dp),
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        GoalProgressItem(
+                            title = "Read 50 Articles",
+                            current = 31,
+                            target = 50,
+                            color = Color(0xFF2196F3)
+                        )
+                        GoalProgressItem(
+                            title = "Complete 3 Learning Paths",
+                            current = 1,
+                            target = 3,
+                            color = Color(0xFF7C9885)
+                        )
+                        GoalProgressItem(
+                            title = "Organize 100 Bookmarks",
+                            current = 67,
+                            target = 100,
+                            color = Color(0xFFE91E63)
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun StatCard(
+    stat: StatItem,
+    modifier: Modifier = Modifier
+) {
+    Card(
+    shape = RoundedCornerShape(12.dp),
+    colors = CardDefaults.cardColors(containerColor = Color.White),
+    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+    modifier = modifier.width(140.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.1f))
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Icon(
+                imageVector = stat.icon,
+                contentDescription = stat.title,
+                tint = stat.color,
+                modifier = Modifier.size(32.dp)
+            )
+            
+            Spacer(modifier = Modifier.height(12.dp))
+            
+            Text(
+                text = stat.value,
+                fontSize = 18.sp,
+fontWeight = FontWeight.Medium,
+                color = Color(0xFF1A1A1A)
+            )
+            
+            Text(
+                text = stat.title,
+                fontSize = 12.sp,
+                color = Color(0xFF666666)
+            )
+            
+            Spacer(modifier = Modifier.height(8.dp))
+            
+            Text(
+                text = stat.change,
+                fontSize = 12.sp,
+fontWeight = FontWeight.Medium,
+                color = Color(0xFF059669)
+            )
+        }
+    }
+}
+
+@Composable
+private fun LearningProgressItem(
+    progress: LearningProgress,
+    modifier: Modifier = Modifier
+) {
+    Column(modifier = modifier) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = progress.name,
+                fontSize = 14.sp,
+fontWeight = FontWeight.Medium,
+                color = Color(0xFF1A1A1A)
+            )
+            Text(
+                text = "${(progress.progress * 100).toInt()}%",
+                fontSize = 12.sp,
+fontWeight = FontWeight.Medium,
+                color = progress.color
+            )
+        }
+        
+        Spacer(modifier = Modifier.height(8.dp))
+        
+        GlassProgressIndicator(
+            progress = progress.progress,
+            progressColor = progress.color,
+            colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.2f))
+        )
+    }
+}
+
+@Composable
+private fun AchievementBadge(
+    achievement: Achievement,
+    modifier: Modifier = Modifier
+) {
+    Card(
+    shape = RoundedCornerShape(12.dp),
+    colors = CardDefaults.cardColors(containerColor = Color.White),
+    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+    modifier = modifier.width(120.dp),
+        colors = CardDefaults.cardColors(containerColor = if (achievement.unlocked)) {
+            achievement.color.copy(alpha = 0.1f)
+        } else {
+            Color.White.copy(alpha = 0.05f)
+        },
+        borderColor = if (achievement.unlocked) {
+            achievement.color.copy(alpha = 0.3f)
+        } else {
+            Color.White.copy(alpha = 0.1f)
+        }
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(48.dp)
+                    .background(
+                        color = if (achievement.unlocked) {
+                            achievement.color.copy(alpha = 0.2f)
+                        } else {
+                            Color.Gray.copy(alpha = 0.2f)
+                        },
+                        shape = CircleShape
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = achievement.icon,
+                    contentDescription = achievement.title,
+                    tint = if (achievement.unlocked) achievement.color else Color.Gray,
+                    modifier = Modifier.size(24.dp)
+                )
+            }
+            
+            Spacer(modifier = Modifier.height(8.dp))
+            
+            Text(
+                text = achievement.title,
+                fontSize = 12.sp,
+fontWeight = FontWeight.Medium,
+                color = if (achievement.unlocked) Color(0xFF1A1A1A) else Color.Gray
+            )
+            
+            Text(
+                text = achievement.description,
+                fontSize = 12.sp,
+                color = Color(0xFF666666)
+            )
+        }
+    }
+}
+
+@Composable
+private fun GoalProgressItem(
+    title: String,
+    current: Int,
+    target: Int,
+    color: Color,
+    modifier: Modifier = Modifier
+) {
+    val progress = current.toFloat() / target.toFloat()
+    
+    Column(modifier = modifier) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = title,
+                fontSize = 14.sp,
+fontWeight = FontWeight.Medium,
+                color = Color(0xFF1A1A1A)
+            )
+            Text(
+                text = "$current / $target",
+                fontSize = 12.sp,
+fontWeight = FontWeight.Medium,
+                color = color
+            )
+        }
+        
+        Spacer(modifier = Modifier.height(8.dp))
+        
+        GlassProgressIndicator(
+            progress = progress,
+            progressColor = color,
+            colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.2f))
+        )
+    }
+}
+
+// Data classes
+data class StatItem(
+    val title: String,
+    val value: String,
+    val change: String,
+    val icon: ImageVector,
+    val color: Color
+)
+
+data class Achievement(
+    val title: String,
+    val description: String,
+    val icon: ImageVector,
+    val color: Color,
+    val unlocked: Boolean
+)
+
+data class LearningProgress(
+    val name: String,
+    val progress: Float,
+    val color: Color
+)

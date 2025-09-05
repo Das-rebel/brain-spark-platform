@@ -1,0 +1,31 @@
+# Task ID: 1
+# Title: Develop Screen-by-Screen Figma Matching Tests
+# Status: done
+# Dependencies: None
+# Priority: high
+# Description: Create automated tests that capture emulator screenshots for each screen and compare them to Figma exports for layout, colors, fonts, button sizes, and themes using image diff tools like OpenCV or Pillow.
+# Details:
+Steps: 1. Scrape Figma for reference images. 2. Map app screens to Figma nodes. 3. Run comparisons post-navigation. 4. Generate report with % match. Threshold: >90%.
+
+# Test Strategy:
+Run on emulator after app build; validate match scores against expected (e.g., 95% for production).
+
+# Subtasks:
+## 1. Scrape Figma for Reference Images [done]
+### Dependencies: None
+### Description: Use Figma API/scraper to export screenshots of each screen design.
+### Details:
+Integrate with existing figma_scraper.mjs; map to app screens.
+
+## 2. Capture App Screenshots [done]
+### Dependencies: None
+### Description: Use ADB to navigate and screenshot each screen on emulator.
+### Details:
+Automate with Python/ADB commands; store in testing/screenshots/.
+
+## 3. Perform Image Comparisons [done]
+### Dependencies: None
+### Description: Use OpenCV for diff analysis (layout, color histograms, etc.).
+### Details:
+Calculate % match; flag mismatches in buttons/sizes/colors.
+

@@ -1,0 +1,25 @@
+# Task ID: 4
+# Title: Build Test Iteration and Reporting Logic
+# Status: done
+# Dependencies: 2, 3
+# Priority: medium
+# Description: Create logic to run full suite, analyze results, generate fix tasks if <90% compliance, and re-launch Treequest tracks.
+# Details:
+Steps: 1. Aggregate scores from other tests. 2. If low, add tasks to Taskmaster. 3. Trigger Treequest for fixes. 4. Re-test until passing.
+
+# Test Strategy:
+Run after each build; loop max 3 times.
+
+# Subtasks:
+## 1. Aggregate Test Results [done]
+### Dependencies: None
+### Description: Combine scores from tasks 1-3 into overall report.
+### Details:
+Calculate average compliance %.
+
+## 2. Generate Fix Tasks [done]
+### Dependencies: None
+### Description: If <90%, auto-add tasks to Taskmaster for fixes.
+### Details:
+Use prompts based on failures; re-launch Treequest.
+

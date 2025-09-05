@@ -1,0 +1,11 @@
+# Task ID: 6
+# Title: Fix Persistent Navigation Timeouts
+# Status: done
+# Dependencies: 5
+# Priority: high
+# Description: Address remaining timeouts in navigation; optimize ADB, add delays, fix app stability.
+# Details:
+Steps: 1. Optimize ADB timeouts. 2. Add boot/wait logic. 3. Stabilize app lifecycle. 4. Re-test flows.
+
+# Test Strategy:
+Assert 100% navigation success post-fix.

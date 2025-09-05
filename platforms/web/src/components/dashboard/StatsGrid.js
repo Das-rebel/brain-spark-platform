@@ -1,0 +1,13 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { Card } from '@/components/ui/Card/Card';
+import { Progress } from '@/components/ui/progress';
+import { useDashboardStats } from '@/hooks/useDashboardStats';
+import { LearningStreakCard } from './LearningStreakCard';
+export const StatsGrid = ({ className }) => {
+    const { stats, weeklyProgress, focusScore, isLoading } = useDashboardStats();
+    const StatCard = ({ title, value, subtitle, icon, progress, color = 'pink' }) => (_jsxs(Card, { className: "p-4 glass-card backdrop-blur-md border border-pink-200/20 bg-gradient-to-br from-pink-50/80 to-pink-100/60 hover:shadow-lg transition-all duration-300", children: [_jsxs("div", { className: "flex items-center justify-between", children: [_jsxs("div", { className: "space-y-1", children: [_jsx("p", { className: "text-sm text-gray-600", children: title }), _jsx("p", { className: "text-2xl font-bold text-navy-dark", children: value }), subtitle && (_jsx("p", { className: "text-xs text-gray-500", children: subtitle }))] }), _jsx("div", { className: "text-2xl", children: icon })] }), progress !== undefined && (_jsx("div", { className: "mt-3", children: _jsx(Progress, { value: progress, className: "h-2", indicatorClassName: `bg-${color}-500` }) }))] }));
+    if (isLoading) {
+        return (_jsx("div", { className: `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 ${className}`, children: Array.from({ length: 5 }).map((_, i) => (_jsx(Card, { className: "p-4 animate-pulse", children: _jsxs("div", { className: "space-y-3", children: [_jsx("div", { className: "h-4 bg-gray-200 rounded w-3/4" }), _jsx("div", { className: "h-6 bg-gray-200 rounded w-1/2" }), _jsx("div", { className: "h-2 bg-gray-200 rounded" })] }) }, i))) }));
+    }
+    return (_jsxs("div", { className: `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 ${className}`, children: [_jsx(LearningStreakCard, { className: "md:col-span-1" }), _jsx(StatCard, { title: "This Week", value: stats?.thisWeekBookmarks || 0, subtitle: "bookmarks added", icon: "\uD83D\uDCDA", progress: weeklyProgress?.bookmarks, color: "blue" }), _jsx(StatCard, { title: "Reading Time", value: `${Math.floor((stats?.thisWeekReadingTime || 0) / 60)}h ${(stats?.thisWeekReadingTime || 0) % 60}m`, subtitle: "this week", icon: "\u23F1\uFE0F", progress: weeklyProgress?.readingTime, color: "green" }), _jsx(StatCard, { title: "Avg. Progress", value: `${Math.round(focusScore * 100)}%`, subtitle: "focus score", icon: "\uD83D\uDCC8", progress: focusScore * 100, color: "purple" }), _jsx(StatCard, { title: "Collections", value: stats?.collectionsCount || 0, subtitle: `${stats?.unreadBookmarks || 0} unread`, icon: "\uD83D\uDCC1", color: "yellow" })] }));
+};

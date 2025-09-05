@@ -1,5 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Brain Spark Design System - Figma Compliant Colors -->
+
+    <!-- Primary Colors -->
+    <color name="brain_spark_primary">#e91e63</color>
+    <color name="brain_spark_primary_dark">#db2777</color>
+    <color name="brain_spark_primary_light">#f472b6</color>
+
+    <!-- Secondary Colors -->
+    <color name="brain_spark_secondary">#f8c8d4</color>
+    <color name="brain_spark_secondary_dark">#f087b8</color>
+    <color name="brain_spark_secondary_light">#fce7f3</color>
+
+    <!-- Navy Colors -->
+    <color name="brain_spark_navy">#2c3e50</color>
+    <color name="brain_spark_navy_dark">#334155</color>
+    <color name="brain_spark_navy_light">#64748b</color>
+
+    <!-- Sage Colors -->
+    <color name="brain_spark_sage">#7c9885</color>
+    <color name="brain_spark_sage_dark">#5a7a5a</color>
+    <color name="brain_spark_sage_light">#a3b1a3</color>
+
+    <!-- Actionable Colors -->
+    <color name="brain_spark_actionable">#059669</color>
+    <color name="brain_spark_actionable_dark">#047857</color>
+    <color name="brain_spark_actionable_light">#34d399</color>
+
+    <!-- Background Colors -->
+    <color name="brain_spark_background_primary">#FBF9F5</color>
+    <color name="brain_spark_background_secondary">#F7F3E9</color>
+    <color name="brain_spark_background_card">#FFFDF7</color>
+
+    <!-- Text Colors -->
+    <color name="brain_spark_text_primary">#1A1412</color>
+    <color name="brain_spark_text_secondary">#6B645C</color>
+    <color name="brain_spark_text_on_primary">#FBF9F5</color>
+
+    <!-- Glassmorphism Colors -->
+    <color name="brain_spark_glass_background">#ffffff</color>
+    <color name="brain_spark_glass_border">#ffffff</color>
+    <color name="brain_spark_glass_shadow">#000000</color>
+
+    <!-- Semantic Colors -->
+    <color name="brain_spark_success">#059669</color>
+    <color name="brain_spark_warning">#f59e0b</color>
+    <color name="brain_spark_error">#dc2626</color>
+    <color name="brain_spark_info">#3b82f6</color>
+
+    <!-- Legacy Android Colors (for compatibility) -->
     <color name="purple_200">#FFBB86FC</color>
     <color name="purple_500">#FF6200EE</color>
     <color name="purple_700">#FF3700B3</color>
@@ -7,7 +56,7 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    
+
     <!-- Launcher icon background color -->
-    <color name="ic_launcher_background">#FF6200EE</color>
+    <color name="ic_launcher_background">#e91e63</color>
 </resources>

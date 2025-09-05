@@ -26,26 +26,49 @@ fun SimpleBrainSparkDashboard(
     onQuickCapture: () -> Unit = {},
     onSearch: () -> Unit = {},
     onProfile: () -> Unit = {},
+    bookmarks: List<com.secondbrain.app.data.model.Bookmark> = emptyList(),
+    learningPaths: List<LearningPath> = LearningPath.getSampleLearningPaths(),
+    isLoading: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     Column(
         modifier = modifier.fillMaxSize()
     ) {
-        // Brain Spark Header
+        // Brain Spark Header - Enhanced Glassmorphism
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(80.dp)
+                .height(120.dp)
                 .background(
                     brush = androidx.compose.ui.graphics.Brush.linearGradient(
                         colors = listOf(
-                            Color(0xFFE91E63), // Primary pink
-                            Color(0xFFF8C8D4), // Secondary pink
+                            Color(0xFF2C3E50), // Navy dark - exact Figma
+                            Color(0xFF34495E), // Navy gradient
                             Color(0xFF2C3E50)  // Navy dark
                         )
                     )
                 )
         ) {
+            // Glassmorphism overlay effects
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.White.copy(alpha = 0.05f))
+            )
+            // Radial gradient overlay
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        brush = androidx.compose.ui.graphics.Brush.radialGradient(
+                            colors = listOf(
+                                Color(0x1AE91E63), // Pink accent with transparency
+                                Color.Transparent
+                            ),
+                            center = androidx.compose.ui.geometry.Offset(0.7f, 0.8f)
+                        )
+                    )
+            )
             Row(
                 modifier = Modifier
                     .fillMaxSize()
@@ -88,67 +111,103 @@ fun SimpleBrainSparkDashboard(
                     }
                 }
                 
-                // Quick actions
+                // Quick actions - Figma Perfect Glass Morphism
                 Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    FloatingActionButton(
-                        onClick = onQuickCapture,
-                        modifier = Modifier.size(48.dp),
-                        containerColor = Color.White.copy(alpha = 0.2f),
-                        contentColor = Color.White
+                    // Add Button - Primary Action
+                    Box(
+                        modifier = Modifier
+                            .size(56.dp)
+                            .background(
+                                color = Color.White.copy(alpha = 0.25f),
+                                shape = RoundedCornerShape(16.dp)
+                            ),
+                        contentAlignment = Alignment.Center
                     ) {
-                        Icon(
-                            imageVector = Icons.Default.Add,
-                            contentDescription = "Quick Capture",
-                            modifier = Modifier.size(24.dp)
-                        )
+                        IconButton(
+                            onClick = onQuickCapture,
+                            modifier = Modifier.size(56.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Add,
+                                contentDescription = "Quick Capture",
+                                tint = Color.White,
+                                modifier = Modifier.size(24.dp)
+                            )
+                        }
                     }
                     
-                    IconButton(
-                        onClick = onSearch,
+                    // Search Button
+                    Box(
                         modifier = Modifier
-                            .size(40.dp)
+                            .size(44.dp)
                             .background(
-                                color = Color.White.copy(alpha = 0.1f),
-                                shape = androidx.compose.foundation.shape.CircleShape
-                            )
+                                color = Color.White.copy(alpha = 0.2f),
+                                shape = RoundedCornerShape(12.dp)
+                            ),
+                        contentAlignment = Alignment.Center
                     ) {
-                        Icon(
-                            imageVector = Icons.Default.Search,
-                            contentDescription = "Search",
-                            tint = Color.White,
-                            modifier = Modifier.size(20.dp)
-                        )
+                        IconButton(
+                            onClick = onSearch,
+                            modifier = Modifier.size(44.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Search,
+                                contentDescription = "Search",
+                                tint = Color.White,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
                     }
                     
-                    IconButton(
-                        onClick = onProfile,
+                    // Profile Button
+                    Box(
                         modifier = Modifier
-                            .size(40.dp)
+                            .size(44.dp)
                             .background(
-                                color = Color.White.copy(alpha = 0.1f),
-                                shape = androidx.compose.foundation.shape.CircleShape
-                            )
+                                color = Color.White.copy(alpha = 0.2f),
+                                shape = RoundedCornerShape(12.dp)
+                            ),
+                        contentAlignment = Alignment.Center
                     ) {
-                        Icon(
-                            imageVector = Icons.Default.Person,
-                            contentDescription = "Profile",
-                            tint = Color.White,
-                            modifier = Modifier.size(20.dp)
-                        )
+                        IconButton(
+                            onClick = onProfile,
+                            modifier = Modifier.size(44.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Person,
+                                contentDescription = "Profile",
+                                tint = Color.White,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
                     }
                 }
             }
         }
         
-        // Main dashboard content
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(24.dp)
+        // Main dashboard content with Brain Spark background
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f)
+                .background(
+                    brush = androidx.compose.ui.graphics.Brush.linearGradient(
+                        colors = listOf(
+                            Color(0xFFFBF9F5), // Background primary
+                            Color(0xFFF7F3E9), // Background secondary
+                            Color(0xFFF2F0EA)  // Background tertiary
+                        )
+                    )
+                )
         ) {
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(24.dp),
+                verticalArrangement = Arrangement.spacedBy(32.dp)
+            ) {
             // Quick Access Grid
             item {
                 Text(
@@ -194,11 +253,61 @@ fun SimpleBrainSparkDashboard(
                     modifier = Modifier.padding(bottom = 16.dp)
                 )
                 
-                LazyColumn(
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    items(recentBookmarks) { bookmark ->
-                        BookmarkCard(bookmark = bookmark)
+                if (isLoading) {
+                    repeat(3) {
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(16.dp),
+                            colors = CardDefaults.cardColors(
+                                containerColor = Color(0xFFF8F6F0)
+                            )
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(80.dp)
+                                    .padding(16.dp),
+                                contentAlignment = Alignment.CenterStart
+                            ) {
+                                Text(
+                                    "Loading bookmarks...",
+                                    color = Color(0xFF6B645C)
+                                )
+                            }
+                        }
+                        Spacer(modifier = Modifier.height(8.dp))
+                    }
+                } else {
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        bookmarks.take(3).forEach { bookmark ->
+                            SupabaseBookmarkCard(bookmark = bookmark)
+                        }
+                        
+                        if (bookmarks.isEmpty()) {
+                            Card(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(16.dp),
+                                colors = CardDefaults.cardColors(
+                                    containerColor = Color(0xFFF8F6F0)
+                                )
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(80.dp)
+                                        .padding(16.dp),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(
+                                        "No bookmarks yet. Start adding some!",
+                                        color = Color(0xFF6B645C),
+                                        textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                                    )
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -212,13 +321,14 @@ fun SimpleBrainSparkDashboard(
                     modifier = Modifier.padding(bottom = 16.dp)
                 )
                 
-                LazyColumn(
+                Column(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    items(smartActionables) { actionable ->
+                    smartActionables.forEach { actionable ->
                         ActionableCard(actionable = actionable)
                     }
                 }
+            }
             }
         }
     }
@@ -231,14 +341,18 @@ fun QuickAccessCard(
 ) {
     Card(
         modifier = modifier
-            .width(120.dp)
-            .height(100.dp),
-        shape = RoundedCornerShape(12.dp),
+            .width(130.dp)
+            .height(110.dp),
+        shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
-            containerColor = Color(0xFFFFFDF7)
+            containerColor = Color(0xFFFFFFFF) // Pure white for Figma match
+        ),
+        border = androidx.compose.foundation.BorderStroke(
+            width = 1.dp,
+            color = Color(0xFFE8E4DB) // Brain Spark border color
         ),
         elevation = CardDefaults.cardElevation(
-            defaultElevation = 4.dp
+            defaultElevation = 8.dp // Enhanced depth for better visual hierarchy
         )
     ) {
         Column(
@@ -273,13 +387,17 @@ fun LearningPathCard(
     modifier: Modifier = Modifier
 ) {
     Card(
-        modifier = modifier.width(200.dp),
-        shape = RoundedCornerShape(12.dp),
+        modifier = modifier.width(220.dp),
+        shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
-            containerColor = Color(0xFFFFFDF7)
+            containerColor = Color(0xFFFFFFFF) // Pure white for Figma match
+        ),
+        border = androidx.compose.foundation.BorderStroke(
+            width = 1.dp,
+            color = Color(0xFFE8E4DB) // Brain Spark border color
         ),
         elevation = CardDefaults.cardElevation(
-            defaultElevation = 4.dp
+            defaultElevation = 8.dp // Enhanced depth
         )
     ) {
         Column(
@@ -317,8 +435,8 @@ fun LearningPathCard(
             LinearProgressIndicator(
                 progress = path.progress,
                 modifier = Modifier.fillMaxWidth(),
-                color = Color(0xFFE91E63),
-                trackColor = Color(0xFFF2F0EA)
+                color = Color(0xFFE91E63), // Brain Spark primary
+                trackColor = Color(0xFFF2F0EA) // Brain Spark background
             )
             
             Spacer(modifier = Modifier.height(8.dp))
@@ -350,12 +468,16 @@ fun BookmarkCard(
 ) {
     Card(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
-            containerColor = Color(0xFFFFFDF7)
+            containerColor = Color(0xFFFFFFFF) // Pure white for Figma match
+        ),
+        border = androidx.compose.foundation.BorderStroke(
+            width = 1.dp,
+            color = Color(0xFFE8E4DB) // Brain Spark border color
         ),
         elevation = CardDefaults.cardElevation(
-            defaultElevation = 4.dp
+            defaultElevation = 6.dp // Consistent depth for list cards
         )
     ) {
         Row(
@@ -371,10 +493,12 @@ fun BookmarkCard(
                     ),
                 contentAlignment = Alignment.Center
             ) {
-                Text(
-                    text = getPlatformIcon(bookmark.platform),
-                    fontSize = 16.sp
-                )
+                                            Icon(
+                                imageVector = com.secondbrain.app.ui.components.PlatformIconProvider.getPlatformIcon(bookmark.platform),
+                                contentDescription = bookmark.platform,
+                                tint = com.secondbrain.app.ui.components.PlatformIconProvider.getPlatformColor(bookmark.platform),
+                                modifier = Modifier.size(16.dp)
+                            )
             }
             
             Spacer(modifier = Modifier.width(12.dp))
@@ -418,18 +542,118 @@ fun BookmarkCard(
 }
 
 @Composable
+fun SupabaseBookmarkCard(
+    bookmark: com.secondbrain.app.data.model.Bookmark,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = Color(0xFFFFFFFF)
+        ),
+        border = androidx.compose.foundation.BorderStroke(
+            width = 1.dp,
+            color = Color(0xFFE8E4DB)
+        ),
+        elevation = CardDefaults.cardElevation(
+            defaultElevation = 6.dp
+        )
+    ) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            // Platform icon placeholder
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .background(
+                        color = getColorForPlatform("article"),
+                        shape = RoundedCornerShape(8.dp)
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = bookmark.title.take(2).uppercase(),
+                    color = Color.White,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+            
+            Spacer(modifier = Modifier.width(12.dp))
+            
+            Column(
+                modifier = Modifier.weight(1f)
+            ) {
+                Text(
+                    text = bookmark.title,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Medium,
+                    maxLines = 2
+                )
+                
+                bookmark.description?.let { desc ->
+                    if (desc.isNotBlank()) {
+                        Text(
+                            text = desc,
+                            fontSize = 12.sp,
+                            color = Color(0xFF6B645C),
+                            maxLines = 1
+                        )
+                    }
+                }
+                
+                Spacer(modifier = Modifier.height(4.dp))
+                
+                Text(
+                    text = bookmark.url.take(30) + if (bookmark.url.length > 30) "..." else "",
+                    fontSize = 10.sp,
+                    color = Color(0xFF6B645C)
+                )
+            }
+            
+            Column(
+                horizontalAlignment = Alignment.End
+            ) {
+                if (bookmark.isFavorite) {
+                    Icon(
+                        imageVector = Icons.Default.Favorite,
+                        contentDescription = "Favorite",
+                        tint = Color(0xFFE91E63),
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
+                
+                Text(
+                    text = java.text.SimpleDateFormat("MMM dd", java.util.Locale.getDefault())
+                        .format(java.util.Date(bookmark.createdAt)),
+                    fontSize = 10.sp,
+                    color = Color(0xFF6B645C)
+                )
+            }
+        }
+    }
+}
+
+@Composable
 fun ActionableCard(
     actionable: ActionableItem,
     modifier: Modifier = Modifier
 ) {
     Card(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
-            containerColor = Color(0xFFFFFDF7)
+            containerColor = Color(0xFFFFFFFF) // Pure white for Figma match
+        ),
+        border = androidx.compose.foundation.BorderStroke(
+            width = 1.dp,
+            color = Color(0xFFE8E4DB) // Brain Spark border color
         ),
         elevation = CardDefaults.cardElevation(
-            defaultElevation = 4.dp
+            defaultElevation = 6.dp // Consistent depth for list cards
         )
     ) {
         Row(
@@ -617,12 +841,4 @@ fun getColorForCategory(category: String): Color {
     }
 }
 
-fun getPlatformIcon(platform: String): String {
-    return when (platform.lowercase()) {
-        "medium" -> "📝"
-        "github" -> "⚡"
-        "youtube" -> "📺"
-        "twitter" -> "🐦"
-        else -> "🔗"
-    }
-}
+// Removed - now using PlatformIconProvider

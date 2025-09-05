@@ -1,0 +1,25 @@
+# Task ID: 3
+# Title: Create GitHub Repo Validation Tests
+# Status: done
+# Dependencies: 1
+# Priority: medium
+# Description: Develop tests to scan GitHub repo for resolved TODOs, implemented features, and code consistency in Android app.
+# Details:
+Steps: 1. Grep for TODO/FIXME. 2. Check expected features vs code. 3. Validate against repo README/commits.
+
+# Test Strategy:
+Run grep/search; assert 0 unresolved TODOs in key files.
+
+# Subtasks:
+## 1. Scan for TODOs [done]
+### Dependencies: None
+### Description: Grep repo for unresolved TODOs/FIXMEs.
+### Details:
+Focus on platforms/android/; report counts.
+
+## 2. Validate Features [done]
+### Dependencies: None
+### Description: Check if expected features (from README/commits) are coded.
+### Details:
+Cross-reference with code; flag missing.
+

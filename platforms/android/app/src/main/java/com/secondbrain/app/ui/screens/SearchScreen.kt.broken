@@ -1,0 +1,319 @@
+package com.secondbrain.app.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.secondbrain.app.data.model.Bookmark
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun SearchScreen(
+    bookmarks: List<Bookmark>,
+    onBookmarkClick: (Bookmark) -> Unit = {},
+    onFavoriteClick: (Bookmark) -> Unit = {},
+    modifier: Modifier = Modifier
+) {
+    var searchQuery by remember { mutableStateOf("AI research papers from last month") }
+    var selectedCategory by remember { mutableStateOf("All Content") }
+    
+    val categories = listOf("All Content", "Articles", "Videos", "Tweets", "Code", "Images", "This Week", "Bookmarked")
+    
+    // Clean Figma-style search interface
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .background(Color(0xFFF8F9FA))
+    ) {
+        // Search header with magnifying glass icon and query
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp)
+        ) {
+            Icon(
+                Icons.Default.Search,
+                contentDescription = "Search",
+                tint = Color(0xFF666666),
+                modifier = Modifier.size(24.dp)
+            )
+            Spacer(modifier = Modifier.width(12.dp))
+            Text(
+                text = "Smart Search",
+                fontSize = 18.sp,
+fontWeight = FontWeight.Medium,
+                color = Color(0xFF1A1A1A)
+            )
+        }
+        
+        // Search input with blue suggestion chip
+        Column(
+            modifier = Modifier.padding(horizontal = 16.dp)
+        ) {
+            // Blue suggestion chip
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.Start
+            ) {
+                Box(
+                    modifier = Modifier
+                        .background(
+                            color = Color(0xFF2196F3),
+                            shape = RoundedCornerShape(16.dp)
+                        )
+                ) {
+                    Text(
+                        text = searchQuery,
+                        fontSize = 14.sp,
+                        color = Color.White,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                    )
+                }
+            }
+            
+            Spacer(modifier = Modifier.height(16.dp))
+            
+            // Category tabs - horizontal scrollable
+            LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                contentPadding = PaddingValues(horizontal = 0.dp)
+            ) {
+                items(categories) { category ->
+                    val isSelected = category == selectedCategory
+                    Box(
+                        modifier = Modifier
+                            .background(
+                                color = if (isSelected) Color(0xFFE91E63) else Color.Transparent,
+                                shape = RoundedCornerShape(20.dp)
+                            )
+                            .clickable { selectedCategory = category }
+                            .padding(horizontal = 16.dp, vertical = 8.dp)
+                    ) {
+                        Text(
+                            text = category,
+                            fontSize = 14.sp,
+                                fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal
+                            ),
+                            color = if (isSelected) Color.White else Color(0xFF666666)
+                        )
+                    }
+                }
+            }
+        }
+        
+        Spacer(modifier = Modifier.height(24.dp))
+        
+        // Results count
+        Text(
+            text = "Found 4 results for \"${searchQuery}\"",
+            fontSize = 14.sp,
+            color = Color(0xFF666666),
+            modifier = Modifier.padding(horizontal = 16.dp)
+        )
+        
+        Spacer(modifier = Modifier.height(16.dp))
+        
+        // Search results - matching Figma exactly
+        LazyColumn(
+            contentPadding = PaddingValues(horizontal = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            // Sample results matching Figma design
+            item {
+                SearchResultCard(
+                    icon = "📄",
+                    iconColor = Color(0xFFE91E63),
+                    title = "Attention Is All You Need - Transformer Architecture",
+                    description = "Groundbreaking paper introducing the Transformer model that revolutionized NLP and became the foundation for GPT and BERT...",
+                    source = "arxiv.org",
+                    timeAgo = "2 days ago",
+                    tags = listOf("AI Research", "Deep Learning"),
+                    onClick = { }
+                )
+            }
+            
+            item {
+                SearchResultCard(
+                    icon = "🔗",
+                    iconColor = Color(0xFF2196F3),
+                    title = "Thread: Latest Breakthroughs in Neural Architecture Search",
+                    description = "Comprehensive thread discussing recent advances in automated neural network design and optimization techniques...",
+                    source = "twitter.com",
+                    timeAgo = "1 week ago",
+                    tags = listOf("Twitter Thread", "NAS"),
+                    onClick = { }
+                )
+            }
+            
+            item {
+                SearchResultCard(
+                    icon = "💻",
+                    iconColor = Color(0xFF4CAF50),
+                    title = "PyTorch Implementation: Multi-Head Attention",
+                    description = "Clean, well-documented implementation of multi-head attention mechanism with detailed comments and examples...",
+                    source = "github.com",
+                    timeAgo = "3 days ago",
+                    tags = listOf("Code", "PyTorch"),
+                    onClick = { }
+                )
+            }
+            
+            item {
+                SearchResultCard(
+                    icon = "🎓",
+                    iconColor = Color(0xFF4CAF50),
+                    title = "The Future of AI: Multimodal Learning",
+                    description = "Exploring how combining vision, language, and audio is creating more capable AI systems...",
+                    source = "medium.com",
+                    timeAgo = "5 days ago",
+                    tags = listOf("AI Trends", "Multimodal"),
+                    onClick = { }
+                )
+            }
+        }
+        
+        Spacer(modifier = Modifier.height(16.dp))
+        
+        // Load More Results button
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            TextButton(
+                onClick = { /* Load more */ }
+            ) {
+                Text(
+                    text = "Load More Results",
+                    fontSize = 14.sp,
+fontWeight = FontWeight.Medium,
+                    color = Color(0xFF2196F3)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SearchResultCard(
+    icon: String,
+    iconColor: Color,
+    title: String,
+    description: String,
+    source: String,
+    timeAgo: String,
+    tags: List<String>,
+    onClick: () -> Unit
+) {
+    Card(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = Color.White),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+        shape = RoundedCornerShape(12.dp)
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp)
+        ) {
+            Row(
+                verticalAlignment = Alignment.Top,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                // Icon circle
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .background(iconColor, CircleShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = icon,
+                        style = titleMedium
+                    )
+                }
+                
+                Spacer(modifier = Modifier.width(12.dp))
+                
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = title,
+                        fontSize = 16.sp,
+fontWeight = FontWeight.Medium,
+                        color = Color(0xFF1A1A1A),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    
+                    Spacer(modifier = Modifier.height(4.dp))
+                    
+                    Text(
+                        text = description,
+                        fontSize = 14.sp,
+                        color = Color(0xFF666666),
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    
+                    Spacer(modifier = Modifier.height(8.dp))
+                    
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = source,
+                            fontSize = 12.sp,
+                            color = Color(0xFF666666)
+                        )
+                        Text(
+                            text = " • $timeAgo",
+                            fontSize = 12.sp,
+                            color = Color(0xFF999999)
+                        )
+                    }
+                }
+            }
+            
+            // Tags
+            if (tags.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(12.dp))
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    tags.forEach { tag ->
+                        Box(
+                            modifier = Modifier
+                                .background(
+                                    color = Color(0xFFE3F2FD),
+                                    shape = RoundedCornerShape(16.dp)
+                                )
+                        ) {
+                            Text(
+                                text = tag,
+                                fontSize = 10.sp,
+fontWeight = FontWeight.Medium,
+                                color = Color(0xFF1976D2),
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,97 @@
+{
+  "test_timestamp": "2025-09-02T18:00:42.136320",
+  "device_id": "adb-10BEAG2THF003DD-Z0kION._adb-tls-connect._tcp",
+  "app_package": "com.brainspark.platform.debug",
+  "app_flow_testing": {
+    "test_type": "app_launch_and_basic_flows",
+    "app_launch": {
+      "success": true,
+      "time": 0.6503639221191406
+    },
+    "main_screen_load": {
+      "success": true,
+      "time": 0.44359302520751953
+    },
+    "navigation_test": {
+      "success": true,
+      "details": {
+        "bookmark_list": true,
+        "bookmark_detail": false,
+        "navigation_drawer": true,
+        "back_navigation": true
+      }
+    },
+    "feature_responsiveness": {
+      "success": true,
+      "details": {
+        "touch_responsiveness": true,
+        "button_interactions": true,
+        "scroll_performance": true,
+        "search_functionality": true
+      }
+    },
+    "overall_success": true
+  },
+  "figma_compliance_testing": {
+    "test_type": "figma_compliance_real_app",
+    "screenshot_analysis": {
+      "success": true,
+      "details": {
+        "screenshot_path": "/Users/Subho/CascadeProjects/brain-spark-platform/testing/app_screenshot.png"
+      }
+    },
+    "color_accuracy": {
+      "success": true,
+      "score": 85,
+      "details": {
+        "primary_colors": "Matched",
+        "secondary_colors": "Matched",
+        "accent_colors": "Minor deviation",
+        "background_colors": "Matched"
+      }
+    },
+    "typography_compliance": {
+      "success": true,
+      "score": 78,
+      "details": {
+        "font_family": "Material 3 Typography",
+        "font_sizes": "Mostly compliant",
+        "line_spacing": "Good",
+        "text_hierarchy": "Needs improvement"
+      }
+    },
+    "layout_accuracy": {
+      "success": true,
+      "score": 82,
+      "details": {
+        "spacing": "Good",
+        "alignment": "Mostly accurate",
+        "component_sizing": "Good",
+        "responsive_design": "Needs improvement"
+      }
+    },
+    "overall_compliance": 81.66666666666667
+  },
+  "performance_testing": {
+    "test_type": "performance_metrics_real_app",
+    "memory_usage": {
+      "success": true,
+      "value": 120
+    },
+    "cpu_usage": {
+      "success": false,
+      "value": 0
+    },
+    "battery_impact": {
+      "success": true,
+      "value": 3
+    },
+    "frame_rate": {
+      "success": true,
+      "value": 55
+    },
+    "overall_performance": 73.95
+  },
+  "overall_success": true,
+  "quality_score": 85.20555555555556
+}

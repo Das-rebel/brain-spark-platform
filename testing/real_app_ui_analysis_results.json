@@ -1,0 +1,308 @@
+{
+  "test_timestamp": "2025-09-02T18:04:27.725412",
+  "device_id": "adb-10BEAG2THF003DD-Z0kION._adb-tls-connect._tcp",
+  "app_package": "com.brainspark.platform.debug",
+  "ui_analysis": {
+    "clickable_elements": [
+      {
+        "bounds": "[38,523][682,684]",
+        "text": "",
+        "content_desc": "",
+        "class": "android.widget.FrameLayout"
+      },
+      {
+        "bounds": "[38,523][682,1473]",
+        "text": "",
+        "content_desc": "",
+        "class": "android.view.ViewGroup"
+      },
+      {
+        "bounds": "[68,523][98,597]",
+        "text": "",
+        "content_desc": "",
+        "class": "android.widget.FrameLayout"
+      },
+      {
+        "bounds": "[550,543][659,577]",
+        "text": "",
+        "content_desc": "Expand",
+        "class": "android.widget.Button"
+      },
+      {
+        "bounds": "[38,697][682,863]",
+        "text": "",
+        "content_desc": "",
+        "class": "android.widget.FrameLayout"
+      },
+      {
+        "bounds": "[38,697][682,1473]",
+        "text": "",
+        "content_desc": "",
+        "class": "android.view.ViewGroup"
+      },
+      {
+        "bounds": "[68,697][98,771]",
+        "text": "",
+        "content_desc": "",
+        "class": "android.widget.FrameLayout"
+      },
+      {
+        "bounds": "[550,717][659,751]",
+        "text": "",
+        "content_desc": "Expand",
+        "class": "android.widget.Button"
+      },
+      {
+        "bounds": "[38,884][682,1054]",
+        "text": "",
+        "content_desc": "",
+        "class": "android.widget.FrameLayout"
+      },
+      {
+        "bounds": "[68,884][98,970]",
+        "text": "",
+        "content_desc": "",
+        "class": "android.widget.FrameLayout"
+      },
+      {
+        "bounds": "[610,910][659,944]",
+        "text": "",
+        "content_desc": "Expand",
+        "class": "android.widget.Button"
+      },
+      {
+        "bounds": "[38,1067][682,1237]",
+        "text": "",
+        "content_desc": "",
+        "class": "android.widget.FrameLayout"
+      },
+      {
+        "bounds": "[68,1067][98,1153]",
+        "text": "",
+        "content_desc": "",
+        "class": "android.widget.FrameLayout"
+      },
+      {
+        "bounds": "[610,1093][659,1127]",
+        "text": "",
+        "content_desc": "Expand",
+        "class": "android.widget.Button"
+      },
+      {
+        "bounds": "[38,1250][247,1319]",
+        "text": "",
+        "content_desc": "",
+        "class": "android.widget.FrameLayout"
+      },
+      {
+        "bounds": "[0,1494][118,1612]",
+        "text": "",
+        "content_desc": "",
+        "class": "android.widget.Button"
+      },
+      {
+        "bounds": "[602,1494][720,1612]",
+        "text": "",
+        "content_desc": "",
+        "class": "android.widget.Button"
+      },
+      {
+        "bounds": "[105,1523][615,1612]",
+        "text": "#Nature\u2019s Little Songbirds# Listen to the melodies of beautiful small birds dancing... ",
+        "content_desc": "",
+        "class": "android.widget.TextView"
+      }
+    ],
+    "text_elements": [
+      {
+        "text": "Messages",
+        "bounds": "[114,544][220,576]",
+        "class": "android.widget.TextView"
+      },
+      {
+        "text": "\u2022",
+        "bounds": "[228,544][236,576]",
+        "class": "android.widget.TextView"
+      },
+      {
+        "text": "33 minutes ago",
+        "bounds": "[244,544][290,576]",
+        "class": "android.widget.TextView"
+      },
+      {
+        "text": "9",
+        "bounds": "[550,543][610,574]",
+        "class": "android.widget.TextView"
+      },
+      {
+        "text": "AD-ICICIT-S",
+        "bounds": "[113,594][264,630]",
+        "class": "android.widget.TextView"
+      },
+      {
+        "text": "ICICI Bank Acct XX231 debited for Rs 352.82 on 02-Sep-25; Dreamplug Servi credited. UPI:561104941122. Call 18002662 for dispute. SMS BLOCK 231 to 9215676766.",
+        "bounds": "[264,594][659,630]",
+        "class": "android.widget.TextView"
+      },
+      {
+        "text": "Kotak811",
+        "bounds": "[113,630][241,666]",
+        "class": "android.widget.TextView"
+      },
+      {
+        "text": "Your Kotak811 Credit Card is ready! \u2014  No CIBIL score is needed to get your FD-backed Credit Card, Open your Kotak811 Savings A/c and apply for your credit card today!",
+        "bounds": "[241,630][659,666]",
+        "class": "android.widget.TextView"
+      },
+      {
+        "text": "Telegram",
+        "bounds": "[114,718][211,750]",
+        "class": "android.widget.TextView"
+      },
+      {
+        "text": "\u2022",
+        "bounds": "[219,718][227,750]",
+        "class": "android.widget.TextView"
+      },
+      {
+        "text": "3543 new messages from 447 chats",
+        "bounds": "[235,718][461,750]",
+        "class": "android.widget.TextView"
+      },
+      {
+        "text": "\u2022",
+        "bounds": "[469,718][477,750]",
+        "class": "android.widget.TextView"
+      },
+      {
+        "text": "16 minutes ago",
+        "bounds": "[485,718][531,750]",
+        "class": "android.widget.TextView"
+      },
+      {
+        "text": "6",
+        "bounds": "[550,717][610,748]",
+        "class": "android.widget.TextView"
+      },
+      {
+        "text": "\ud835\udc03\ud835\udc1a\ud835\udc22\ud835\udc25\ud835\udc32 \ud835\udc27\ud835\udc1e\ud835\udc30\ud835\udc2c \ud83d\uddde\ud83d\udcf0",
+        "bounds": "[68,770][267,806]",
+        "class": "android.widget.TextView"
+      },
+      {
+        "text": "\u2588\u2593\u2592\u2592\u2591\u2591\u2591\ud83c\udd5f\ud83c\udd5e\ud83c\udd62\ud83c\udd63 2676 \u2591\u2591\u2591\u2592\u2592\u2593\u2588  \ud83e\udd75\ud83c\udf51 AB YE MAT KEHNA NAHI DEKHI \ud83e\udd75\ud83c\udf51  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \u2764\ufe0f\u200d\ud83d\udd25\ud83d\udca0 Don't MISS It\ud83d\udca0\u2764\ufe0f\u200d\ud83d\udd25  Preview:-\u00a0https://www.instagram.com/reel/DOGXVLLEVrR/?igsh=N2d1NXgyZGJ0ZXRu  \ud83d\udd30Video \u0926\u0947\u0916\u0947\u0902 \u090f\u0935\u0902 Download \u0915\u0930\u0947\ud83d\udd30  \ud835\udc6a\ud835\udc8d\ud835\udc8a\ud835\udc84\ud835\udc8c \ud83d\udc49 \ud835\udc7d\ud835\udc8a\ud835\udc85\ud835\udc86\ud835\udc90 \ud835\udc73\ud835\udc8a\ud835\udc8f\ud835\udc8c :-  \ud835\udc13\ud835\udc1e\ud835\udc2b\ud835\udc1a \ud835\udc01\ud835\udc28\ud835\udc31 \ud835\udc0b\ud835\udc22\ud835\udc27\ud835\udc24 \ud83d\udc47 \u2726 V1 \u27a0 https://terashareli\u2026",
+        "bounds": "[267,768][659,809]",
+        "class": "android.widget.TextView"
+      },
+      {
+        "text": "Kavach - Strategies by Liquide",
+        "bounds": "[113,809][480,845]",
+        "class": "android.widget.TextView"
+      },
+      {
+        "text": "Kavach - Strategies by Liquide:",
+        "bounds": "[480,809][659,845]",
+        "class": "android.widget.TextView"
+      },
+      {
+        "text": "Hair Glow Mode \ud83d\udc81\u200d\u2640\ufe0f",
+        "bounds": "[68,955][292,991]",
+        "class": "android.widget.TextView"
+      },
+      {
+        "text": "Switch on the shine \u2728 \ud83d\udcab \ud83c\udf1f Book Hair Treatment & use code STYLE to get 30% off discount code",
+        "bounds": "[68,992][592,1028]",
+        "class": "android.widget.TextView"
+      },
+      {
+        "text": "nearbuy",
+        "bounds": "[114,911][197,943]",
+        "class": "android.widget.TextView"
+      },
+      {
+        "text": "\u2022",
+        "bounds": "[205,911][213,943]",
+        "class": "android.widget.TextView"
+      },
+      {
+        "text": "Now",
+        "bounds": "[221,911][267,943]",
+        "class": "android.widget.TextView"
+      },
+      {
+        "text": "Join the Q Trading Challenge Now",
+        "bounds": "[68,1138][460,1174]",
+        "class": "android.widget.TextView"
+      },
+      {
+        "text": "Trade Futures and win a share of 20,000,000 Q tokens in rewards ",
+        "bounds": "[68,1175][652,1211]",
+        "class": "android.widget.TextView"
+      },
+      {
+        "text": "Binance",
+        "bounds": "[114,1094][197,1126]",
+        "class": "android.widget.TextView"
+      },
+      {
+        "text": "\u2022",
+        "bounds": "[205,1094][213,1126]",
+        "class": "android.widget.TextView"
+      },
+      {
+        "text": "3 minutes ago",
+        "bounds": "[221,1094][254,1126]",
+        "class": "android.widget.TextView"
+      },
+      {
+        "text": "Jio \u2014 airtel",
+        "bounds": "[37,0][270,60]",
+        "class": "android.widget.TextView"
+      },
+      {
+        "text": "Tue, Sep 2",
+        "bounds": "[278,172][442,219]",
+        "class": "android.widget.TextView"
+      },
+      {
+        "text": "6:03",
+        "bounds": "[183,225][536,395]",
+        "class": "android.widget.TextView"
+      },
+      {
+        "text": "#Nature\u2019s Little Songbirds# Listen to the melodies of beautiful small birds dancing... ",
+        "bounds": "[105,1523][615,1612]",
+        "class": "android.widget.TextView"
+      }
+    ],
+    "navigation_elements": [],
+    "screen_title": "",
+    "available_features": []
+  },
+  "feature_testing": {
+    "feature_tests": {
+      "app_stability": {
+        "success": true,
+        "details": {
+          "app_running": true,
+          "stability_check": "Passed"
+        }
+      }
+    },
+    "navigation_tests": {
+      "back_navigation": {
+        "success": true,
+        "details": "App remained responsive after back navigation"
+      }
+    },
+    "interaction_tests": {
+      "center_tap": {
+        "success": true,
+        "details": "Tapped at (360, 806), app remained responsive"
+      }
+    },
+    "overall_success": true
+  },
+  "overall_success": true,
+  "quality_score": 85.0
+}

@@ -1,0 +1,678 @@
+package com.secondbrain.app.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+
+@Composable
+fun SettingsScreen(
+    userEmail: String = "user@example.com",
+    userName: String = "John Doe",
+    userAvatar: String? = null,
+    onSignOut: () -> Unit = {},
+    onDeleteAccount: () -> Unit = {},
+    onExportData: () -> Unit = {},
+    onImportData: () -> Unit = {},
+    modifier: Modifier = Modifier
+) {
+    var isDarkMode by remember { mutableStateOf(false) }
+    var notificationsEnabled by remember { mutableStateOf(true) }
+    var syncEnabled by remember { mutableStateOf(true) }
+    var analyticsEnabled by remember { mutableStateOf(true) }
+    var aiTrainingEnabled by remember { mutableStateOf(true) }
+    var biometricEnabled by remember { mutableStateOf(false) }
+    var autoBackup by remember { mutableStateOf(true) }
+    var selectedTheme by remember { mutableStateOf("System") }
+    var selectedLanguage by remember { mutableStateOf("English") }
+    var showDeleteDialog by remember { mutableStateOf(false) }
+    var showExportDialog by remember { mutableStateOf(false) }
+    
+    val themes = listOf("Light", "Dark", "System")
+    val languages = listOf("English", "Spanish", "French", "German", "Japanese")
+    
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .background(Color(0xFFF8F9FA))
+    ) {
+        // Settings Header
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(80.dp),
+            shape = RoundedCornerShape(0.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = Color.White
+            ),
+            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(16.dp)
+            ) {
+                Icon(
+                    Icons.Default.Settings,
+                    contentDescription = "Settings",
+                    tint = Color(0xFF666666),
+                    modifier = Modifier.size(24.dp)
+                )
+                Spacer(modifier = Modifier.width(12.dp))
+                Text(
+                    text = "Settings",
+                    fontSize = 18.sp,
+fontWeight = FontWeight.Medium,
+                    color = Color(0xFF1A1A1A)
+                )
+            }
+        }
+        
+        LazyColumn(
+            contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            // Profile Section
+            item {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = Color.White
+                    ),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.padding(20.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        // Avatar
+                        Box(
+                            modifier = Modifier
+                                .size(64.dp)
+                                .background(
+                                    color = Color(0xFFE91E63),
+                                    shape = CircleShape
+                                ),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            if (userAvatar != null) {
+                                // TODO: Load user avatar image
+                                Icon(
+                                    Icons.Default.Person,
+                                    contentDescription = "Profile",
+                                    tint = Color.White,
+                                    modifier = Modifier.size(32.dp)
+                                )
+                            } else {
+                                Text(
+                                    text = userName.take(1).uppercase(),
+                                    fontSize = 20.sp,
+fontWeight = FontWeight.Medium,
+                                    color = Color.White
+                                )
+                            }
+                        }
+                        
+                        Spacer(modifier = Modifier.width(16.dp))
+                        
+                        Column(
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text(
+                                text = userName,
+                                fontSize = 16.sp,
+fontWeight = FontWeight.Medium,
+                                color = Color(0xFF1A1A1A)
+                            )
+                            
+                            Text(
+                                text = userEmail,
+                                fontSize = 14.sp,
+                                color = Color(0xFF666666)
+                            )
+                            
+                            Spacer(modifier = Modifier.height(8.dp))
+                            
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(8.dp)
+                                        .background(
+                                            color = Color(0xFF059669),
+                                            shape = CircleShape
+                                        )
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(
+                                    text = "Synced",
+                                    fontSize = 12.sp,
+                                    color = Color(0xFF059669)
+                                )
+                            }
+                        }
+                        
+                        IconButton(
+                            onClick = { /* TODO: Edit profile */ }
+                        ) {
+                            Icon(
+                                Icons.Default.Edit,
+                                contentDescription = "Edit Profile",
+                                tint = Color(0xFF666666)
+                            )
+                        }
+                    }
+                }
+            }
+            
+            // Appearance Section
+            item {
+                SettingsSection(
+                    title = "Appearance",
+                    icon = Icons.Default.Palette
+                ) {
+                    SettingsDropdownItem(
+                        title = "Theme",
+                        subtitle = "Choose your preferred theme",
+                        selectedValue = selectedTheme,
+                        options = themes,
+                        onSelectionChange = { selectedTheme = it }
+                    )
+                    
+                    SettingsSwitchItem(
+                        title = "Dark Mode",
+                        subtitle = "Use dark theme",
+                        checked = isDarkMode,
+                        onCheckedChange = { isDarkMode = it }
+                    )
+                }
+            }
+            
+            // Preferences Section
+            item {
+                SettingsSection(
+                    title = "Preferences",
+                    icon = Icons.Default.Tune
+                ) {
+                    SettingsDropdownItem(
+                        title = "Language",
+                        subtitle = "Choose your language",
+                        selectedValue = selectedLanguage,
+                        options = languages,
+                        onSelectionChange = { selectedLanguage = it }
+                    )
+                    
+                    SettingsSwitchItem(
+                        title = "Notifications",
+                        subtitle = "Receive push notifications",
+                        checked = notificationsEnabled,
+                        onCheckedChange = { notificationsEnabled = it }
+                    )
+                    
+                    SettingsSwitchItem(
+                        title = "Analytics",
+                        subtitle = "Help improve the app",
+                        checked = analyticsEnabled,
+                        onCheckedChange = { analyticsEnabled = it }
+                    )
+                    
+                    SettingsSwitchItem(
+                        title = "AI Training",
+                        subtitle = "Enable AI-powered features",
+                        checked = aiTrainingEnabled,
+                        onCheckedChange = { aiTrainingEnabled = it }
+                    )
+                }
+            }
+            
+            // Security Section
+            item {
+                SettingsSection(
+                    title = "Security",
+                    icon = Icons.Default.Security
+                ) {
+                    SettingsSwitchItem(
+                        title = "Biometric Authentication",
+                        subtitle = "Use fingerprint or face unlock",
+                        checked = biometricEnabled,
+                        onCheckedChange = { biometricEnabled = it }
+                    )
+                    
+                    SettingsClickableItem(
+                        title = "Change Password",
+                        subtitle = "Update your password",
+                        icon = Icons.Default.Lock,
+                        onClick = { /* TODO: Change password */ }
+                    )
+                    
+                    SettingsClickableItem(
+                        title = "Two-Factor Authentication",
+                        subtitle = "Add an extra layer of security",
+                        icon = Icons.Default.Shield,
+                        onClick = { /* TODO: Setup 2FA */ }
+                    )
+                }
+            }
+            
+            // Data & Sync Section
+            item {
+                SettingsSection(
+                    title = "Data & Sync",
+                    icon = Icons.Default.Sync
+                ) {
+                    SettingsSwitchItem(
+                        title = "Sync Data",
+                        subtitle = "Sync across all devices",
+                        checked = syncEnabled,
+                        onCheckedChange = { syncEnabled = it }
+                    )
+                    
+                    SettingsSwitchItem(
+                        title = "Auto Backup",
+                        subtitle = "Automatically backup your data",
+                        checked = autoBackup,
+                        onCheckedChange = { autoBackup = it }
+                    )
+                    
+                    SettingsClickableItem(
+                        title = "Export Data",
+                        subtitle = "Download your data",
+                        icon = Icons.Default.FileDownload,
+                        onClick = { showExportDialog = true }
+                    )
+                    
+                    SettingsClickableItem(
+                        title = "Import Data",
+                        subtitle = "Import from file",
+                        icon = Icons.Default.FileUpload,
+                        onClick = onImportData
+                    )
+                }
+            }
+            
+            // About Section
+            item {
+                SettingsSection(
+                    title = "About",
+                    icon = Icons.Default.Info
+                ) {
+                    SettingsClickableItem(
+                        title = "App Version",
+                        subtitle = "1.0.0 (Build 1)",
+                        icon = Icons.Default.AppSettingsAlt,
+                        onClick = { /* TODO: Show version info */ }
+                    )
+                    
+                    SettingsClickableItem(
+                        title = "Terms of Service",
+                        subtitle = "Read our terms",
+                        icon = Icons.Default.Description,
+                        onClick = { /* TODO: Open terms */ }
+                    )
+                    
+                    SettingsClickableItem(
+                        title = "Privacy Policy",
+                        subtitle = "Read our privacy policy",
+                        icon = Icons.Default.PrivacyTip,
+                        onClick = { /* TODO: Open privacy policy */ }
+                    )
+                    
+                    SettingsClickableItem(
+                        title = "Help & Support",
+                        subtitle = "Get help or contact us",
+                        icon = Icons.Default.Help,
+                        onClick = { /* TODO: Open support */ }
+                    )
+                }
+            }
+            
+            // Danger Zone
+            item {
+                SettingsSection(
+                    title = "Danger Zone",
+                    icon = Icons.Default.Warning,
+                    titleColor = Color(0xFFE53E3E)
+                ) {
+                    SettingsClickableItem(
+                        title = "Sign Out",
+                        subtitle = "Sign out of your account",
+                        icon = Icons.Default.ExitToApp,
+                        titleColor = Color(0xFFE53E3E),
+                        onClick = onSignOut
+                    )
+                    
+                    SettingsClickableItem(
+                        title = "Delete Account",
+                        subtitle = "Permanently delete your account",
+                        icon = Icons.Default.DeleteForever,
+                        titleColor = Color(0xFFE53E3E),
+                        onClick = { showDeleteDialog = true }
+                    )
+                }
+            }
+        }
+    }
+    
+    // Delete Account Confirmation Dialog
+    if (showDeleteDialog) {
+        AlertDialog(
+            onDismissRequest = { showDeleteDialog = false },
+            title = {
+                Text(
+                    text = "Delete Account",
+                    fontSize = 18.sp,
+fontWeight = FontWeight.Medium,
+                    color = Color(0xFFE53E3E)
+                )
+            },
+            text = {
+                Text(
+                    text = "This action cannot be undone. All your data will be permanently deleted.",
+                    fontSize = 14.sp,
+                    color = Color(0xFF666666)
+                )
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showDeleteDialog = false
+                        onDeleteAccount()
+                    },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color(0xFFE53E3E)
+                    )
+                ) {
+                    Text("Delete")
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = { showDeleteDialog = false }
+                ) {
+                    Text("Cancel")
+                }
+            }
+        )
+    }
+    
+    // Export Data Dialog
+    if (showExportDialog) {
+        AlertDialog(
+            onDismissRequest = { showExportDialog = false },
+            title = {
+                Text(
+                    text = "Export Data",
+                    fontSize = 18.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                )
+            },
+            text = {
+                Column {
+                    Text(
+                        text = "Choose export format:",
+                        fontSize = 14.sp,
+                        color = Color(0xFF666666)
+                    )
+                    
+                    Spacer(modifier = Modifier.height(16.dp))
+                    
+                    listOf("JSON", "CSV", "HTML").forEach { format ->
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable {
+                                    showExportDialog = false
+                                    onExportData()
+                                }
+                                .padding(vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                Icons.Default.FileDownload,
+                                contentDescription = format,
+                                tint = Color(0xFF666666),
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Text(
+                                text = "$format Format",
+                                style = typography.bodyMedium
+                            )
+                        }
+                    }
+                }
+            },
+            confirmButton = {},
+            dismissButton = {
+                TextButton(
+                    onClick = { showExportDialog = false }
+                ) {
+                    Text("Cancel")
+                }
+            }
+        )
+    }
+}
+
+@Composable
+private fun SettingsSection(
+    title: String,
+    icon: ImageVector,
+    titleColor: Color = Color(0xFF1A1A1A),
+    content: @Composable ColumnScope.() -> Unit
+) {
+    Column {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.padding(bottom = 12.dp)
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = title,
+                tint = titleColor,
+                modifier = Modifier.size(20.dp)
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(
+                text = title,
+                fontSize = 16.sp,
+fontWeight = FontWeight.Medium,
+                color = titleColor
+            )
+        }
+        
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = Color.White
+            ),
+            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        ) {
+            Column(
+                modifier = Modifier.padding(20.dp),
+                content = content
+            )
+        }
+    }
+}
+
+@Composable
+private fun SettingsSwitchItem(
+    title: String,
+    subtitle: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(
+            modifier = Modifier.weight(1f)
+        ) {
+            Text(
+                text = title,
+                fontSize = 16.sp,
+fontWeight = FontWeight.Medium,
+                color = Color(0xFF1A1A1A)
+            )
+            Text(
+                text = subtitle,
+                fontSize = 14.sp,
+                color = Color(0xFF666666)
+            )
+        }
+        
+        Switch(
+            checked = checked,
+            onCheckedChange = onCheckedChange,
+            colors = SwitchDefaults.colors(
+                checkedThumbColor = Color(0xFFE91E63),
+                checkedTrackColor = Color(0xFFE91E63).copy(alpha = 0.3f)
+            )
+        )
+    }
+}
+
+@Composable
+private fun SettingsClickableItem(
+    title: String,
+    subtitle: String,
+    icon: ImageVector,
+    titleColor: Color = Color(0xFF1A1A1A),
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clickable { onClick() }
+            .padding(vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = title,
+            tint = titleColor,
+            modifier = Modifier.size(24.dp)
+        )
+        
+        Spacer(modifier = Modifier.width(16.dp))
+        
+        Column(
+            modifier = Modifier.weight(1f)
+        ) {
+            Text(
+                text = title,
+                fontSize = 16.sp,
+fontWeight = FontWeight.Medium,
+                color = titleColor
+            )
+            Text(
+                text = subtitle,
+                fontSize = 14.sp,
+                color = Color(0xFF666666)
+            )
+        }
+        
+        Icon(
+            Icons.Default.ChevronRight,
+            contentDescription = "Go",
+            tint = Color(0xFF666666),
+            modifier = Modifier.size(20.dp)
+        )
+    }
+}
+
+@Composable
+private fun SettingsDropdownItem(
+    title: String,
+    subtitle: String,
+    selectedValue: String,
+    options: List<String>,
+    onSelectionChange: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    var expanded by remember { mutableStateOf(false) }
+    
+    Column(modifier = modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable { expanded = true }
+                .padding(vertical = 8.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(
+                modifier = Modifier.weight(1f)
+            ) {
+                Text(
+                    text = title,
+                    fontSize = 16.sp,
+fontWeight = FontWeight.Medium,
+                    color = Color(0xFF1A1A1A)
+                )
+                Text(
+                    text = subtitle,
+                    fontSize = 14.sp,
+                    color = Color(0xFF666666)
+                )
+            }
+            
+            Row(
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = selectedValue,
+                    fontSize = 14.sp,
+fontWeight = FontWeight.Medium,
+                    color = Color(0xFFE91E63)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Icon(
+                    Icons.Default.ExpandMore,
+                    contentDescription = "Expand",
+                    tint = Color(0xFF666666),
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+        }
+        
+        DropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false }
+        ) {
+            options.forEach { option ->
+                DropdownMenuItem(
+                    text = { Text(option) },
+                    onClick = {
+                        onSelectionChange(option)
+                        expanded = false
+                    }
+                )
+            }
+        }
+    }
+}

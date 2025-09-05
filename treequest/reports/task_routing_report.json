@@ -1,0 +1,76 @@
+{
+  "CRITICAL": [
+    {
+      "id": "navigation_fix",
+      "title": "Fix Navigation System (CRITICAL)",
+      "description": "Fix navigation system - 80% of screens not accessible",
+      "subtasks": 4,
+      "dependencies": []
+    },
+    {
+      "id": "core_functionality_fix",
+      "title": "Fix Core Functionality (CRITICAL)",
+      "description": "Fix core functionality - navigation_working, feature_access, interactions not working",
+      "subtasks": 4,
+      "dependencies": [
+        "navigation_fix"
+      ]
+    }
+  ],
+  "HIGH": [
+    {
+      "id": "screen_implementation",
+      "title": "Implement Missing Screens (HIGH)",
+      "description": "Implement missing screens: knowledge, bookmarks, actionables, learning",
+      "subtasks": 5,
+      "dependencies": [
+        "navigation_fix",
+        "core_functionality_fix"
+      ]
+    },
+    {
+      "id": "home_screen_features",
+      "title": "Complete Home Screen Features (HIGH)",
+      "description": "Complete home screen features - 85.7% gap",
+      "subtasks": 5,
+      "dependencies": [
+        "core_functionality_fix"
+      ]
+    }
+  ],
+  "MEDIUM": [
+    {
+      "id": "button_functionality",
+      "title": "Fix Button Functionality (MEDIUM)",
+      "description": "Fix button functionality - 75% of buttons missing/non-functional",
+      "subtasks": 3,
+      "dependencies": [
+        "core_functionality_fix"
+      ]
+    },
+    {
+      "id": "design_system_application",
+      "title": "Apply Design System (MEDIUM)",
+      "description": "Apply design system - 100% gap in colors, gradients, spacing",
+      "subtasks": 5,
+      "dependencies": [
+        "screen_implementation",
+        "home_screen_features"
+      ]
+    }
+  ],
+  "LOW": [
+    {
+      "id": "rebuild_testing_system",
+      "title": "Rebuild Testing System (LOW)",
+      "description": "Rebuild testing system to work with functional app after fixes",
+      "subtasks": 5,
+      "dependencies": [
+        "screen_implementation",
+        "home_screen_features",
+        "button_functionality",
+        "design_system_application"
+      ]
+    }
+  ]
+}

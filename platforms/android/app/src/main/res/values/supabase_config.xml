@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="supabase_url">https://srjirjaldpdvsafsuyves.supabase.co</string>
+    <string name="supabase_anon_key">your_anon_key_here</string>
+</resources>

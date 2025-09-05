@@ -1,0 +1,79 @@
+import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
+import { useState, useEffect } from 'react';
+import { Card, CardContent } from '../../components/ui/Card/Card';
+import { Button } from '../../components/ui/Button/Button';
+import { cn } from '../../lib/utils';
+export const PWAInstaller = ({ className }) => {
+    const [deferredPrompt, setDeferredPrompt] = useState(null);
+    const [isInstallable, setIsInstallable] = useState(false);
+    const [isInstalled, setIsInstalled] = useState(false);
+    const [isOnline, setIsOnline] = useState(navigator.onLine);
+    const [showInstallPrompt, setShowInstallPrompt] = useState(false);
+    useEffect(() => {
+        // Check if app is already installed
+        const checkInstalled = () => {
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches;
+            const isInWebAppiOS = window.navigator.standalone === true;
+            setIsInstalled(isStandalone || isInWebAppiOS);
+        };
+        checkInstalled();
+        // Listen for install prompt
+        const handleBeforeInstallPrompt = (e) => {
+            e.preventDefault();
+            setDeferredPrompt(e);
+            setIsInstallable(true);
+            setShowInstallPrompt(true);
+        };
+        // Listen for successful installation
+        const handleAppInstalled = () => {
+            setIsInstalled(true);
+            setDeferredPrompt(null);
+            setIsInstallable(false);
+            setShowInstallPrompt(false);
+        };
+        // Listen for online/offline status
+        const handleOnline = () => setIsOnline(true);
+        const handleOffline = () => setIsOnline(false);
+        window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+        window.addEventListener('appinstalled', handleAppInstalled);
+        window.addEventListener('online', handleOnline);
+        window.addEventListener('offline', handleOffline);
+        return () => {
+            window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+            window.removeEventListener('appinstalled', handleAppInstalled);
+            window.removeEventListener('online', handleOnline);
+            window.removeEventListener('offline', handleOffline);
+        };
+    }, []);
+    const handleInstallClick = async () => {
+        if (!deferredPrompt)
+            return;
+        try {
+            await deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            if (outcome === 'accepted') {
+                console.log('✅ User accepted the install prompt');
+                setIsInstalled(true);
+            }
+            else {
+                console.log('❌ User dismissed the install prompt');
+            }
+            setDeferredPrompt(null);
+            setShowInstallPrompt(false);
+        }
+        catch (error) {
+            console.error('❌ Install prompt failed:', error);
+        }
+    };
+    const handleDismissPrompt = () => {
+        setShowInstallPrompt(false);
+    };
+    // Don't render if app is already installed or not installable
+    if (isInstalled || (!isInstallable && !showInstallPrompt)) {
+        return null;
+    }
+    return (_jsxs(_Fragment, { children: [showInstallPrompt && (_jsx("div", { className: "fixed bottom-4 left-4 right-4 z-50 md:left-auto md:right-4 md:w-96", children: _jsx(Card, { className: "border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50 shadow-lg", children: _jsx(CardContent, { className: "p-4", children: _jsxs("div", { className: "flex items-start space-x-3", children: [_jsx("div", { className: "w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center text-white text-lg", children: "\uD83D\uDCF1" }), _jsxs("div", { className: "flex-1", children: [_jsx("h4", { className: "font-semibold text-gray-900 mb-1", children: "Install Brain Spark" }), _jsx("p", { className: "text-sm text-gray-600 mb-3", children: "Get the full app experience with offline access and native features." }), _jsxs("div", { className: "flex space-x-2", children: [_jsx(Button, { size: "sm", onClick: handleInstallClick, className: "bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700", children: "Install App" }), _jsx(Button, { size: "sm", variant: "outline", onClick: handleDismissPrompt, children: "Later" })] })] }), _jsx("button", { onClick: handleDismissPrompt, className: "text-gray-400 hover:text-gray-600", children: "\u2715" })] }) }) }) })), _jsx("div", { className: cn("fixed top-4 right-4 z-40", className), children: _jsxs("div", { className: "flex flex-col space-y-2", children: [_jsxs("div", { className: cn("px-3 py-2 rounded-lg shadow-md flex items-center space-x-2 text-sm font-medium", isOnline
+                                ? "bg-green-100 text-green-800 border border-green-200"
+                                : "bg-red-100 text-red-800 border border-red-200"), children: [_jsx("div", { className: cn("w-2 h-2 rounded-full", isOnline ? "bg-green-500" : "bg-red-500") }), _jsx("span", { children: isOnline ? 'Online' : 'Offline' })] }), isInstallable && (_jsx(Card, { className: "border-purple-200 bg-purple-50 shadow-md", children: _jsx(CardContent, { className: "p-3", children: _jsxs("div", { className: "flex items-center space-x-2", children: [_jsx("div", { className: "w-2 h-2 bg-purple-500 rounded-full animate-pulse" }), _jsx("span", { className: "text-xs text-purple-700 font-medium", children: "Installable" })] }) }) })), isInstalled && (_jsx(Card, { className: "border-green-200 bg-green-50 shadow-md", children: _jsx(CardContent, { className: "p-3", children: _jsxs("div", { className: "flex items-center space-x-2", children: [_jsx("div", { className: "w-2 h-2 bg-green-500 rounded-full" }), _jsx("span", { className: "text-xs text-green-700 font-medium", children: "Installed" })] }) }) }))] }) })] }));
+};
+export default PWAInstaller;

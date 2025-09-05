@@ -1,0 +1,420 @@
+package com.secondbrain.app.ui.screens
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+// Removed missing glass components - using Material Design instead
+
+@Composable
+fun AuthenticationScreen(
+    onGoogleSignIn: () -> Unit = {},
+    onGitHubSignIn: () -> Unit = {},
+    onEmailSignIn: (String, String) -> Unit = { _, _ -> },
+    onCreateAccount: (String, String, String) -> Unit = { _, _, _ -> },
+    modifier: Modifier = Modifier
+) {
+    var isSignUp by remember { mutableStateOf(false) }
+    var email by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
+    var name by remember { mutableStateOf("") }
+    var isLoading by remember { mutableStateOf(false) }
+    var errorMessage by remember { mutableStateOf<String?>(null) }
+    
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .background(
+                brush = Brush.verticalGradient(
+                    colors = listOf(
+                        Color(0xFF667eea),
+                        Color(0xFF764ba2),
+                        Color(0xFFF093FB)
+                    )
+                )
+            )
+    ) {
+        // Background pattern
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(
+                    brush = Brush.radialGradient(
+                        colors = listOf(
+                            Color.White.copy(alpha = 0.1f),
+                            Color.Transparent
+                        ),
+                        radius = 800f
+                    )
+                )
+        )
+        
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            // App Logo and Title
+            Box(
+                modifier = Modifier
+                    .size(120.dp)
+                    .background(
+                        color = Color.White.copy(alpha = 0.2f),
+                        shape = RoundedCornerShape(30.dp)
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    Icons.Default.Psychology,
+                    contentDescription = "Brain Spark",
+                    tint = Color.White,
+                    modifier = Modifier.size(64.dp)
+                )
+            }
+            
+            Spacer(modifier = Modifier.height(24.dp))
+            
+            Text(
+                text = "Brain Spark",
+                fontSize = 28.sp,
+fontWeight = FontWeight.Medium,
+                color = Color.White
+            )
+            
+            Text(
+                text = "Your Second Brain for Knowledge Management",
+                fontSize = 16.sp,
+                color = Color.White.copy(alpha = 0.8f),
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(horizontal = 16.dp)
+            )
+            
+            Spacer(modifier = Modifier.height(48.dp))
+            
+            // Main Authentication Card
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(24.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = Color.White.copy(alpha = 0.15f)
+                )
+            ) {
+                Column(
+                    modifier = Modifier.padding(32.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        text = if (isSignUp) "Create Account" else "Welcome Back",
+                        fontSize = 20.sp,
+fontWeight = FontWeight.Medium,
+                        color = Color.White
+                    )
+                    
+                    Text(
+                        text = if (isSignUp) "Join thousands of knowledge seekers" else "Sign in to continue your journey",
+                        fontSize = 14.sp,
+                        color = Color.White.copy(alpha = 0.7f),
+                        textAlign = TextAlign.Center
+                    )
+                    
+                    Spacer(modifier = Modifier.height(32.dp))
+                    
+                    // Social Login Buttons
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        SocialLoginButton(
+                            text = if (isSignUp) "Sign up with Google" else "Continue with Google",
+                            icon = Icons.Default.Login, // Using placeholder icon
+                            backgroundColor = Color.White,
+                            contentColor = Color(0xFF1A1A1A),
+                            onClick = onGoogleSignIn,
+                            isLoading = isLoading
+                        )
+                        
+                        SocialLoginButton(
+                            text = if (isSignUp) "Sign up with GitHub" else "Continue with GitHub",
+                            icon = com.secondbrain.app.ui.icons.PlatformIcons.GitHub,
+                            backgroundColor = Color(0xFF24292E),
+                            contentColor = Color.White,
+                            onClick = onGitHubSignIn,
+                            isLoading = isLoading
+                        )
+                    }
+                    
+                    // Divider
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 24.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(1.dp)
+                                .background(Color.White.copy(alpha = 0.3f))
+                        )
+                        Text(
+                            text = "or",
+                            fontSize = 12.sp,
+                            color = Color.White.copy(alpha = 0.7f),
+                            modifier = Modifier.padding(horizontal = 16.dp)
+                        )
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(1.dp)
+                                .background(Color.White.copy(alpha = 0.3f))
+                        )
+                    }
+                    
+                    // Email Form
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        if (isSignUp) {
+                            AuthTextField(
+                                value = name,
+                                onValueChange = { name = it },
+                                label = "Full Name",
+                                icon = Icons.Default.Person,
+                                isError = false
+                            )
+                        }
+                        
+                        AuthTextField(
+                            value = email,
+                            onValueChange = { email = it },
+                            label = "Email",
+                            icon = Icons.Default.Email,
+                            isError = false
+                        )
+                        
+                        AuthTextField(
+                            value = password,
+                            onValueChange = { password = it },
+                            label = "Password",
+                            icon = Icons.Default.Lock,
+                            isPassword = true,
+                            isError = false
+                        )
+                    }
+                    
+                    // Error Message
+                    errorMessage?.let { error ->
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            text = error,
+                            fontSize = 12.sp,
+                            color = Color(0xFFFF6B6B),
+                            textAlign = TextAlign.Center
+                        )
+                    }
+                    
+                    Spacer(modifier = Modifier.height(24.dp))
+                    
+                    // Submit Button
+                    Button(
+                        onClick = {
+                            isLoading = true
+                            errorMessage = null
+                            if (isSignUp) {
+                                onCreateAccount(name, email, password)
+                            } else {
+                                onEmailSignIn(email, password)
+                            }
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(56.dp),
+                        enabled = !isLoading && email.isNotEmpty() && password.isNotEmpty() && 
+                                 (!isSignUp || name.isNotEmpty()),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color(0xFFE91E63),
+                            disabledContainerColor = Color.Gray
+                        ),
+                        shape = RoundedCornerShape(16.dp)
+                    ) {
+                        if (isLoading) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(24.dp),
+                                color = Color.White,
+                                strokeWidth = 2.dp
+                            )
+                        } else {
+                            Text(
+                                text = if (isSignUp) "Create Account" else "Sign In",
+                                fontSize = 16.sp,
+fontWeight = FontWeight.Medium,
+                                color = Color.White
+                            )
+                        }
+                    }
+                    
+                    Spacer(modifier = Modifier.height(16.dp))
+                    
+                    // Toggle Sign Up/Sign In
+                    TextButton(
+                        onClick = { 
+                            isSignUp = !isSignUp
+                            errorMessage = null
+                            name = ""
+                            email = ""
+                            password = ""
+                        }
+                    ) {
+                        Text(
+                            text = if (isSignUp) "Already have an account? Sign In" else "Don't have an account? Sign Up",
+                            fontSize = 14.sp,
+                            color = Color.White.copy(alpha = 0.8f)
+                        )
+                    }
+                    
+                    if (!isSignUp) {
+                        TextButton(
+                            onClick = { /* TODO: Implement forgot password */ }
+                        ) {
+                            Text(
+                                text = "Forgot Password?",
+                                fontSize = 14.sp,
+                                color = Color.White.copy(alpha = 0.8f)
+                            )
+                        }
+                    }
+                }
+            }
+            
+            Spacer(modifier = Modifier.height(24.dp))
+            
+            // Terms and Privacy
+            Text(
+                text = "By continuing, you agree to our Terms of Service and Privacy Policy",
+                fontSize = 12.sp,
+                color = Color.White.copy(alpha = 0.6f),
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(horizontal = 16.dp)
+            )
+        }
+    }
+}
+
+@Composable
+private fun SocialLoginButton(
+    text: String,
+    icon: ImageVector,
+    backgroundColor: Color,
+    contentColor: Color,
+    onClick: () -> Unit,
+    isLoading: Boolean,
+    modifier: Modifier = Modifier
+) {
+    Button(
+        onClick = onClick,
+        modifier = modifier
+            .fillMaxWidth()
+            .height(56.dp),
+        enabled = !isLoading,
+        colors = ButtonDefaults.buttonColors(
+            containerColor = backgroundColor,
+            contentColor = contentColor
+        ),
+        shape = RoundedCornerShape(16.dp),
+        elevation = ButtonDefaults.buttonElevation(
+            defaultElevation = 0.dp
+        )
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                modifier = Modifier.size(20.dp)
+            )
+            Spacer(modifier = Modifier.width(12.dp))
+            Text(
+                text = text,
+                fontSize = 16.sp,
+                    fontWeight = FontWeight.Medium
+                )
+            )
+        }
+    }
+}
+
+@Composable
+private fun AuthTextField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    label: String,
+    icon: ImageVector,
+    isPassword: Boolean = false,
+    isError: Boolean = false,
+    modifier: Modifier = Modifier
+) {
+    var isPasswordVisible by remember { mutableStateOf(false) }
+    
+    OutlinedTextField(
+        value = value,
+        onValueChange = onValueChange,
+        label = { Text(label) },
+        leadingIcon = {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = Color.White.copy(alpha = 0.7f)
+            )
+        },
+        trailingIcon = if (isPassword) {
+            {
+                IconButton(
+                    onClick = { isPasswordVisible = !isPasswordVisible }
+                ) {
+                    Icon(
+                        imageVector = if (isPasswordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                        contentDescription = if (isPasswordVisible) "Hide password" else "Show password",
+                        tint = Color.White.copy(alpha = 0.7f)
+                    )
+                }
+            }
+        } else null,
+        visualTransformation = if (isPassword && !isPasswordVisible) {
+            androidx.compose.ui.text.input.PasswordVisualTransformation()
+        } else {
+            androidx.compose.ui.text.input.VisualTransformation.None
+        },
+        modifier = modifier.fillMaxWidth(),
+        singleLine = true,
+        isError = isError,
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedTextColor = Color.White,
+            unfocusedTextColor = Color.White.copy(alpha = 0.8f),
+            focusedBorderColor = Color.White.copy(alpha = 0.8f),
+            unfocusedBorderColor = Color.White.copy(alpha = 0.4f),
+            focusedLabelColor = Color.White.copy(alpha = 0.8f),
+            unfocusedLabelColor = Color.White.copy(alpha = 0.6f),
+            cursorColor = Color.White,
+            errorBorderColor = Color(0xFFFF6B6B),
+            errorLabelColor = Color(0xFFFF6B6B)
+        ),
+        shape = RoundedCornerShape(12.dp)
+    )
+}

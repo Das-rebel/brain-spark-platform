@@ -1,0 +1,90 @@
+{
+  "android_figma_compliance": {
+    "name": "Android Figma Design Compliance Implementation",
+    "description": "Redesign Android app to match Figma specifications with 90%+ compliance",
+    "primary_agent": "mobile_architect",
+    "secondary_agent": "android_engineer",
+    "tasks": [
+      {
+        "id": "AFC.1",
+        "title": "Implement Android Glassmorphism Design System",
+        "description": "Create glassmorphism design system for Android using Jetpack Compose with backdrop blur, transparency effects, and gradient backgrounds matching Figma specifications.",
+        "estimated_duration": 120,
+        "priority": "high",
+        "components": ["glassmorphism_cards", "blur_effects", "gradient_backgrounds", "transparency_system"]
+      },
+      {
+        "id": "AFC.2",
+        "title": "Redesign Home Screen (Main Dashboard)",
+        "description": "Redesign the main dashboard screen with glassmorphism styling, modern cards, hero section, feature showcase, and platform integration buttons as shown in Figma home.png.",
+        "estimated_duration": 90,
+        "priority": "high",
+        "components": ["hero_section", "feature_showcase", "platform_buttons", "modern_cards"]
+      },
+      {
+        "id": "AFC.3",
+        "title": "Build Knowledge Hub Screen",
+        "description": "Implement Knowledge Hub screen with AI chat interface, smart collections, semantic search, smart actionables, platform integration, and quick stats as shown in Figma designs.",
+        "estimated_duration": 150,
+        "priority": "high",
+        "components": ["ai_chat", "smart_collections", "semantic_search", "actionables", "platform_integration", "quick_stats"]
+      },
+      {
+        "id": "AFC.4",
+        "title": "Create Bookmarks Management Screen",
+        "description": "Build bookmarks management interface with smart collections, bulk actions panel, advanced search, and glassmorphism cards as shown in Figma bookmarks.png.",
+        "estimated_duration": 120,
+        "priority": "high",
+        "components": ["smart_collections", "bulk_actions", "advanced_search", "bookmark_cards"]
+      },
+      {
+        "id": "AFC.5",
+        "title": "Implement Actionables Tracking Screen",
+        "description": "Create actionables tracking interface with task management, progress tracking, smart categorization, and modern UI components as shown in Figma actionables.png.",
+        "estimated_duration": 105,
+        "priority": "medium",
+        "components": ["task_management", "progress_tracking", "smart_categorization", "priority_system"]
+      },
+      {
+        "id": "AFC.6",
+        "title": "Build Learning Paths Builder Screen",
+        "description": "Implement learning paths builder with AI learning path creation, custom action builder, interactive components, and progress visualization as shown in Figma learning-paths.png.",
+        "estimated_duration": 135,
+        "priority": "medium",
+        "components": ["ai_learning_paths", "custom_action_builder", "interactive_components", "progress_visualization"]
+      },
+      {
+        "id": "AFC.7",
+        "title": "Create Quick Actions Interface",
+        "description": "Build quick actions interface with platform integration, modern iconography, smooth interactions, and glassmorphism styling as shown in Figma quick-actions.png.",
+        "estimated_duration": 90,
+        "priority": "medium",
+        "components": ["platform_integration", "modern_icons", "smooth_interactions", "customizable_layout"]
+      },
+      {
+        "id": "AFC.8",
+        "title": "Implement Statistics Dashboard",
+        "description": "Create statistics dashboard with data visualization, progress metrics, glassmorphism styling, and interactive elements as shown in Figma stats.png.",
+        "estimated_duration": 105,
+        "priority": "medium",
+        "components": ["data_visualization", "progress_metrics", "interactive_charts", "export_capabilities"]
+      },
+      {
+        "id": "AFC.9",
+        "title": "Implement Core Design System & Navigation",
+        "description": "Create comprehensive design system including platform icons, navigation, typography, design tokens, and responsive design for consistent Android experience.",
+        "estimated_duration": 180,
+        "priority": "high",
+        "components": ["platform_icons", "navigation_system", "typography", "design_tokens", "responsive_design"]
+      },
+      {
+        "id": "AFC.10",
+        "title": "Animation & Performance Optimization",
+        "description": "Implement smooth animations, micro-interactions, and optimize performance for 60fps with efficient memory usage and battery optimization.",
+        "estimated_duration": 120,
+        "priority": "medium",
+        "components": ["animations", "micro_interactions", "performance_optimization", "battery_efficiency"]
+      }
+    ]
+  }
+}

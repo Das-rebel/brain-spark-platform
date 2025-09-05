@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brain Spark Design System - Styles & Glassmorphism -->
+
+    <!-- Base Card Styles -->
+    <style name="BrainSparkCard" parent="android:Widget">
+        <item name="android:background">@drawable/brain_spark_card_background</item>
+        <item name="android:layout_margin">@dimen/brain_spark_card_margin</item>
+        <item name="android:padding">@dimen/brain_spark_card_padding</item>
+        <item name="android:minHeight">@dimen/brain_spark_card_min_height</item>
+        <item name="android:radius">@dimen/brain_spark_radius_base</item>
+    </style>
+
+    <!-- Glassmorphism Card Variants -->
+    <style name="BrainSparkCard.Glass" parent="BrainSparkCard">
+        <item name="android:background">@drawable/brain_spark_glass_background</item>
+        <item name="android:alpha">0.8</item>
+    </style>
+
+    <style name="BrainSparkCard.Elevated" parent="BrainSparkCard">
+        <item name="android:elevation">@dimen/brain_spark_elevation_medium</item>
+        <item name="android:background">@drawable/brain_spark_elevated_card_background</item>
+    </style>
+
+    <style name="BrainSparkCard.Subtle" parent="BrainSparkCard">
+        <item name="android:background">@drawable/brain_spark_subtle_card_background</item>
+        <item name="android:alpha">0.95</item>
+    </style>
+
+    <!-- Text Styles -->
+    <style name="BrainSparkText" parent="android:Widget.TextView">
+        <item name="android:textColor">@color/brain_spark_text_primary</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+
+    <style name="BrainSparkText.Heading1" parent="BrainSparkText">
+        <item name="android:textSize">@dimen/brain_spark_text_4xl</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:lineSpacingExtra">8sp</item>
+    </style>
+
+    <style name="BrainSparkText.Heading2" parent="BrainSparkText">
+        <item name="android:textSize">@dimen/brain_spark_text_3xl</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:lineSpacingExtra">6sp</item>
+    </style>
+
+    <style name="BrainSparkText.Heading3" parent="BrainSparkText">
+        <item name="android:textSize">@dimen/brain_spark_text_2xl</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:lineSpacingExtra">4sp</item>
+    </style>
+
+    <style name="BrainSparkText.Body" parent="BrainSparkText">
+        <item name="android:textSize">@dimen/brain_spark_text_base</item>
+        <item name="android:lineSpacingExtra">2sp</item>
+    </style>
+
+    <style name="BrainSparkText.Caption" parent="BrainSparkText">
+        <item name="android:textSize">@dimen/brain_spark_text_sm</item>
+        <item name="android:textColor">@color/brain_spark_text_secondary</item>
+    </style>
+
+    <!-- Button Styles -->
+    <style name="BrainSparkButton" parent="android:Widget.Button">
+        <item name="android:background">@drawable/brain_spark_button_background</item>
+        <item name="android:textColor">@color/brain_spark_text_on_primary</item>
+        <item name="android:textSize">@dimen/brain_spark_text_base</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:radius">@dimen/brain_spark_radius_base</item>
+        <item name="android:paddingLeft">24dp</item>
+        <item name="android:paddingRight">24dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:elevation">@dimen/brain_spark_elevation_low</item>
+    </style>
+
+    <style name="BrainSparkButton.Primary" parent="BrainSparkButton">
+        <item name="android:background">@drawable/brain_spark_primary_button_background</item>
+    </style>
+
+    <style name="BrainSparkButton.Secondary" parent="BrainSparkButton">
+        <item name="android:background">@drawable/brain_spark_secondary_button_background</item>
+        <item name="android:textColor">@color/brain_spark_primary</item>
+    </style>
+
+    <style name="BrainSparkButton.Outline" parent="BrainSparkButton">
+        <item name="android:background">@drawable/brain_spark_outline_button_background</item>
+        <item name="android:textColor">@color/brain_spark_primary</item>
+    </style>
+
+    <!-- Input Field Styles -->
+    <style name="BrainSparkInput" parent="android:Widget.EditText">
+        <item name="android:background">@drawable/brain_spark_input_background</item>
+        <item name="android:textColor">@color/brain_spark_text_primary</item>
+        <item name="android:textColorHint">@color/brain_spark_text_secondary</item>
+        <item name="android:textSize">@dimen/brain_spark_text_base</item>
+        <item name="android:padding">16dp</item>
+        <item name="android:radius">@dimen/brain_spark_radius_base</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+
+    <!-- Screen Background Styles -->
+    <style name="BrainSparkScreen" parent="android:Widget">
+        <item name="android:background">@drawable/brain_spark_screen_background</item>
+    </style>
+
+    <style name="BrainSparkScreen.Hero" parent="BrainSparkScreen">
+        <item name="android:background">@drawable/brain_spark_hero_background</item>
+    </style>
+
+    <!-- Animation Styles (Note: Animations are handled in Compose/Kotlin code) -->
+    <style name="BrainSparkAnimation" parent="android:Widget">
+        <!-- Animation properties are handled programmatically in Compose -->
+    </style>
+
+    <!-- Platform Icon Styles -->
+    <style name="BrainSparkPlatformIcon">
+        <item name="android:layout_width">@dimen/brain_spark_icon_lg</item>
+        <item name="android:layout_height">@dimen/brain_spark_icon_lg</item>
+        <item name="android:scaleType">centerCrop</item>
+        <item name="android:background">@drawable/brain_spark_platform_icon_background</item>
+    </style>
+
+    <!-- Progress Bar Styles -->
+    <style name="BrainSparkProgressBar" parent="android:Widget.ProgressBar">
+        <item name="android:progressDrawable">@drawable/brain_spark_progress_bar</item>
+        <item name="android:minHeight">4dp</item>
+        <item name="android:maxHeight">4dp</item>
+    </style>
+</resources>

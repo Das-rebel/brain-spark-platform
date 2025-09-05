@@ -1,0 +1,37 @@
+# Task ID: 8
+# Title: Resolve Timeout Root Causes
+# Status: pending
+# Dependencies: 7
+# Priority: high
+# Description: Identify/fix core causes of timeouts (e.g., emulator CPU, app threading, ADB config); update tester and app code.
+# Details:
+Steps: 1. Profile emulator performance. 2. Optimize app init/threading. 3. Enhance ADB with higher timeouts/backoff. 4. Re-test.
+
+# Test Strategy:
+Achieve 100% navigation without timeouts.
+
+# Subtasks:
+## 1. Profile Emulator [pending]
+### Dependencies: None
+### Description: Use tools to check CPU/memory causing slowdowns.
+### Details:
+
+
+## 2. Optimize App Threading [pending]
+### Dependencies: None
+### Description: Update MainActivity/ navigation for async loading.
+### Details:
+
+
+## 3. Enhance ADB Config [pending]
+### Dependencies: None
+### Description: Increase timeouts/backoff in tester script.
+### Details:
+
+
+## 4. Full Re-Test [pending]
+### Dependencies: None
+### Description: Validate no timeouts post-optimizations.
+### Details:
+
+

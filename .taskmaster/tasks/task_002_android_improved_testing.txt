@@ -1,0 +1,25 @@
+# Task ID: 2
+# Title: Implement Navigation Flow Testing
+# Status: done
+# Dependencies: 1
+# Priority: high
+# Description: Build tests that simulate user navigation (taps, swipes, back) across all screens, measuring load times, responsiveness, and validating against GitHub expected flows.
+# Details:
+Steps: 1. Use ADB to simulate inputs. 2. Log navigation paths. 3. Check for failures/timeouts. 4. Compare with GitHub docs (e.g., BrainSparkNavigation.kt expectations).
+
+# Test Strategy:
+Execute full flows (e.g., home -> knowledge -> back); assert no crashes and <2s load.
+
+# Subtasks:
+## 1. Define Navigation Paths [done]
+### Dependencies: None
+### Description: Map expected flows from GitHub (e.g., home to knowledge).
+### Details:
+Reference BrainSparkNavigation.kt for routes.
+
+## 2. Simulate User Inputs [done]
+### Dependencies: None
+### Description: Use ADB to tap/swipe/navigate paths, log timings.
+### Details:
+Handle timeouts; measure FPS/load.
+

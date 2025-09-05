@@ -3,6 +3,7 @@ plugins {
     id 'kotlin-android'
     id 'org.jetbrains.kotlin.plugin.serialization'
     id 'com.google.devtools.ksp' version '1.9.22-1.0.16'
+    id 'com.google.dagger.hilt.android' version '2.48.1'
 }
 
 android {
@@ -22,10 +23,20 @@ android {
         }
     }
 
+    signingConfigs {
+        release {
+            storeFile file('release.keystore')
+            storePassword 'brainspark123'
+            keyAlias 'brainspark'
+            keyPassword 'brainspark123'
+        }
+    }
+
     buildTypes {
         release {
-            minifyEnabled false
+            minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.release
         }
     }
     compileOptions {
@@ -69,7 +80,10 @@ dependencies {
     // Web scraping
     implementation 'org.jsoup:jsoup:1.16.1'
     
-    // Dependency Injection - removed Hilt
+    // Dependency Injection - Hilt
+    implementation 'com.google.dagger:hilt-android:2.48.1'
+    ksp 'com.google.dagger:hilt-compiler:2.48.1'
+    implementation 'javax.inject:javax.inject:1'
     // Room dependencies with KSP
     implementation 'androidx.room:room-ktx:2.6.1'
     implementation 'androidx.room:room-runtime:2.6.1'
@@ -87,13 +101,32 @@ dependencies {
     implementation 'androidx.activity:activity-compose:1.8.2'
     implementation 'androidx.navigation:navigation-compose:2.7.6'
     
-    // Supabase dependencies - temporarily commented out for build stability
-    // Gson for JSON conversion
+    // Networking (Retrofit, OkHttp, Moshi)
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+    implementation 'com.squareup.retrofit2:converter-moshi:2.9.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
+    implementation 'com.squareup.moshi:moshi-kotlin:1.15.1'
+    ksp 'com.squareup.moshi:moshi-kotlin-codegen:1.15.1'
+
+    // Ktor (optional; remove if not used)
+    // implementation 'io.ktor:ktor-client-core:2.3.5'
+    // implementation 'io.ktor:ktor-client-okhttp:2.3.5'
+    // implementation 'io.ktor:ktor-client-content-negotiation:2.3.5'
+    // implementation 'io.ktor:ktor-serialization-kotlinx-json:2.3.5'
+
+    // Supabase dependencies for production integration
     implementation 'com.google.code.gson:gson:2.10.1'
-    // implementation 'io.github.jan-tennert.supabase:postgrest-kt:2.0.1'
-    // implementation 'io.github.jan-tennert.supabase:auth-kt:2.0.1'
-    // implementation 'io.ktor:ktor-client-android:2.3.5'
-    implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.0'
+    // Temporarily removed Supabase dependencies to enable APK generation
+    // Will be restored after initial APK build and testing
+    // implementation 'io.ktor:ktor-client-android:2.3.8'
+    // implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3'
+    
+    // DataStore for secure storage
+    implementation 'androidx.datastore:datastore-preferences:1.0.0'
+    
+    // Encrypted SharedPreferences for token storage
+    implementation 'androidx.security:security-crypto:1.1.0-alpha06'
     
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.junit.jupiter:junit-jupiter-engine:5.9.3'

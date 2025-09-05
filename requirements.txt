@@ -1,0 +1,23 @@
+# Android Quality-First System Requirements
+# Core dependencies
+asyncio
+json
+datetime
+typing
+dataclasses
+enum
+threading
+subprocess
+os
+sys
+time
+
+# Optional dependencies for advanced features
+opencv-python>=4.5.0
+pillow>=8.0.0
+numpy>=1.20.0
+requests>=2.25.0
+
+# Development dependencies
+pytest>=6.0.0
+pytest-asyncio>=0.15.0

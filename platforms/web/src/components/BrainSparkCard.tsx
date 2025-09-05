@@ -58,8 +58,8 @@ export const BrainSparkCard: React.FC<BrainSparkCardProps> = ({
   };
 
   const baseClasses = `
-    relative overflow-hidden rounded-2xl shadow-lg transition-all duration-250 ease-out
-    ${onClick ? 'cursor-pointer hover:shadow-xl hover:-translate-y-1' : ''}
+    relative overflow-hidden rounded-2xl shadow-lg transition-all duration-300 cubic-bezier(0.4, 0, 0.2, 1)
+    ${onClick ? 'cursor-pointer brain-spark-card-advanced hover:shadow-xl hover:-translate-y-2' : ''}
     ${getGradientClass(gradient)}
   `;
 
@@ -102,17 +102,17 @@ export const BrainSparkCard: React.FC<BrainSparkCardProps> = ({
           )}
           
           <h3 className={cn(
-            "text-lg font-medium leading-tight flex-1",
+            "brain-spark-typography-body font-semibold flex-1",
             getTextColor(gradient)
           )}>
             {title}
           </h3>
         </div>
         
-        {/* Description */}
+        {/* Enhanced Description */}
         {description && (
           <p className={cn(
-            "text-sm mb-4 leading-relaxed opacity-90",
+            "brain-spark-typography-caption mb-4 opacity-90",
             getTextColor(gradient)
           )}>
             {description}
@@ -191,7 +191,7 @@ export const BrainSparkActionCard: React.FC<{
     onClick={onClick}
     className="w-full"
   >
-    <button className="mt-2 px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg text-sm font-medium text-white transition-colors">
+    <button className="mt-2 px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg brain-spark-typography-caption font-medium text-white brain-spark-button-enhanced">
       {action}
     </button>
   </BrainSparkCard>

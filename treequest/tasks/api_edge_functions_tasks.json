@@ -1,0 +1,239 @@
+{
+  "project_info": {
+    "project_name": "Brain Spark - API Edge Functions Layer",
+    "description": "Develop complete TypeScript Edge Functions for API layer between Android app and PostgreSQL database",
+    "priority": "HIGH",
+    "estimated_effort": "High",
+    "dependencies": ["database_schema", "rls_security"],
+    "specialized_agent": "api-specialist",
+    "llm_providers": ["cerebras", "openai", "anthropic"],
+    "status": "pending"
+  },
+  "tasks": {
+    "bookmarks_api": {
+      "title": "Bookmarks CRUD API",
+      "description": "Implement complete CRUD operations for bookmarks with proper validation and error handling",
+      "priority": "HIGH",
+      "status": "pending",
+      "estimated_effort": "High",
+      "subtasks": [
+        {
+          "id": "bookmarks_1",
+          "title": "Create bookmarks-api.ts Edge Function",
+          "description": "Implement GET, POST, PUT, DELETE endpoints for bookmarks",
+          "status": "pending",
+          "estimated_effort": "Medium"
+        },
+        {
+          "id": "bookmarks_2",
+          "title": "Add input validation and sanitization",
+          "description": "Implement comprehensive input validation for all bookmark fields",
+          "status": "pending",
+          "estimated_effort": "Medium"
+        },
+        {
+          "id": "bookmarks_3",
+          "title": "Implement pagination and filtering",
+          "description": "Add pagination, search, and advanced filtering capabilities",
+          "status": "pending",
+          "estimated_effort": "Medium"
+        },
+        {
+          "id": "bookmarks_4",
+          "title": "Add error handling and logging",
+          "description": "Implement proper error responses and audit logging",
+          "status": "pending",
+          "estimated_effort": "Low"
+        }
+      ]
+    },
+    "learning_paths_api": {
+      "title": "Learning Paths API",
+      "description": "Implement API endpoints for learning paths management",
+      "priority": "HIGH",
+      "status": "pending",
+      "estimated_effort": "High",
+      "subtasks": [
+        {
+          "id": "learning_1",
+          "title": "Create learning-paths-api.ts",
+          "description": "Implement CRUD operations for learning paths",
+          "status": "pending",
+          "estimated_effort": "Medium"
+        },
+        {
+          "id": "learning_2",
+          "title": "Implement milestone management",
+          "description": "Add endpoints for learning path milestones",
+          "status": "pending",
+          "estimated_effort": "Medium"
+        },
+        {
+          "id": "learning_3",
+          "title": "Add progress tracking",
+          "description": "Implement progress calculation and updates",
+          "status": "pending",
+          "estimated_effort": "Low"
+        }
+      ]
+    },
+    "actionables_api": {
+      "title": "Actionables/Tasks API",
+      "description": "Implement API for task and actionable management",
+      "priority": "HIGH",
+      "status": "pending",
+      "estimated_effort": "Medium",
+      "subtasks": [
+        {
+          "id": "actionables_1",
+          "title": "Create actionables-api.ts",
+          "description": "Implement CRUD operations for actionables",
+          "status": "pending",
+          "estimated_effort": "Medium"
+        },
+        {
+          "id": "actionables_2",
+          "title": "Add priority and status management",
+          "description": "Implement priority scoring and status transitions",
+          "status": "pending",
+          "estimated_effort": "Low"
+        }
+      ]
+    },
+    "collections_api": {
+      "title": "Collections API",
+      "description": "Implement API for bookmark collections management",
+      "priority": "MEDIUM",
+      "status": "pending",
+      "estimated_effort": "Medium",
+      "subtasks": [
+        {
+          "id": "collections_1",
+          "title": "Create collections-api.ts",
+          "description": "Implement CRUD operations for collections",
+          "status": "pending",
+          "estimated_effort": "Medium"
+        },
+        {
+          "id": "collections_2",
+          "title": "Add smart collection rules",
+          "description": "Implement dynamic collection rules and filtering",
+          "status": "pending",
+          "estimated_effort": "Medium"
+        }
+      ]
+    },
+    "analytics_api": {
+      "title": "Analytics API",
+      "description": "Implement analytics and reporting endpoints",
+      "priority": "MEDIUM",
+      "status": "pending",
+      "estimated_effort": "Medium",
+      "subtasks": [
+        {
+          "id": "analytics_1",
+          "title": "Create analytics-api.ts",
+          "description": "Implement analytics data collection and reporting",
+          "status": "pending",
+          "estimated_effort": "Medium"
+        },
+        {
+          "id": "analytics_2",
+          "title": "Add performance metrics",
+          "description": "Implement API performance monitoring",
+          "status": "pending",
+          "estimated_effort": "Low"
+        }
+      ]
+    },
+    "shared_utilities": {
+      "title": "Shared Utilities and Middleware",
+      "description": "Create shared utilities, middleware, and helper functions",
+      "priority": "HIGH",
+      "status": "pending",
+      "estimated_effort": "Medium",
+      "subtasks": [
+        {
+          "id": "shared_1",
+          "title": "Create _shared/cors.ts",
+          "description": "Implement CORS middleware for all functions",
+          "status": "pending",
+          "estimated_effort": "Low"
+        },
+        {
+          "id": "shared_2",
+          "title": "Create authentication middleware",
+          "description": "Implement JWT validation middleware",
+          "status": "pending",
+          "estimated_effort": "Medium"
+        },
+        {
+          "id": "shared_3",
+          "title": "Add rate limiting",
+          "description": "Implement rate limiting middleware",
+          "status": "pending",
+          "estimated_effort": "Medium"
+        },
+        {
+          "id": "shared_4",
+          "title": "Create error handling utilities",
+          "description": "Implement consistent error handling patterns",
+          "status": "pending",
+          "estimated_effort": "Low"
+        }
+      ]
+    },
+    "testing_validation": {
+      "title": "API Testing and Validation",
+      "description": "Create comprehensive tests and validation for all API endpoints",
+      "priority": "HIGH",
+      "status": "pending",
+      "estimated_effort": "High",
+      "subtasks": [
+        {
+          "id": "test_1",
+          "title": "Create API test suite",
+          "description": "Implement unit tests for all API functions",
+          "status": "pending",
+          "estimated_effort": "High"
+        },
+        {
+          "id": "test_2",
+          "title": "Add integration tests",
+          "description": "Test API functions with real database",
+          "status": "pending",
+          "estimated_effort": "Medium"
+        },
+        {
+          "id": "test_3",
+          "title": "Validate security policies",
+          "description": "Test RLS policies and authentication",
+          "status": "pending",
+          "estimated_effort": "Medium"
+        },
+        {
+          "id": "test_4",
+          "title": "Performance testing",
+          "description": "Load test API endpoints for performance",
+          "status": "pending",
+          "estimated_effort": "Medium"
+        }
+      ]
+    }
+  },
+  "created_at": "2025-01-09T12:00:00.000Z",
+  "total_tasks": 7,
+  "total_subtasks": 25,
+  "priority_distribution": {
+    "HIGH": 4,
+    "MEDIUM": 3
+  },
+  "estimated_completion": "1-2 weeks",
+  "specialized_agent_config": {
+    "name": "api-specialist",
+    "expertise": "TypeScript, Supabase Edge Functions, API Development",
+    "preferred_providers": ["cerebras", "openai", "anthropic"],
+    "coding_style": "functional, type-safe, well-documented",
+    "quality_focus": "security, performance, maintainability"
+  }
+}

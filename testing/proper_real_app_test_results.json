@@ -1,0 +1,212 @@
+{
+  "test_timestamp": "2025-09-02T18:07:20.617897",
+  "device_id": "adb-10BEAG2THF003DD-Z0kION._adb-tls-connect._tcp",
+  "app_package": "com.brainspark.platform.debug",
+  "ui_analysis": {
+    "app_package_found": true,
+    "clickable_elements": [
+      {
+        "bounds": "[238,713][483,803]",
+        "text": "",
+        "content_desc": "",
+        "class": "android.view.View",
+        "resource_id": ""
+      },
+      {
+        "bounds": "[45,994][225,1252]",
+        "text": "",
+        "content_desc": "",
+        "class": "android.view.View",
+        "resource_id": ""
+      },
+      {
+        "bounds": "[255,994][435,1205]",
+        "text": "",
+        "content_desc": "",
+        "class": "android.view.View",
+        "resource_id": ""
+      },
+      {
+        "bounds": "[465,994][645,1205]",
+        "text": "",
+        "content_desc": "",
+        "class": "android.view.View",
+        "resource_id": ""
+      },
+      {
+        "bounds": "[675,994][720,1252]",
+        "text": "",
+        "content_desc": "",
+        "class": "android.view.View",
+        "resource_id": ""
+      },
+      {
+        "bounds": "[35,1428][125,1518]",
+        "text": "",
+        "content_desc": "",
+        "class": "android.view.View",
+        "resource_id": ""
+      },
+      {
+        "bounds": "[143,1428][281,1518]",
+        "text": "",
+        "content_desc": "",
+        "class": "android.view.View",
+        "resource_id": ""
+      },
+      {
+        "bounds": "[302,1428][441,1518]",
+        "text": "",
+        "content_desc": "",
+        "class": "android.view.View",
+        "resource_id": ""
+      },
+      {
+        "bounds": "[460,1428][550,1518]",
+        "text": "",
+        "content_desc": "",
+        "class": "android.view.View",
+        "resource_id": ""
+      },
+      {
+        "bounds": "[569,1428][685,1518]",
+        "text": "",
+        "content_desc": "",
+        "class": "android.view.View",
+        "resource_id": ""
+      }
+    ],
+    "text_elements": [
+      {
+        "text": "Brain Spark",
+        "bounds": "[60,120][284,176]",
+        "class": "android.widget.TextView",
+        "resource_id": ""
+      },
+      {
+        "text": "Your AI-Powered Knowledge Hub",
+        "bounds": "[60,184][408,215]",
+        "class": "android.widget.TextView",
+        "resource_id": ""
+      },
+      {
+        "text": "Welcome to Brain Spark",
+        "bounds": "[75,455][645,571]",
+        "class": "android.widget.TextView",
+        "resource_id": ""
+      },
+      {
+        "text": "Your digital knowledge companion. Organize, discover, and connect your thoughts.",
+        "bounds": "[75,601][645,683]",
+        "class": "android.widget.TextView",
+        "resource_id": ""
+      },
+      {
+        "text": "Get Started",
+        "bounds": "[283,738][438,779]",
+        "class": "android.widget.TextView",
+        "resource_id": ""
+      },
+      {
+        "text": "Quick Actions",
+        "bounds": "[45,893][314,949]",
+        "class": "android.widget.TextView",
+        "resource_id": ""
+      },
+      {
+        "text": "Bookmark",
+        "bounds": "[105,1114][165,1192]",
+        "class": "android.widget.TextView",
+        "resource_id": ""
+      },
+      {
+        "text": "Note",
+        "bounds": "[315,1114][366,1145]",
+        "class": "android.widget.TextView",
+        "resource_id": ""
+      },
+      {
+        "text": "Task",
+        "bounds": "[525,1114][575,1145]",
+        "class": "android.widget.TextView",
+        "resource_id": ""
+      },
+      {
+        "text": "Features",
+        "bounds": "[45,1297][214,1353]",
+        "class": "android.widget.TextView",
+        "resource_id": ""
+      },
+      {
+        "text": "Home",
+        "bounds": "[51,1482][108,1510]",
+        "class": "android.widget.TextView",
+        "resource_id": ""
+      },
+      {
+        "text": "Knowledge",
+        "bounds": "[158,1482][266,1510]",
+        "class": "android.widget.TextView",
+        "resource_id": ""
+      },
+      {
+        "text": "Bookmarks",
+        "bounds": "[317,1482][426,1510]",
+        "class": "android.widget.TextView",
+        "resource_id": ""
+      },
+      {
+        "text": "Tasks",
+        "bounds": "[476,1482][533,1510]",
+        "class": "android.widget.TextView",
+        "resource_id": ""
+      },
+      {
+        "text": "Learning",
+        "bounds": "[584,1482][670,1510]",
+        "class": "android.widget.TextView",
+        "resource_id": ""
+      }
+    ],
+    "app_screens": [],
+    "available_features": []
+  },
+  "functionality_testing": {
+    "app_stability": {
+      "success": true,
+      "details": {
+        "app_running": true,
+        "stability_check": "Passed"
+      }
+    },
+    "feature_tests": {
+      "element_1": {
+        "success": false,
+        "details": "Invalid bounds format"
+      },
+      "element_2": {
+        "success": false,
+        "details": "Invalid bounds format"
+      },
+      "element_3": {
+        "success": false,
+        "details": "Invalid bounds format"
+      }
+    },
+    "navigation_tests": {
+      "back_navigation": {
+        "success": true,
+        "details": "App remained responsive after back navigation"
+      }
+    },
+    "interaction_tests": {
+      "center_tap": {
+        "success": true,
+        "details": "Tapped at (360, 806), app remained responsive"
+      }
+    },
+    "overall_success": false
+  },
+  "overall_success": false,
+  "quality_score": 30.0
+}

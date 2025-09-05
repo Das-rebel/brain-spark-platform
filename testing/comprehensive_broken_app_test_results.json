@@ -1,0 +1,53 @@
+{
+  "timestamp": "2025-09-02T19:20:01.987109",
+  "device": "adb-10BEAG2THF003DD-Z0kION._adb-tls-connect._tcp",
+  "app_package": "com.brainspark.platform.debug",
+  "app_status": "BROKEN - 80% functionality gap",
+  "working_features": [],
+  "broken_features": [
+    "App Launch",
+    "App Launch"
+  ],
+  "ui_analysis": {
+    "total_elements": 0,
+    "clickable_elements": 0,
+    "text_elements": 0,
+    "visible_elements": 0,
+    "elements_by_class": {},
+    "text_content": [],
+    "clickable_content": []
+  },
+  "navigation_analysis": {
+    "navigation_elements_found": [],
+    "navigation_tests": {},
+    "working_navigation": [],
+    "broken_navigation": [
+      "Home",
+      "Knowledge",
+      "Bookmarks",
+      "Tasks",
+      "Learning"
+    ]
+  },
+  "button_analysis": {
+    "buttons_found": [],
+    "button_tests": {},
+    "working_buttons": [],
+    "broken_buttons": [
+      "Get Started",
+      "Bookmark",
+      "Note",
+      "Task",
+      "Share"
+    ]
+  },
+  "color_analysis": {
+    "design_elements_found": [],
+    "color_analysis": "Not implemented - requires screenshot analysis",
+    "gradient_analysis": "Not implemented - requires screenshot analysis",
+    "spacing_analysis": "Not implemented - requires UI measurement",
+    "typography_analysis": "Not implemented - requires font analysis"
+  },
+  "recommendations": [],
+  "overall_score": 0.0
+}

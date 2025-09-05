@@ -1,0 +1,37 @@
+{
+  "project_name": "Brain Spark",
+  "version": "2.0.0",
+  "screens": [
+    {
+      "screen_name": "dashboard",
+      "components": [
+        {
+          "component_id": "hero-card",
+          "component_type": "card",
+          "screen_name": "dashboard",
+          "color_analysis": {
+            "expected_hex": "#1a1a2e",
+            "actual_hex": "#1a1a2e",
+            "expected_rgb": [
+              26,
+              26,
+              46
+            ],
+            "actual_rgb": [
+              26,
+              26,
+              46
+            ],
+            "expected_hsl": [
+              240.0,
+              27.77777777777778,
+              14.117647058823529
+            ],
+            "actual_hsl": [
+              240.0,
+              27.77777777777778,
+              14.117647058823529
+            ],
+            "delta_e": 0.0,
+            "match_percentage": 100.0,
+            "severity": 

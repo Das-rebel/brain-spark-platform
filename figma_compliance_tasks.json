@@ -1,0 +1,29 @@
+{
+  "web_figma_compliance": {
+    "name": "Web Platform Figma Compliance (Completed)",
+    "description": "Web platform Figma compliance tasks - already implemented in Lovable project",
+    "primary_agent": "frontend_engineer",
+    "secondary_agent": "design_system_specialist",
+    "status": "completed",
+    "tasks": [
+      {
+        "id": "WFC.1",
+        "title": "Web Glassmorphism Implementation (Completed)",
+        "description": "Glassmorphism styling already implemented in Lovable project",
+        "estimated_duration": 0,
+        "priority": "completed",
+        "status": "done",
+        "components": ["cards", "modals", "buttons", "navigation", "forms", "sidebar"]
+      },
+      {
+        "id": "WFC.2",
+        "title": "Web Platform Icons (Completed)",
+        "description": "Platform icons already implemented in Lovable project",
+        "estimated_duration": 0,
+        "priority": "completed",
+        "status": "done",
+        "components": ["platform_icons", "social_media", "bookmark_sources"]
+      }
+    ]
+  }
+}

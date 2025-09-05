@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Dark gradient base -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="135"
+                android:startColor="#2c3e50"
+                android:centerColor="#34495e"
+                android:endColor="#2c3e50"
+                android:type="linear" />
+        </shape>
+    </item>
+
+    <!-- Pink accent overlay -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="45"
+                android:startColor="#331a1a1a"
+                android:centerColor="#1ae91e63"
+                android:endColor="#331a1a1a"
+                android:type="linear" />
+        </shape>
+    </item>
+
+    <!-- Subtle pattern overlay -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#0DFFFFFF" />
+        </shape>
+    </item>
+</layer-list>

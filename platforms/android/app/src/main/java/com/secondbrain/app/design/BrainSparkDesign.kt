@@ -1,20 +1,17 @@
 package com.secondbrain.app.design
 
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.TileMode
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 /**
- * Brain Spark Design System - Exact match to Figma design
- * Features: Primary pink (#e91e63), Secondary pink (#f8c8d4), Navy dark (#2c3e50), 
- * Sage green (#7c9885), Actionable green (#059669) with glassmorphism effects
+ * Brain Spark Design System - merged for compatibility with legacy references and Figma tokens.
  */
 object BrainSparkDesign {
     
@@ -355,4 +352,34 @@ object BrainSparkDesign {
         val AvatarSizeSmall = 32.dp
         val AvatarSizeLarge = 56.dp
     }
+}
+
+/**
+ * Legacy alias used by some components: BrainSparkDesign.BrainSparkTheme
+ */
+object BrainSparkTheme {
+    object colors {
+        val primary = BrainSparkDesign.Colors.Primary
+        val onSurfaceVariant = BrainSparkDesign.Colors.MutedForeground
+        val navy = BrainSparkDesign.Colors.Navy
+        val pink = BrainSparkDesign.Colors.Secondary
+        val success = Color(0xFF059669)
+        val warning = Color(0xFFF59E0B)
+        val blue = Color(0xFF3B82F6)
+        val green = Color(0xFF10B981)
+        val purple = Color(0xFF8B5CF6)
+        val yellow = Color(0xFFF59E0B)
+    }
+
+    object typography {
+        val body2 = TextStyle(fontSize = 12.sp)
+        val headline2 = TextStyle(fontSize = 20.sp)
+        val caption = TextStyle(fontSize = 11.sp)
+        val headline1 = TextStyle(fontSize = 32.sp)
+    }
+}
+
+@Composable
+fun BrainSparkTheme(content: @Composable () -> Unit) {
+    content()
 }

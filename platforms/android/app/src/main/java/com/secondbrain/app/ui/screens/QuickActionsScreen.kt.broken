@@ -1,0 +1,826 @@
+package com.secondbrain.app.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.secondbrain.app.ui.components.GlassChip
+
+@Composable
+fun QuickActionsScreen(
+    modifier: Modifier = Modifier
+) {
+    var selectedCategory by remember { mutableStateOf("All") }
+    var showCustomActionDialog by remember { mutableStateOf(false) }
+    var showAutomationDialog by remember { mutableStateOf(false) }
+    
+    val categories = listOf("All", "Favorites", "Recent", "Custom", "Automated")
+    
+    val quickActions = getQuickActions().filter { action ->
+        when (selectedCategory) {
+            "Favorites" -> action.isFavorite
+            "Recent" -> action.isRecent
+            "Custom" -> action.isCustom
+            "Automated" -> action.hasAutomation
+            else -> true
+        }
+    }
+    
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .background(Color(0xFFF8F9FA))
+    ) {
+        // Glassmorphism header
+        Card(
+            height = 80.dp,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(16.dp)
+            ) {
+                Icon(
+                    Icons.Default.FlashOn,
+                    contentDescription = "Quick Actions",
+                    tint = Color(0xFFFFD700),
+                    modifier = Modifier.size(24.dp)
+                )
+                Spacer(modifier = Modifier.width(12.dp))
+                Text(
+                    text = "Quick Actions",
+                    fontSize = 18.sp,
+fontWeight = FontWeight.Medium,
+                    color = Color(0xFF1A1A1A)
+                )
+                Spacer(modifier = Modifier.weight(1f))
+                
+                // Add Custom Action Button
+                Button(
+                    onClick = { showCustomActionDialog = true },
+                    colors = CardDefaults.cardColors(containerColor = Color(0xFFE91E63)).copy(alpha = 0.1f),
+                    contentColor = Color(0xFFE91E63)
+                ) {
+                    Icon(
+                        Icons.Default.Add,
+                        contentDescription = "Add",
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text("Custom")
+                }
+            }
+        }
+        
+        LazyColumn(
+            contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(20.dp)
+        ) {
+            // Category filters
+            item {
+                LazyRow(
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    items(categories) { category ->
+                        GlassChip(
+                            text = category,
+                            selected = category == selectedCategory,
+                            onClick = { selectedCategory = category },
+                            selectedColor = Color(0xFFE91E63)
+                        )
+                    }
+                }
+            }
+            
+            // AI Suggestions Section
+            item {
+                Text(
+                    text = "AI Suggestions",
+                    fontSize = 16.sp,
+fontWeight = FontWeight.Medium,
+                    color = Color(0xFF1A1A1A),
+                    modifier = Modifier.padding(bottom = 12.dp)
+                )
+                
+                Card(
+    shape = RoundedCornerShape(12.dp),
+    colors = CardDefaults.cardColors(containerColor = Color.White),
+    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = Color(0xFF2196F3)).copy(alpha = 0.1f),
+                    borderColor = Color(0xFF2196F3).copy(alpha = 0.3f)
+                ) {
+                    Column(
+                        modifier = Modifier.padding(20.dp)
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                Icons.Default.AutoAwesome,
+                                contentDescription = "AI",
+                                tint = Color(0xFF2196F3),
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = "Based on your recent activity",
+                                fontSize = 14.sp,
+fontWeight = FontWeight.Medium,
+                                color = Color(0xFF2196F3)
+                            )
+                        }
+                        
+                        Spacer(modifier = Modifier.height(12.dp))
+                        
+                        LazyRow(
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            items(getAISuggestions()) { suggestion ->
+                                SuggestionCard(suggestion = suggestion)
+                            }
+                        }
+                    }
+                }
+            }
+            
+            // Quick Actions Grid
+            item {
+                Text(
+                    text = "Available Actions (${quickActions.size})",
+                    fontSize = 16.sp,
+fontWeight = FontWeight.Medium,
+                    color = Color(0xFF1A1A1A),
+                    modifier = Modifier.padding(bottom = 12.dp)
+                )
+                
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    quickActions.chunked(2).forEach { rowActions ->
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            rowActions.forEach { action ->
+                                QuickActionCard(
+                                    action = action,
+                                    onClick = { /* TODO: Execute action */ },
+                                    modifier = Modifier.weight(1f)
+                                )
+                            }
+                            // Fill remaining space if odd number
+                            if (rowActions.size == 1) {
+                                Spacer(modifier = Modifier.weight(1f))
+                            }
+                        }
+                    }
+                }
+            }
+            
+            // Automation Rules Section
+            item {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "Automation Rules",
+                        fontSize = 16.sp,
+fontWeight = FontWeight.Medium,
+                        color = Color(0xFF1A1A1A)
+                    )
+                    
+                    Button(
+                        onClick = { showAutomationDialog = true },
+                        colors = CardDefaults.cardColors(containerColor = Color(0xFF7C9885)).copy(alpha = 0.1f),
+                        contentColor = Color(0xFF7C9885)
+                    ) {
+                        Icon(
+                            Icons.Default.Settings,
+                            contentDescription = "Settings",
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text("Manage")
+                    }
+                }
+                
+                Spacer(modifier = Modifier.height(12.dp))
+                
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    getAutomationRules().forEach { rule ->
+                        AutomationRuleCard(rule = rule)
+                    }
+                }
+            }
+            
+            // Action History
+            item {
+                Text(
+                    text = "Recent Actions",
+                    fontSize = 16.sp,
+fontWeight = FontWeight.Medium,
+                    color = Color(0xFF1A1A1A),
+                    modifier = Modifier.padding(bottom = 12.dp)
+                )
+                
+                Card(
+    shape = RoundedCornerShape(12.dp),
+    colors = CardDefaults.cardColors(containerColor = Color.White),
+    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.1f))
+                ) {
+                    Column(
+                        modifier = Modifier.padding(20.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        getActionHistory().forEach { historyItem ->
+                            ActionHistoryItem(item = historyItem)
+                        }
+                    }
+                }
+            }
+        }
+    }
+    
+    // Custom Action Dialog
+    if (showCustomActionDialog) {
+        CustomActionDialog(
+            onDismiss = { showCustomActionDialog = false },
+            onCreate = { customAction ->
+                // TODO: Create custom action
+                showCustomActionDialog = false
+            }
+        )
+    }
+    
+    // Automation Dialog
+    if (showAutomationDialog) {
+        AutomationDialog(
+            onDismiss = { showAutomationDialog = false },
+            onSave = { automation ->
+                // TODO: Save automation rule
+                showAutomationDialog = false
+            }
+        )
+    }
+}
+
+@Composable
+private fun QuickActionCard(
+    action: QuickAction,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Card(
+    shape = RoundedCornerShape(12.dp),
+    colors = CardDefaults.cardColors(containerColor = Color.White),
+    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+    modifier = modifier
+            .clickable { onClick() },
+        colors = CardDefaults.cardColors(containerColor = action.color.copy(alpha = 0.1f)),
+        borderColor = action.color.copy(alpha = 0.3f)
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.Top
+            ) {
+                Icon(
+                    imageVector = action.icon,
+                    contentDescription = action.title,
+                    tint = action.color,
+                    modifier = Modifier.size(24.dp)
+                )
+                
+                if (action.hasAutomation) {
+                    Icon(
+                        Icons.Default.AutoMode,
+                        contentDescription = "Automated",
+                        tint = Color(0xFF059669),
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
+            }
+            
+            Spacer(modifier = Modifier.height(12.dp))
+            
+            Text(
+                text = action.title,
+                fontSize = 16.sp,
+fontWeight = FontWeight.Medium,
+                color = Color(0xFF1A1A1A)
+            )
+            
+            Text(
+                text = action.description,
+                fontSize = 12.sp,
+                color = Color(0xFF666666)
+            )
+            
+            if (action.shortcut.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(8.dp))
+                
+                Text(
+                    text = action.shortcut,
+                    fontSize = 12.sp,
+fontWeight = FontWeight.Medium,
+                    color = action.color,
+                    modifier = Modifier
+                        .background(
+                            color = action.color.copy(alpha = 0.1f),
+                            shape = RoundedCornerShape(4.dp)
+                        )
+                        .padding(horizontal = 6.dp, vertical = 2.dp)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SuggestionCard(
+    suggestion: AISuggestion,
+    modifier: Modifier = Modifier
+) {
+    Card(
+    shape = RoundedCornerShape(12.dp),
+    colors = CardDefaults.cardColors(containerColor = Color.White),
+    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+    modifier = modifier.width(200.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.1f))
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    imageVector = suggestion.icon,
+                    contentDescription = suggestion.title,
+                    tint = Color(0xFF2196F3),
+                    modifier = Modifier.size(20.dp)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = "${suggestion.confidence}%",
+                    fontSize = 12.sp,
+fontWeight = FontWeight.Medium,
+                    color = Color(0xFF059669)
+                )
+            }
+            
+            Spacer(modifier = Modifier.height(8.dp))
+            
+            Text(
+                text = suggestion.title,
+                fontSize = 14.sp,
+fontWeight = FontWeight.Medium,
+                color = Color(0xFF1A1A1A)
+            )
+            
+            Text(
+                text = suggestion.description,
+                fontSize = 12.sp,
+                color = Color(0xFF666666)
+            )
+        }
+    }
+}
+
+@Composable
+private fun AutomationRuleCard(
+    rule: AutomationRule,
+    modifier: Modifier = Modifier
+) {
+    Card(
+    shape = RoundedCornerShape(12.dp),
+    colors = CardDefaults.cardColors(containerColor = Color.White),
+    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+    modifier = modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.1f))
+    ) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                imageVector = rule.triggerIcon,
+                contentDescription = rule.name,
+                tint = Color(0xFF7C9885),
+                modifier = Modifier.size(20.dp)
+            )
+            
+            Spacer(modifier = Modifier.width(12.dp))
+            
+            Column(
+                modifier = Modifier.weight(1f)
+            ) {
+                Text(
+                    text = rule.name,
+                    fontSize = 14.sp,
+fontWeight = FontWeight.Medium,
+                    color = Color(0xFF1A1A1A)
+                )
+                
+                Text(
+                    text = rule.description,
+                    fontSize = 12.sp,
+                    color = Color(0xFF666666)
+                )
+            }
+            
+            Switch(
+                checked = rule.isEnabled,
+                onCheckedChange = { /* TODO: Toggle rule */ },
+                colors = SwitchDefaults.colors(
+                    checkedThumbColor = Color(0xFF059669),
+                    checkedTrackColor = Color(0xFF059669).copy(alpha = 0.3f)
+                )
+            )
+        }
+    }
+}
+
+@Composable
+private fun ActionHistoryItem(
+    item: ActionHistoryItem,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            imageVector = item.icon,
+            contentDescription = item.action,
+            tint = Color(0xFF666666),
+            modifier = Modifier.size(16.dp)
+        )
+        
+        Spacer(modifier = Modifier.width(12.dp))
+        
+        Column(
+            modifier = Modifier.weight(1f)
+        ) {
+            Text(
+                text = item.action,
+                fontSize = 14.sp,
+                color = Color(0xFF1A1A1A)
+            )
+            
+            Text(
+                text = item.timestamp,
+                fontSize = 12.sp,
+                color = Color(0xFF666666)
+            )
+        }
+        
+        if (item.wasSuccessful) {
+            Icon(
+                Icons.Default.CheckCircle,
+                contentDescription = "Success",
+                tint = Color(0xFF059669),
+                modifier = Modifier.size(16.dp)
+            )
+        }
+    }
+}
+
+// Dialogs
+@Composable
+private fun CustomActionDialog(
+    onDismiss: () -> Unit,
+    onCreate: (CustomAction) -> Unit
+) {
+    var name by remember { mutableStateOf("") }
+    var description by remember { mutableStateOf("") }
+    var selectedIcon by remember { mutableStateOf(Icons.Default.Star) }
+    var selectedColor by remember { mutableStateOf(Color(0xFFE91E63)) }
+    var shortcut by remember { mutableStateOf("") }
+    
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Text(
+                text = "Create Custom Action",
+                fontSize = 18.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+            )
+        },
+        text = {
+            Column {
+                OutlinedTextField(
+                    value = name,
+                    onValueChange = { name = it },
+                    label = { Text("Action Name") },
+                    modifier = Modifier.fillMaxWidth()
+                )
+                
+                Spacer(modifier = Modifier.height(12.dp))
+                
+                OutlinedTextField(
+                    value = description,
+                    onValueChange = { description = it },
+                    label = { Text("Description") },
+                    modifier = Modifier.fillMaxWidth()
+                )
+                
+                Spacer(modifier = Modifier.height(12.dp))
+                
+                OutlinedTextField(
+                    value = shortcut,
+                    onValueChange = { shortcut = it },
+                    label = { Text("Keyboard Shortcut (optional)") },
+                    placeholder = { Text("e.g., Ctrl+B") },
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = {
+                    if (name.isNotBlank()) {
+                        onCreate(
+                            CustomAction(
+                                name = name,
+                                description = description,
+                                icon = selectedIcon,
+                                color = selectedColor,
+                                shortcut = shortcut
+                            )
+                        )
+                    }
+                },
+                enabled = name.isNotBlank(),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFFE91E63)
+                )
+            ) {
+                Text("Create")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Cancel")
+            }
+        }
+    )
+}
+
+@Composable
+private fun AutomationDialog(
+    onDismiss: () -> Unit,
+    onSave: (AutomationRule) -> Unit
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Text(
+                text = "Create Automation Rule",
+                fontSize = 18.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+            )
+        },
+        text = {
+            Column {
+                Text(
+                    text = "Set up automated actions based on triggers:",
+                    fontSize = 14.sp,
+                    color = Color(0xFF666666)
+                )
+                
+                Spacer(modifier = Modifier.height(16.dp))
+                
+                // Trigger selection
+                Text(
+                    text = "When:",
+                    fontSize = 14.sp,
+fontWeight = FontWeight.Medium,
+                    color = Color(0xFF1A1A1A)
+                )
+                
+                // Action selection
+                Spacer(modifier = Modifier.height(12.dp))
+                
+                Text(
+                    text = "Then:",
+                    fontSize = 14.sp,
+fontWeight = FontWeight.Medium,
+                    color = Color(0xFF1A1A1A)
+                )
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = onDismiss,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFF7C9885)
+                )
+            ) {
+                Text("Save Rule")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Cancel")
+            }
+        }
+    )
+}
+
+// Data classes
+data class QuickAction(
+    val id: String,
+    val title: String,
+    val description: String,
+    val icon: ImageVector,
+    val color: Color,
+    val shortcut: String = "",
+    val isFavorite: Boolean = false,
+    val isRecent: Boolean = false,
+    val isCustom: Boolean = false,
+    val hasAutomation: Boolean = false
+)
+
+data class AISuggestion(
+    val title: String,
+    val description: String,
+    val icon: ImageVector,
+    val confidence: Int
+)
+
+data class AutomationRule(
+    val name: String,
+    val description: String,
+    val triggerIcon: ImageVector,
+    val isEnabled: Boolean
+)
+
+data class ActionHistoryItem(
+    val action: String,
+    val timestamp: String,
+    val icon: ImageVector,
+    val wasSuccessful: Boolean
+)
+
+data class CustomAction(
+    val name: String,
+    val description: String,
+    val icon: ImageVector,
+    val color: Color,
+    val shortcut: String
+)
+
+// Sample data
+private fun getQuickActions(): List<QuickAction> {
+    return listOf(
+        QuickAction(
+            id = "quick_bookmark",
+            title = "Quick Bookmark",
+            description = "Save current page",
+            icon = Icons.Default.BookmarkAdd,
+            color = Color(0xFFE91E63),
+            shortcut = "Ctrl+B",
+            isFavorite = true,
+            isRecent = true
+        ),
+        QuickAction(
+            id = "smart_search",
+            title = "Smart Search",
+            description = "AI-powered search",
+            icon = Icons.Default.Search,
+            color = Color(0xFF2196F3),
+            shortcut = "Ctrl+F",
+            isFavorite = true,
+            hasAutomation = true
+        ),
+        QuickAction(
+            id = "organize_bookmarks",
+            title = "Organize",
+            description = "Auto-categorize bookmarks",
+            icon = Icons.Default.AutoFixHigh,
+            color = Color(0xFF7C9885),
+            hasAutomation = true
+        ),
+        QuickAction(
+            id = "export_data",
+            title = "Export",
+            description = "Export to various formats",
+            icon = Icons.Default.FileDownload,
+            color = Color(0xFF059669)
+        ),
+        QuickAction(
+            id = "learning_path",
+            title = "Learning Path",
+            description = "Create learning sequence",
+            icon = Icons.Default.School,
+            color = Color(0xFF9C27B0),
+            isRecent = true
+        ),
+        QuickAction(
+            id = "custom_action",
+            title = "Custom Script",
+            description = "Run custom automation",
+            icon = Icons.Default.Code,
+            color = Color(0xFF666666),
+            isCustom = true
+        )
+    )
+}
+
+private fun getAISuggestions(): List<AISuggestion> {
+    return listOf(
+        AISuggestion(
+            title = "Organize React Bookmarks",
+            description = "Group your React articles by topic",
+            icon = Icons.Default.FolderSpecial,
+            confidence = 92
+        ),
+        AISuggestion(
+            title = "Create Learning Path",
+            description = "Build a TypeScript learning sequence",
+            icon = Icons.Default.TrendingUp,
+            confidence = 87
+        ),
+        AISuggestion(
+            title = "Archive Old Bookmarks",
+            description = "Clean up bookmarks older than 6 months",
+            icon = Icons.Default.Archive,
+            confidence = 78
+        )
+    )
+}
+
+private fun getAutomationRules(): List<AutomationRule> {
+    return listOf(
+        AutomationRule(
+            name = "Auto-tag GitHub links",
+            description = "Automatically tag GitHub repositories with 'development'",
+            triggerIcon = com.secondbrain.app.ui.icons.PlatformIcons.GitHub,
+            isEnabled = true
+        ),
+        AutomationRule(
+            name = "Weekly bookmark cleanup",
+            description = "Archive unread bookmarks older than 30 days",
+            triggerIcon = Icons.Default.Schedule,
+            isEnabled = false
+        ),
+        AutomationRule(
+            name = "Learning path suggestions",
+            description = "Suggest learning paths based on bookmarked content",
+            triggerIcon = Icons.Default.AutoAwesome,
+            isEnabled = true
+        )
+    )
+}
+
+private fun getActionHistory(): List<ActionHistoryItem> {
+    return listOf(
+        ActionHistoryItem(
+            action = "Organized 15 bookmarks",
+            timestamp = "2 minutes ago",
+            icon = Icons.Default.FolderOpen,
+            wasSuccessful = true
+        ),
+        ActionHistoryItem(
+            action = "Exported bookmarks to JSON",
+            timestamp = "1 hour ago",
+            icon = Icons.Default.FileDownload,
+            wasSuccessful = true
+        ),
+        ActionHistoryItem(
+            action = "Created learning path",
+            timestamp = "3 hours ago",
+            icon = Icons.Default.School,
+            wasSuccessful = false
+        )
+    )
+}

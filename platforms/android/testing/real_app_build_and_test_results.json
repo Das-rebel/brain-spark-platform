@@ -1,0 +1,122 @@
+{
+  "timestamp": "2025-09-03T02:10:43.773122",
+  "build_status": {
+    "success": true,
+    "build_time": "2025-09-03T02:10:58.853339",
+    "apk_path": "app/build/outputs/apk/debug/app-debug.apk"
+  },
+  "app_features": {
+    "home": {
+      "elements_found": {
+        "brain_spark_title": false,
+        "welcome_message": false,
+        "get_started_button": false,
+        "quick_actions": false,
+        "features_section": false
+      },
+      "quick_actions_found": {
+        "bookmark": false,
+        "note": false,
+        "task": false
+      },
+      "total_elements": 12,
+      "clickable_elements": 2
+    },
+    "knowledge": {
+      "elements_found": {
+        "knowledge_hub_title": false,
+        "ai_chat": false,
+        "smart_collections": false,
+        "semantic_search": false,
+        "platform_integration": false
+      },
+      "total_elements": 12,
+      "clickable_elements": 2
+    },
+    "bookmarks": {
+      "elements_found": {
+        "bookmarks_title": false,
+        "bulk_actions": false,
+        "select_all": false,
+        "export": false,
+        "organize": false
+      },
+      "total_elements": 12,
+      "clickable_elements": 2
+    },
+    "actionables": {
+      "elements_found": {
+        "actionables_title": false,
+        "progress_overview": false,
+        "completed": false,
+        "in_progress": false,
+        "pending": false
+      },
+      "total_elements": 12,
+      "clickable_elements": 2
+    },
+    "learning": {
+      "elements_found": {
+        "learning_paths_title": false,
+        "ai_builder": false,
+        "create_new_path": false,
+        "react_fundamentals": false,
+        "design_systems": false
+      },
+      "total_elements": 12,
+      "clickable_elements": 2
+    }
+  },
+  "navigation_test": {
+    "home": {
+      "success": false,
+      "screen_changed": false,
+      "ui_elements_before": 12,
+      "ui_elements_after": 12
+    },
+    "knowledge": {
+      "success": false,
+      "screen_changed": false,
+      "ui_elements_before": 12,
+      "ui_elements_after": 12
+    },
+    "bookmarks": {
+      "success": false,
+      "screen_changed": false,
+      "ui_elements_before": 12,
+      "ui_elements_after": 12
+    },
+    "actionables": {
+      "success": false,
+      "screen_changed": false,
+      "ui_elements_before": 12,
+      "ui_elements_after": 12
+    },
+    "learning": {
+      "success": false,
+      "screen_changed": false,
+      "ui_elements_before": 12,
+      "ui_elements_after": 12
+    }
+  },
+  "ui_analysis": {
+    "total_elements": 12,
+    "clickable_elements": 2,
+    "text_elements": 3,
+    "visible_elements": 0,
+    "elements_by_class": {
+      "android.widget.FrameLayout": 5,
+      "android.widget.LinearLayout": 4,
+      "android.widget.TextView": 1,
+      "android.widget.Button": 2
+    },
+    "navigation_elements": [],
+    "button_elements": []
+  },
+  "overall_score": 16.666666666666664,
+  "install_status": {
+    "success": true,
+    "device_id": "emulator-5554",
+    "apk_path": "/Users/Subho/CascadeProjects/brain-spark-platform/platforms/android/app/build/outputs/apk/debug/app-debug.apk"
+  }
+}

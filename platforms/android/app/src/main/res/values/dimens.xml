@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brain Spark Design System - Spacing & Dimensions -->
+
+    <!-- Spacing Scale (16px grid system) -->
+    <dimen name="brain_spark_spacing_0">0dp</dimen>
+    <dimen name="brain_spark_spacing_1">4dp</dimen>
+    <dimen name="brain_spark_spacing_2">8dp</dimen>
+    <dimen name="brain_spark_spacing_3">12dp</dimen>
+    <dimen name="brain_spark_spacing_4">16dp</dimen>
+    <dimen name="brain_spark_spacing_5">20dp</dimen>
+    <dimen name="brain_spark_spacing_6">24dp</dimen>
+    <dimen name="brain_spark_spacing_8">32dp</dimen>
+    <dimen name="brain_spark_spacing_10">40dp</dimen>
+    <dimen name="brain_spark_spacing_12">48dp</dimen>
+    <dimen name="brain_spark_spacing_16">64dp</dimen>
+    <dimen name="brain_spark_spacing_20">80dp</dimen>
+    <dimen name="brain_spark_spacing_24">96dp</dimen>
+    <dimen name="brain_spark_spacing_32">128dp</dimen>
+
+    <!-- Border Radius -->
+    <dimen name="brain_spark_radius_none">0dp</dimen>
+    <dimen name="brain_spark_radius_sm">6dp</dimen>
+    <dimen name="brain_spark_radius_base">12dp</dimen>
+    <dimen name="brain_spark_radius_md">16dp</dimen>
+    <dimen name="brain_spark_radius_lg">20dp</dimen>
+    <dimen name="brain_spark_radius_xl">28dp</dimen>
+    <dimen name="brain_spark_radius_full">9999dp</dimen>
+    <dimen name="brain_spark_radius_stamp">50dp</dimen>
+
+    <!-- Glassmorphism Effect Values -->
+    <dimen name="brain_spark_glass_blur">8dp</dimen>
+    <dimen name="brain_spark_glass_border_width">1dp</dimen>
+    <dimen name="brain_spark_glass_shadow_offset">4dp</dimen>
+
+    <!-- Card Dimensions -->
+    <dimen name="brain_spark_card_min_height">120dp</dimen>
+    <dimen name="brain_spark_card_padding">16dp</dimen>
+    <dimen name="brain_spark_card_margin">8dp</dimen>
+
+    <!-- Icon Sizes -->
+    <dimen name="brain_spark_icon_xs">12dp</dimen>
+    <dimen name="brain_spark_icon_sm">16dp</dimen>
+    <dimen name="brain_spark_icon_md">20dp</dimen>
+    <dimen name="brain_spark_icon_lg">24dp</dimen>
+    <dimen name="brain_spark_icon_xl">32dp</dimen>
+    <dimen name="brain_spark_icon_2xl">40dp</dimen>
+    <dimen name="brain_spark_icon_3xl">48dp</dimen>
+
+    <!-- Text Sizes -->
+    <dimen name="brain_spark_text_xs">10sp</dimen>
+    <dimen name="brain_spark_text_sm">12sp</dimen>
+    <dimen name="brain_spark_text_base">14sp</dimen>
+    <dimen name="brain_spark_text_lg">16sp</dimen>
+    <dimen name="brain_spark_text_xl">18sp</dimen>
+    <dimen name="brain_spark_text_2xl">20sp</dimen>
+    <dimen name="brain_spark_text_3xl">24sp</dimen>
+    <dimen name="brain_spark_text_4xl">28sp</dimen>
+    <dimen name="brain_spark_text_5xl">30sp</dimen>
+    <dimen name="brain_spark_text_6xl">36sp</dimen>
+    <dimen name="brain_spark_text_7xl">48sp</dimen>
+
+    <!-- Layout Margins -->
+    <dimen name="brain_spark_screen_margin">16dp</dimen>
+    <dimen name="brain_spark_section_spacing">24dp</dimen>
+    <dimen name="brain_spark_item_spacing">12dp</dimen>
+
+    <!-- Elevation/Shadow Values -->
+    <dimen name="brain_spark_elevation_low">2dp</dimen>
+    <dimen name="brain_spark_elevation_medium">4dp</dimen>
+    <dimen name="brain_spark_elevation_high">8dp</dimen>
+    <dimen name="brain_spark_elevation_modal">12dp</dimen>
+</resources>

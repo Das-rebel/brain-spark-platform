@@ -1,0 +1,37 @@
+# Task ID: 5
+# Title: Fix Navigation Failures
+# Status: done
+# Dependencies: 2
+# Priority: high
+# Description: Address navigation timeouts/crashes; improve stability in BrainSparkNavigation.kt and MainActivity.
+# Details:
+Steps: 1. Debug ADB commands. 2. Fix route handling. 3. Add error recovery. 4. Test flows.
+
+# Test Strategy:
+Re-run navigation tests; assert 100% success.
+
+# Subtasks:
+## 1. Debug ADB Navigation Commands [done]
+### Dependencies: None
+### Description: Investigate and fix ADB tap/dump timeouts.
+### Details:
+
+
+## 2. Improve Route Handling in Code [done]
+### Dependencies: None
+### Description: Update BrainSparkNavigation.kt for robust routing.
+### Details:
+
+
+## 3. Add Error Recovery [done]
+### Dependencies: None
+### Description: Implement try-catch for navigation errors.
+### Details:
+
+
+## 4. Re-Test Navigation Flows [done]
+### Dependencies: None
+### Description: Validate all paths work post-fixes.
+### Details:
+
+

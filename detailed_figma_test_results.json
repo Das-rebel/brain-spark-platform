@@ -1,0 +1,118 @@
+{
+  "overall_score": 100.0,
+  "total_points": 90,
+  "max_points": 90,
+  "components_tested": 9,
+  "results": {
+    "MicroInteractions": {
+      "path": "platforms/web/src/components/ui/MicroInteractions.tsx",
+      "exists": true,
+      "score": 10,
+      "details": {
+        "glassmorphism_score": 4,
+        "implementation_score": 3,
+        "has_export": true,
+        "has_interface": true,
+        "has_jsx": true
+      }
+    },
+    "Dropdown": {
+      "path": "platforms/web/src/components/ui/Dropdown.tsx",
+      "exists": true,
+      "score": 10,
+      "details": {
+        "glassmorphism_score": 4,
+        "implementation_score": 3,
+        "has_export": true,
+        "has_interface": true,
+        "has_jsx": true
+      }
+    },
+    "GlassmorphismCard": {
+      "path": "platforms/web/src/components/ui/GlassmorphismCard.tsx",
+      "exists": true,
+      "score": 10,
+      "details": {
+        "glassmorphism_score": 4,
+        "implementation_score": 3,
+        "has_export": true,
+        "has_interface": true,
+        "has_jsx": true
+      }
+    },
+    "BulkActionsPanel": {
+      "path": "platforms/web/src/components/bookmarks/BulkActionsPanel.tsx",
+      "exists": true,
+      "score": 10,
+      "details": {
+        "glassmorphism_score": 4,
+        "implementation_score": 3,
+        "has_export": true,
+        "has_interface": true,
+        "has_jsx": true
+      }
+    },
+    "AdvancedSearchPanel": {
+      "path": "platforms/web/src/components/search/AdvancedSearchPanel.tsx",
+      "exists": true,
+      "score": 10,
+      "details": {
+        "glassmorphism_score": 4,
+        "implementation_score": 3,
+        "has_export": true,
+        "has_interface": true,
+        "has_jsx": true
+      }
+    },
+    "CustomActionBuilder": {
+      "path": "platforms/web/src/components/automation/CustomActionBuilder.tsx",
+      "exists": true,
+      "score": 10,
+      "details": {
+        "glassmorphism_score": 4,
+        "implementation_score": 3,
+        "has_export": true,
+        "has_interface": true,
+        "has_jsx": true
+      }
+    },
+    "AILearningPathBuilder": {
+      "path": "platforms/web/src/components/ai/AILearningPathBuilder.tsx",
+      "exists": true,
+      "score": 10,
+      "details": {
+        "glassmorphism_score": 4,
+        "implementation_score": 3,
+        "has_export": true,
+        "has_interface": true,
+        "has_jsx": true
+      }
+    },
+    "PlatformIcon": {
+      "path": "platforms/web/src/components/ui/PlatformIcon.tsx",
+      "exists": true,
+      "score": 10,
+      "details": {
+        "glassmorphism_score": 3,
+        "implementation_score": 3,
+        "has_export": true,
+        "has_interface": true,
+        "has_jsx": true
+      }
+    },
+    "PlatformIconShowcase": {
+      "path": "platforms/web/src/components/ui/PlatformIconShowcase.tsx",
+      "exists": true,
+      "score": 10,
+      "details": {
+        "glassmorphism_score": 4,
+        "implementation_score": 3,
+        "has_export": true,
+        "has_interface": true,
+        "has_jsx": true
+      }
+    }
+  },
+  "missing_components": [],
+  "low_score_components": []
+}

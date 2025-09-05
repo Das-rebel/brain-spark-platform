@@ -14,7 +14,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.secondbrain.app.design.BrainSparkDesign.BrainSparkTheme
+import com.secondbrain.app.design.BrainSparkTheme
 
 /**
  * Learning Streak Card Component

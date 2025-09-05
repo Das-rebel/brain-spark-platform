@@ -1,0 +1,991 @@
+package com.secondbrain.app.ui.screens
+
+import androidx.compose.animation.*
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
+import com.secondbrain.app.ui.components.GlassChip
+import kotlin.math.roundToInt
+
+@Composable
+fun LearningPathBuilderScreen(
+    modifier: Modifier = Modifier
+) {
+    var currentPath by remember { mutableStateOf<LearningPathBuilder?>(null) }
+    var showTemplateDialog by remember { mutableStateOf(false) }
+    var showAIGeneratorDialog by remember { mutableStateOf(false) }
+    var draggedMilestone by remember { mutableStateOf<LearningMilestone?>(null) }
+    var selectedDifficulty by remember { mutableStateOf("Beginner") }
+    
+    val difficulties = listOf("Beginner", "Intermediate", "Advanced")
+    val availableResources = getAvailableResources()
+    
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .background(Color(0xFFF8F9FA))
+    ) {
+        // Glassmorphism header
+        Card(
+            height = 80.dp,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(16.dp)
+            ) {
+                Icon(
+                    Icons.Default.AccountTree,
+                    contentDescription = "Learning Path Builder",
+                    tint = Color(0xFF9C27B0),
+                    modifier = Modifier.size(24.dp)
+                )
+                Spacer(modifier = Modifier.width(12.dp))
+                Text(
+                    text = "Learning Path Builder",
+                    fontSize = 18.sp,
+fontWeight = FontWeight.Medium,
+                    color = Color(0xFF1A1A1A)
+                )
+                Spacer(modifier = Modifier.weight(1f))
+                
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Button(
+                        onClick = { showTemplateDialog = true },
+                        colors = CardDefaults.cardColors(containerColor = Color(0xFF7C9885)).copy(alpha = 0.1f),
+                        contentColor = Color(0xFF7C9885)
+                    ) {
+                        Icon(
+                            Icons.Default.ViewModule,
+                            contentDescription = "Template",
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text("Template")
+                    }
+                    
+                    Button(
+                        onClick = { showAIGeneratorDialog = true },
+                        colors = CardDefaults.cardColors(containerColor = Color(0xFF2196F3)).copy(alpha = 0.1f),
+                        contentColor = Color(0xFF2196F3)
+                    ) {
+                        Icon(
+                            Icons.Default.AutoAwesome,
+                            contentDescription = "AI Generate",
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text("AI Generate")
+                    }
+                }
+            }
+        }
+        
+        if (currentPath == null) {
+            // Getting Started Screen
+            LazyColumn(
+                contentPadding = PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(20.dp)
+            ) {
+                item {
+                    Card(
+    shape = RoundedCornerShape(12.dp),
+    colors = CardDefaults.cardColors(containerColor = Color.White),
+    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+    modifier = Modifier.fillMaxWidth(),
+                        colors = CardDefaults.cardColors(containerColor = Color(0xFF9C27B0)).copy(alpha = 0.1f),
+                        borderColor = Color(0xFF9C27B0).copy(alpha = 0.3f)
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(24.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Icon(
+                                Icons.Default.School,
+                                contentDescription = "Learning",
+                                tint = Color(0xFF9C27B0),
+                                modifier = Modifier.size(48.dp)
+                            )
+                            
+                            Spacer(modifier = Modifier.height(16.dp))
+                            
+                            Text(
+                                text = "Create Your Learning Journey",
+                                fontSize = 18.sp,
+fontWeight = FontWeight.Medium,
+                                color = Color(0xFF1A1A1A)
+                            )
+                            
+                            Text(
+                                text = "Build personalized learning paths with drag-and-drop milestones",
+                                fontSize = 14.sp,
+                                color = Color(0xFF666666)
+                            )
+                            
+                            Spacer(modifier = Modifier.height(20.dp))
+                            
+                            Button(
+                                onClick = { 
+                                    currentPath = LearningPathBuilder(
+                                        title = "New Learning Path",
+                                        difficulty = selectedDifficulty,
+                                        milestones = mutableListOf()
+                                    )
+                                },
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = Color(0xFF9C27B0)
+                                ),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Icon(
+                                    Icons.Default.Add,
+                                    contentDescription = "Create",
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text("Start Building")
+                            }
+                        }
+                    }
+                }
+                
+                // Difficulty Selection
+                item {
+                    Text(
+                        text = "Select Difficulty Level",
+                        fontSize = 16.sp,
+fontWeight = FontWeight.Medium,
+                        color = Color(0xFF1A1A1A),
+                        modifier = Modifier.padding(bottom = 12.dp)
+                    )
+                    
+                    LazyRow(
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        items(difficulties) { difficulty ->
+                            GlassChip(
+                                text = difficulty,
+                                selected = difficulty == selectedDifficulty,
+                                onClick = { selectedDifficulty = difficulty },
+                                selectedColor = getDifficultyColor(difficulty)
+                            )
+                        }
+                    }
+                }
+                
+                // Templates Section
+                item {
+                    Text(
+                        text = "Popular Templates",
+                        fontSize = 16.sp,
+fontWeight = FontWeight.Medium,
+                        color = Color(0xFF1A1A1A),
+                        modifier = Modifier.padding(bottom = 12.dp)
+                    )
+                    
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        getPathTemplates().forEach { template ->
+                            PathTemplateCard(
+                                template = template,
+                                onClick = {
+                                    currentPath = LearningPathBuilder(
+                                        title = template.title,
+                                        difficulty = template.difficulty,
+                                        milestones = template.milestones.toMutableList()
+                                    )
+                                }
+                            )
+                        }
+                    }
+                }
+            }
+        } else {
+            // Path Builder Interface
+            LazyColumn(
+                contentPadding = PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                // Path Header
+                item {
+                    Card(
+    shape = RoundedCornerShape(12.dp),
+    colors = CardDefaults.cardColors(containerColor = Color.White),
+    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+    modifier = Modifier.fillMaxWidth(),
+                        colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.1f))
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(20.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Column(
+                                    modifier = Modifier.weight(1f)
+                                ) {
+                                    Text(
+                                        text = currentPath?.title ?: "",
+                                        fontSize = 18.sp,
+fontWeight = FontWeight.Medium,
+                                        color = Color(0xFF1A1A1A)
+                                    )
+                                    
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Box(
+                                            modifier = Modifier
+                                                .background(
+                                                    color = getDifficultyColor(currentPath?.difficulty ?: "Beginner"),
+                                                    shape = RoundedCornerShape(12.dp)
+                                                )
+                                                .padding(horizontal = 8.dp, vertical = 4.dp)
+                                        ) {
+                                            Text(
+                                                text = currentPath?.difficulty ?: "Beginner",
+                                                fontSize = 12.sp,
+fontWeight = FontWeight.Medium,
+                                                color = Color.White
+                                            )
+                                        }
+                                        
+                                        Spacer(modifier = Modifier.width(12.dp))
+                                        
+                                        Text(
+                                            text = "${currentPath?.milestones?.size ?: 0} milestones",
+                                            fontSize = 14.sp,
+                                            color = Color(0xFF666666)
+                                        )
+                                    }
+                                }
+                                
+                                Row(
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    IconButton(
+                                        onClick = { /* TODO: Edit path */ }
+                                    ) {
+                                        Icon(
+                                            Icons.Default.Edit,
+                                            contentDescription = "Edit",
+                                            tint = Color(0xFF666666)
+                                        )
+                                    }
+                                    
+                                    IconButton(
+                                        onClick = { currentPath = null }
+                                    ) {
+                                        Icon(
+                                            Icons.Default.Close,
+                                            contentDescription = "Close",
+                                            tint = Color(0xFF666666)
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                
+                // Available Resources
+                item {
+                    Text(
+                        text = "Available Resources",
+                        fontSize = 16.sp,
+fontWeight = FontWeight.Medium,
+                        color = Color(0xFF1A1A1A),
+                        modifier = Modifier.padding(bottom = 12.dp)
+                    )
+                    
+                    LazyRow(
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        items(availableResources) { resource ->
+                            DraggableResourceCard(
+                                resource = resource,
+                                onDragStart = { draggedMilestone = resource.toMilestone() }
+                            )
+                        }
+                    }
+                }
+                
+                // Learning Path Timeline
+                item {
+                    Text(
+                        text = "Learning Timeline",
+                        fontSize = 16.sp,
+fontWeight = FontWeight.Medium,
+                        color = Color(0xFF1A1A1A),
+                        modifier = Modifier.padding(bottom = 12.dp)
+                    )
+                    
+                    if (currentPath?.milestones?.isEmpty() != false) {
+                        Card(
+    shape = RoundedCornerShape(12.dp),
+    colors = CardDefaults.cardColors(containerColor = Color.White),
+    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+    modifier = Modifier.fillMaxWidth(),
+                            colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.05f))
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(40.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally
+                            ) {
+                                Icon(
+                                    Icons.Default.Timeline,
+                                    contentDescription = "Timeline",
+                                    tint = Color(0xFF666666),
+                                    modifier = Modifier.size(48.dp)
+                                )
+                                
+                                Spacer(modifier = Modifier.height(16.dp))
+                                
+                                Text(
+                                    text = "Drag resources here to build your path",
+                                    fontSize = 16.sp,
+                                    color = Color(0xFF666666)
+                                )
+                            }
+                        }
+                    } else {
+                        LearningTimeline(
+                            milestones = currentPath?.milestones ?: emptyList(),
+                            onMilestoneRemove = { milestone ->
+                                val path = currentPath
+                                if (path != null) {
+                                    currentPath = LearningPathBuilder(
+                                        title = path.title,
+                                        difficulty = path.difficulty,
+                                        milestones = path.milestones.toMutableList().apply {
+                                            remove(milestone)
+                                        }
+                                    )
+                                }
+                            },
+                            onMilestoneReorder = { from, to ->
+                                val path = currentPath
+                                if (path != null) {
+                                    currentPath = LearningPathBuilder(
+                                        title = path.title,
+                                        difficulty = path.difficulty,
+                                        milestones = path.milestones.toMutableList().apply {
+                                            add(to, removeAt(from))
+                                        }
+                                    )
+                                }
+                            }
+                        )
+                    }
+                }
+                
+                // Action Buttons
+                if (currentPath?.milestones?.isNotEmpty() == true) {
+                    item {
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Button(
+                                onClick = { /* TODO: Save path */ },
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = Color(0xFF059669)
+                                ),
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Icon(
+                                    Icons.Default.Save,
+                                    contentDescription = "Save",
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text("Save Path")
+                            }
+                            
+                            OutlinedButton(
+                                onClick = { /* TODO: Share path */ },
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Icon(
+                                    Icons.Default.Share,
+                                    contentDescription = "Share",
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text("Share")
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    
+    // Handle drag and drop
+    LaunchedEffect(draggedMilestone) {
+        draggedMilestone?.let { milestone ->
+            currentPath?.let { path ->
+                currentPath = LearningPathBuilder(
+                    title = path.title,
+                    difficulty = path.difficulty,
+                    milestones = path.milestones.toMutableList().apply {
+                        add(milestone)
+                    }
+                )
+            }
+            draggedMilestone = null
+        }
+    }
+    
+    // Template Dialog
+    if (showTemplateDialog) {
+        TemplateSelectionDialog(
+            templates = getPathTemplates(),
+            onTemplateSelect = { template ->
+                currentPath = LearningPathBuilder(
+                    title = template.title,
+                    difficulty = template.difficulty,
+                    milestones = template.milestones.toMutableList()
+                )
+                showTemplateDialog = false
+            },
+            onDismiss = { showTemplateDialog = false }
+        )
+    }
+    
+    // AI Generator Dialog
+    if (showAIGeneratorDialog) {
+        AIGeneratorDialog(
+            onGenerate = { topic, difficulty ->
+                // TODO: Generate AI path
+                showAIGeneratorDialog = false
+            },
+            onDismiss = { showAIGeneratorDialog = false }
+        )
+    }
+}
+
+@Composable
+private fun PathTemplateCard(
+    template: PathTemplate,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Card(
+    shape = RoundedCornerShape(12.dp),
+    colors = CardDefaults.cardColors(containerColor = Color.White),
+    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+    modifier = modifier
+            .fillMaxWidth()
+            .clickable { onClick() },
+        colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.1f))
+    ) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                imageVector = template.icon,
+                contentDescription = template.title,
+                tint = template.color,
+                modifier = Modifier.size(32.dp)
+            )
+            
+            Spacer(modifier = Modifier.width(16.dp))
+            
+            Column(
+                modifier = Modifier.weight(1f)
+            ) {
+                Text(
+                    text = template.title,
+                    fontSize = 16.sp,
+fontWeight = FontWeight.Medium,
+                    color = Color(0xFF1A1A1A)
+                )
+                
+                Text(
+                    text = template.description,
+                    fontSize = 14.sp,
+                    color = Color(0xFF666666)
+                )
+                
+                Spacer(modifier = Modifier.height(8.dp))
+                
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .background(
+                                color = getDifficultyColor(template.difficulty).copy(alpha = 0.2f),
+                                shape = RoundedCornerShape(8.dp)
+                            )
+                            .padding(horizontal = 6.dp, vertical = 2.dp)
+                    ) {
+                        Text(
+                            text = template.difficulty,
+                            fontSize = 12.sp,
+                            color = getDifficultyColor(template.difficulty)
+                        )
+                    }
+                    
+                    Spacer(modifier = Modifier.width(8.dp))
+                    
+                    Text(
+                        text = "${template.milestones.size} steps",
+                        fontSize = 12.sp,
+                        color = Color(0xFF666666)
+                    )
+                }
+            }
+            
+            Icon(
+                Icons.Default.ChevronRight,
+                contentDescription = "Select",
+                tint = Color(0xFF666666)
+            )
+        }
+    }
+}
+
+@Composable
+private fun DraggableResourceCard(
+    resource: LearningResource,
+    onDragStart: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    var offset by remember { mutableStateOf(IntOffset.Zero) }
+    val density = LocalDensity.current
+    
+    Card(
+    shape = RoundedCornerShape(12.dp),
+    colors = CardDefaults.cardColors(containerColor = Color.White),
+    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+    modifier = modifier
+            .width(160.dp)
+            .offset { offset }
+            .pointerInput(Unit) {
+                detectDragGestures(
+                    onDragStart = { onDragStart() },
+                    onDragEnd = { offset = IntOffset.Zero }
+                ) { change, _ ->
+                    offset += IntOffset(
+                        change.position.x.roundToInt(),
+                        change.position.y.roundToInt()
+                    )
+                }
+            },
+        colors = CardDefaults.cardColors(containerColor = resource.color.copy(alpha = 0.1f)),
+        borderColor = resource.color.copy(alpha = 0.3f)
+    ) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Icon(
+                imageVector = resource.icon,
+                contentDescription = resource.title,
+                tint = resource.color,
+                modifier = Modifier.size(24.dp)
+            )
+            
+            Spacer(modifier = Modifier.height(8.dp))
+            
+            Text(
+                text = resource.title,
+                fontSize = 14.sp,
+fontWeight = FontWeight.Medium,
+                color = Color(0xFF1A1A1A)
+            )
+            
+            Text(
+                text = resource.type,
+                fontSize = 12.sp,
+                color = Color(0xFF666666)
+            )
+        }
+    }
+}
+
+@Composable
+private fun LearningTimeline(
+    milestones: List<LearningMilestone>,
+    onMilestoneRemove: (LearningMilestone) -> Unit,
+    onMilestoneReorder: (Int, Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier.fillMaxWidth()
+    ) {
+        milestones.forEachIndexed { index, milestone ->
+            TimelineMilestoneCard(
+                milestone = milestone,
+                isFirst = index == 0,
+                isLast = index == milestones.lastIndex,
+                onRemove = { onMilestoneRemove(milestone) }
+            )
+        }
+    }
+}
+
+@Composable
+private fun TimelineMilestoneCard(
+    milestone: LearningMilestone,
+    isFirst: Boolean,
+    isLast: Boolean,
+    onRemove: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        // Timeline connector
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            if (!isFirst) {
+                Box(
+                    modifier = Modifier
+                        .width(2.dp)
+                        .height(20.dp)
+                        .background(Color(0xFF9C27B0))
+                )
+            }
+            
+            Box(
+                modifier = Modifier
+                    .size(16.dp)
+                    .background(
+                        color = milestone.color,
+                        shape = CircleShape
+                    )
+            )
+            
+            if (!isLast) {
+                Box(
+                    modifier = Modifier
+                        .width(2.dp)
+                        .height(20.dp)
+                        .background(Color(0xFF9C27B0))
+                )
+            }
+        }
+        
+        Spacer(modifier = Modifier.width(16.dp))
+        
+        // Milestone card
+        Card(
+    shape = RoundedCornerShape(12.dp),
+    colors = CardDefaults.cardColors(containerColor = Color.White),
+    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+    modifier = Modifier.weight(1f),
+            colors = CardDefaults.cardColors(containerColor = milestone.color.copy(alpha = 0.1f)),
+            borderColor = milestone.color.copy(alpha = 0.3f)
+        ) {
+            Row(
+                modifier = Modifier.padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    imageVector = milestone.icon,
+                    contentDescription = milestone.title,
+                    tint = milestone.color,
+                    modifier = Modifier.size(24.dp)
+                )
+                
+                Spacer(modifier = Modifier.width(12.dp))
+                
+                Column(
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text(
+                        text = milestone.title,
+                        fontSize = 16.sp,
+fontWeight = FontWeight.Medium,
+                        color = Color(0xFF1A1A1A)
+                    )
+                    
+                    Text(
+                        text = milestone.description,
+                        fontSize = 14.sp,
+                        color = Color(0xFF666666)
+                    )
+                    
+                    if (milestone.estimatedDuration.isNotEmpty()) {
+                        Text(
+                            text = milestone.estimatedDuration,
+                            fontSize = 12.sp,
+                            color = milestone.color
+                        )
+                    }
+                }
+                
+                IconButton(
+                    onClick = onRemove
+                ) {
+                    Icon(
+                        Icons.Default.Close,
+                        contentDescription = "Remove",
+                        tint = Color(0xFF666666),
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
+            }
+        }
+    }
+    
+    if (!isLast) {
+        Spacer(modifier = Modifier.height(8.dp))
+    }
+}
+
+// Dialogs
+@Composable
+private fun TemplateSelectionDialog(
+    templates: List<PathTemplate>,
+    onTemplateSelect: (PathTemplate) -> Unit,
+    onDismiss: () -> Unit
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Text(
+                text = "Choose Template",
+                fontSize = 18.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+            )
+        },
+        text = {
+            LazyColumn {
+                items(templates) { template ->
+                    PathTemplateCard(
+                        template = template,
+                        onClick = { onTemplateSelect(template) }
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                }
+            }
+        },
+        confirmButton = {},
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Cancel")
+            }
+        }
+    )
+}
+
+@Composable
+private fun AIGeneratorDialog(
+    onGenerate: (String, String) -> Unit,
+    onDismiss: () -> Unit
+) {
+    var topic by remember { mutableStateOf("") }
+    var selectedDifficulty by remember { mutableStateOf("Beginner") }
+    
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Text(
+                text = "AI Path Generator",
+                fontSize = 18.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+            )
+        },
+        text = {
+            Column {
+                OutlinedTextField(
+                    value = topic,
+                    onValueChange = { topic = it },
+                    label = { Text("Learning Topic") },
+                    placeholder = { Text("e.g., React Development, Machine Learning") },
+                    modifier = Modifier.fillMaxWidth()
+                )
+                
+                Spacer(modifier = Modifier.height(16.dp))
+                
+                Text(
+                    text = "Difficulty Level",
+                    fontSize = 14.sp,
+fontWeight = FontWeight.Medium,
+                    color = Color(0xFF1A1A1A)
+                )
+                
+                Spacer(modifier = Modifier.height(8.dp))
+                
+                LazyRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    items(listOf("Beginner", "Intermediate", "Advanced")) { difficulty ->
+                        GlassChip(
+                            text = difficulty,
+                            selected = difficulty == selectedDifficulty,
+                            onClick = { selectedDifficulty = difficulty },
+                            selectedColor = getDifficultyColor(difficulty)
+                        )
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = { onGenerate(topic, selectedDifficulty) },
+                enabled = topic.isNotBlank(),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFF2196F3)
+                )
+            ) {
+                Icon(
+                    Icons.Default.AutoAwesome,
+                    contentDescription = "Generate",
+                    modifier = Modifier.size(16.dp)
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Text("Generate")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Cancel")
+            }
+        }
+    )
+}
+
+// Data classes and utilities
+data class LearningPathBuilder(
+    val title: String,
+    val difficulty: String,
+    val milestones: MutableList<LearningMilestone>
+)
+
+data class LearningMilestone(
+    val title: String,
+    val description: String,
+    val icon: ImageVector,
+    val color: Color,
+    val estimatedDuration: String = "",
+    val type: String = "Resource"
+)
+
+data class LearningResource(
+    val title: String,
+    val type: String,
+    val icon: ImageVector,
+    val color: Color,
+    val estimatedDuration: String = ""
+) {
+    fun toMilestone() = LearningMilestone(
+        title = title,
+        description = type,
+        icon = icon,
+        color = color,
+        estimatedDuration = estimatedDuration,
+        type = type
+    )
+}
+
+data class PathTemplate(
+    val title: String,
+    val description: String,
+    val difficulty: String,
+    val icon: ImageVector,
+    val color: Color,
+    val milestones: List<LearningMilestone>
+)
+
+private fun getDifficultyColor(difficulty: String): Color {
+    return when (difficulty) {
+        "Beginner" -> Color(0xFF059669)
+        "Intermediate" -> Color(0xFF2196F3)
+        "Advanced" -> Color(0xFFE91E63)
+        else -> Color(0xFF666666)
+    }
+}
+
+private fun getAvailableResources(): List<LearningResource> {
+    return listOf(
+        LearningResource("Read Article", "Article", Icons.Default.Article, Color(0xFF2196F3), "15 min"),
+        LearningResource("Watch Video", "Video", Icons.Default.PlayArrow, Color(0xFFE91E63), "30 min"),
+        LearningResource("Practice Code", "Exercise", Icons.Default.Code, Color(0xFF059669), "45 min"),
+        LearningResource("Take Quiz", "Assessment", Icons.Default.Quiz, Color(0xFFFF9800), "20 min"),
+        LearningResource("Build Project", "Project", Icons.Default.Build, Color(0xFF9C27B0), "2 hours"),
+        LearningResource("Join Discussion", "Community", Icons.Default.Forum, Color(0xFF7C9885), "30 min")
+    )
+}
+
+private fun getPathTemplates(): List<PathTemplate> {
+    return listOf(
+        PathTemplate(
+            title = "React Development Basics",
+            description = "Learn React from fundamentals to advanced concepts",
+            difficulty = "Beginner",
+            icon = Icons.Default.Web,
+            color = Color(0xFF61DAFB),
+            milestones = listOf(
+                LearningMilestone("JSX Basics", "Understanding JSX syntax", Icons.Default.Code, Color(0xFF61DAFB), "2 hours"),
+                LearningMilestone("Components", "Creating reusable components", Icons.Default.ViewModule, Color(0xFF61DAFB), "3 hours"),
+                LearningMilestone("State & Props", "Managing component state", Icons.Default.Storage, Color(0xFF61DAFB), "2 hours"),
+                LearningMilestone("Hooks", "Using React hooks", Icons.Default.Code, Color(0xFF61DAFB), "4 hours"),
+                LearningMilestone("Final Project", "Build a complete app", Icons.Default.Build, Color(0xFF61DAFB), "8 hours")
+            )
+        ),
+        PathTemplate(
+            title = "Machine Learning Fundamentals",
+            description = "Introduction to ML concepts and algorithms",
+            difficulty = "Intermediate",
+            icon = Icons.Default.Psychology,
+            color = Color(0xFF4CAF50),
+            milestones = listOf(
+                LearningMilestone("Python Basics", "Python for ML", Icons.Default.Code, Color(0xFF4CAF50), "4 hours"),
+                LearningMilestone("Data Analysis", "Pandas and NumPy", Icons.Default.Analytics, Color(0xFF4CAF50), "6 hours"),
+                LearningMilestone("Supervised Learning", "Classification and regression", Icons.Default.TrendingUp, Color(0xFF4CAF50), "8 hours"),
+                LearningMilestone("Model Evaluation", "Testing and validation", Icons.Default.Assessment, Color(0xFF4CAF50), "4 hours")
+            )
+        ),
+        PathTemplate(
+            title = "System Design Mastery",
+            description = "Learn to design scalable distributed systems",
+            difficulty = "Advanced",
+            icon = Icons.Default.Architecture,
+            color = Color(0xFFFF6B35),
+            milestones = listOf(
+                LearningMilestone("Scalability Principles", "Understanding scale", Icons.Default.TrendingUp, Color(0xFFFF6B35), "3 hours"),
+                LearningMilestone("Database Design", "SQL vs NoSQL", Icons.Default.Storage, Color(0xFFFF6B35), "4 hours"),
+                LearningMilestone("Microservices", "Service architecture", Icons.Default.Hub, Color(0xFFFF6B35), "6 hours"),
+                LearningMilestone("Case Studies", "Real-world examples", Icons.Default.Assignment, Color(0xFFFF6B35), "8 hours")
+            )
+        )
+    )
+}

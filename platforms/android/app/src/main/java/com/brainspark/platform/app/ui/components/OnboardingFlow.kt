@@ -4,6 +4,7 @@ import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
@@ -31,6 +32,7 @@ import kotlinx.coroutines.launch
 /**
  * Onboarding flow with Japanese stationery aesthetics and smooth animations
  */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun OnboardingFlow(
     onComplete: () -> Unit,

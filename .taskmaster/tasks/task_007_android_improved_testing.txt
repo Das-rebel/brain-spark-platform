@@ -1,0 +1,37 @@
+# Task ID: 7
+# Title: Deep Fix Navigation & Stability
+# Status: done
+# Dependencies: 6
+# Priority: high
+# Description: Deep-dive fix for timeouts: optimize emulator, enhance ADB reliability, stabilize app startup/navigation in code.
+# Details:
+Steps: 1. Optimize emulator settings. 2. Enhance ADB with retries/delays. 3. Fix app init in MainActivity. 4. Full re-test.
+
+# Test Strategy:
+Achieve 100% navigation; no timeouts.
+
+# Subtasks:
+## 1. Optimize Emulator [done]
+### Dependencies: None
+### Description: Adjust settings for faster boot/stable performance.
+### Details:
+
+
+## 2. Enhance ADB Reliability [done]
+### Dependencies: None
+### Description: Add multi-retry logic with exponential backoff in tester.
+### Details:
+
+
+## 3. Stabilize App Startup [done]
+### Dependencies: None
+### Description: Update MainActivity for reliable init/navigation.
+### Details:
+
+
+## 4. Comprehensive Re-Test [done]
+### Dependencies: None
+### Description: Validate all flows post-fixes.
+### Details:
+
+

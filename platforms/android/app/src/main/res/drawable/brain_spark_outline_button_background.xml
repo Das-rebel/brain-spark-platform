@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- Transparent background -->
+    <solid android:color="#00FFFFFF" />
+
+    <corners android:radius="@dimen/brain_spark_radius_base" />
+
+    <!-- Outline border -->
+    <stroke
+        android:width="2dp"
+        android:color="#e91e63" />
+</shape>

@@ -1,0 +1,262 @@
+{
+  "project_info": {
+    "project_name": "Brain Spark - Real-time Data Subscriptions",
+    "description": "Implement real-time data subscriptions using Supabase Realtime for live updates across all app screens",
+    "priority": "MEDIUM",
+    "estimated_effort": "Medium",
+    "dependencies": ["android_supabase_integration"],
+    "specialized_agent": "realtime-specialist",
+    "llm_providers": ["cerebras", "groq", "openai"],
+    "status": "pending"
+  },
+  "tasks": {
+    "supabase_realtime_setup": {
+      "title": "Supabase Realtime Configuration",
+      "description": "Configure Supabase Realtime for all database tables",
+      "priority": "HIGH",
+      "status": "pending",
+      "estimated_effort": "Medium",
+      "subtasks": [
+        {
+          "id": "realtime_1",
+          "title": "Enable realtime for all tables",
+          "description": "Configure Supabase to publish changes for bookmarks, actionables, learning_paths",
+          "status": "pending",
+          "estimated_effort": "Low"
+        },
+        {
+          "id": "realtime_2",
+          "title": "Configure realtime permissions",
+          "description": "Set up proper RLS policies for realtime subscriptions",
+          "status": "pending",
+          "estimated_effort": "Medium"
+        },
+        {
+          "id": "realtime_3",
+          "title": "Test realtime connectivity",
+          "description": "Verify realtime connections work from Android app",
+          "status": "pending",
+          "estimated_effort": "Low"
+        }
+      ]
+    },
+    "android_realtime_manager": {
+      "title": "Android Realtime Manager",
+      "description": "Create centralized realtime manager for Android app",
+      "priority": "HIGH",
+      "status": "pending",
+      "estimated_effort": "High",
+      "subtasks": [
+        {
+          "id": "android_rt_1",
+          "title": "Create RealtimeManager class",
+          "description": "Implement centralized realtime subscription management",
+          "status": "pending",
+          "estimated_effort": "Medium"
+        },
+        {
+          "id": "android_rt_2",
+          "title": "Add connection state management",
+          "description": "Handle connection states, reconnections, and error recovery",
+          "status": "pending",
+          "estimated_effort": "Medium"
+        },
+        {
+          "id": "android_rt_3",
+          "title": "Implement subscription lifecycle",
+          "description": "Manage subscription creation, updates, and cleanup",
+          "status": "pending",
+          "estimated_effort": "Medium"
+        }
+      ]
+    },
+    "bookmarks_realtime": {
+      "title": "Bookmarks Real-time Updates",
+      "description": "Implement real-time updates for bookmarks across the app",
+      "priority": "HIGH",
+      "status": "pending",
+      "estimated_effort": "Medium",
+      "subtasks": [
+        {
+          "id": "bookmarks_rt_1",
+          "title": "Add bookmarks subscription to BookmarksScreen",
+          "description": "Subscribe to bookmark changes and update UI in real-time",
+          "status": "pending",
+          "estimated_effort": "Medium"
+        },
+        {
+          "id": "bookmarks_rt_2",
+          "title": "Handle bookmark sync conflicts",
+          "description": "Resolve conflicts when multiple users edit same bookmark",
+          "status": "pending",
+          "estimated_effort": "Low"
+        },
+        {
+          "id": "bookmarks_rt_3",
+          "title": "Add optimistic updates",
+          "description": "Show immediate UI updates before server confirmation",
+          "status": "pending",
+          "estimated_effort": "Medium"
+        }
+      ]
+    },
+    "actionables_realtime": {
+      "title": "Actionables Real-time Updates",
+      "description": "Implement real-time updates for tasks and actionables",
+      "priority": "MEDIUM",
+      "status": "pending",
+      "estimated_effort": "Medium",
+      "subtasks": [
+        {
+          "id": "actionables_rt_1",
+          "title": "Add actionables subscription to ActionablesScreen",
+          "description": "Subscribe to actionable changes and update UI in real-time",
+          "status": "pending",
+          "estimated_effort": "Medium"
+        },
+        {
+          "id": "actionables_rt_2",
+          "title": "Implement real-time task status updates",
+          "description": "Show live status changes for collaborative task management",
+          "status": "pending",
+          "estimated_effort": "Low"
+        }
+      ]
+    },
+    "learning_paths_realtime": {
+      "title": "Learning Paths Real-time Updates",
+      "description": "Implement real-time updates for learning paths and progress",
+      "priority": "MEDIUM",
+      "status": "pending",
+      "estimated_effort": "Medium",
+      "subtasks": [
+        {
+          "id": "learning_rt_1",
+          "title": "Add learning paths subscription",
+          "description": "Subscribe to learning path changes and milestone updates",
+          "status": "pending",
+          "estimated_effort": "Medium"
+        },
+        {
+          "id": "learning_rt_2",
+          "title": "Implement progress synchronization",
+          "description": "Sync learning progress across multiple devices",
+          "status": "pending",
+          "estimated_effort": "Low"
+        }
+      ]
+    },
+    "realtime_error_handling": {
+      "title": "Error Handling and Recovery",
+      "description": "Implement robust error handling for realtime connections",
+      "priority": "HIGH",
+      "status": "pending",
+      "estimated_effort": "Medium",
+      "subtasks": [
+        {
+          "id": "error_1",
+          "title": "Add connection retry logic",
+          "description": "Implement exponential backoff for connection failures",
+          "status": "pending",
+          "estimated_effort": "Medium"
+        },
+        {
+          "id": "error_2",
+          "title": "Handle network state changes",
+          "description": "Gracefully handle offline/online state transitions",
+          "status": "pending",
+          "estimated_effort": "Medium"
+        },
+        {
+          "id": "error_3",
+          "title": "Add realtime error logging",
+          "description": "Implement comprehensive error logging and monitoring",
+          "status": "pending",
+          "estimated_effort": "Low"
+        }
+      ]
+    },
+    "performance_optimization": {
+      "title": "Performance Optimization",
+      "description": "Optimize realtime subscriptions for performance and battery life",
+      "priority": "MEDIUM",
+      "status": "pending",
+      "estimated_effort": "Medium",
+      "subtasks": [
+        {
+          "id": "perf_1",
+          "title": "Implement selective subscriptions",
+          "description": "Only subscribe to relevant data based on current screen",
+          "status": "pending",
+          "estimated_effort": "Medium"
+        },
+        {
+          "id": "perf_2",
+          "title": "Add subscription batching",
+          "description": "Batch multiple subscriptions to reduce network overhead",
+          "status": "pending",
+          "estimated_effort": "Low"
+        },
+        {
+          "id": "perf_3",
+          "title": "Optimize battery usage",
+          "description": "Minimize realtime activity when app is in background",
+          "status": "pending",
+          "estimated_effort": "Medium"
+        }
+      ]
+    },
+    "realtime_testing": {
+      "title": "Real-time Testing and Validation",
+      "description": "Create comprehensive tests for realtime functionality",
+      "priority": "HIGH",
+      "status": "pending",
+      "estimated_effort": "High",
+      "subtasks": [
+        {
+          "id": "rt_test_1",
+          "title": "Create realtime unit tests",
+          "description": "Test realtime manager and subscription logic",
+          "status": "pending",
+          "estimated_effort": "Medium"
+        },
+        {
+          "id": "rt_test_2",
+          "title": "Add integration tests",
+          "description": "Test realtime functionality with actual Supabase",
+          "status": "pending",
+          "estimated_effort": "Medium"
+        },
+        {
+          "id": "rt_test_3",
+          "title": "Performance testing",
+          "description": "Test realtime performance under load",
+          "status": "pending",
+          "estimated_effort": "Medium"
+        },
+        {
+          "id": "rt_test_4",
+          "title": "Cross-device testing",
+          "description": "Test realtime sync across multiple devices",
+          "status": "pending",
+          "estimated_effort": "Low"
+        }
+      ]
+    }
+  },
+  "created_at": "2025-01-09T12:00:00.000Z",
+  "total_tasks": 8,
+  "total_subtasks": 27,
+  "priority_distribution": {
+    "HIGH": 5,
+    "MEDIUM": 3
+  },
+  "estimated_completion": "1-2 weeks",
+  "specialized_agent_config": {
+    "name": "realtime-specialist",
+    "expertise": "Real-time systems, WebSockets, Supabase Realtime",
+    "preferred_providers": ["cerebras", "groq", "openai"],
+    "coding_style": "reactive, event-driven, performant",
+    "quality_focus": "reliability, low-latency, scalability"
+  }
+}
